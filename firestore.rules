@@ -1,0 +1,168 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // ===============================================================
+    // Assumed Data Model
+    // ===============================================================
+    //
+    // This security rules file assumes the following data structures:
+    //
+    // Collection: registrations/{docId}
+    // Document ID: Auto-generated document ID
+    // Fields:
+    //   - referenceId: string (required, immutable, 6..40 chars) - generated registration reference code
+    //   - track: string (required, immutable, enum: 'triquest' | 'warfare-ot' | 'warfare-drill' | 'warfare-fitness' | 'visitor' | 'sponsor')
+    //   - fullName: string (required, immutable, 1..120 chars) - participant / team lead / contact name
+    //   - email: string (required, immutable, 3..160 chars) - contact email address
+    //   - phone: string (required, immutable, 6..30 chars) - contact phone number
+    //   - organization: string (required, immutable, 1..160 chars) - college / NCC unit / company
+    //   - sponsorCategory: string (required, immutable, 0..120 chars) - sponsor category (empty if N/A)
+    //   - notes: string (required, mutable by organizer, 0..1000 chars) - submission or review notes
+    //   - status: string (required, 'Pending' on create, mutable by organizer in ['Pending', 'Approved', 'Waitlisted', 'Rejected'])
+    //   - createdAt: timestamp (required, immutable, must equal request.time on create)
+    //   - createdAtIso: string (required, immutable, 10..40 chars) - ISO 8601 submission timestamp string
+    //
+    // Collection: organizers/{uid}
+    // Document ID: Firebase Auth UID of authorized organizer
+    // Managed exclusively via Firebase Console or Admin SDK (client writes denied).
+    //
+    // ===============================================================
+
+    // ===============================================================
+    // Helper Functions
+    // ===============================================================
+
+    // Check if the user is authenticated
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+
+    // Check if user owns the resource (document ID matches auth UID)
+    function isOwner(userId) {
+      return isAuthenticated() && request.auth.uid == userId;
+    }
+
+    // Check if the authenticated user is an authorized Kumaraguru DCE organizer
+    function isOrganizer() {
+      return isAuthenticated() && (
+        ('email_verified' in request.auth.token &&
+         request.auth.token.email_verified == true &&
+         'email' in request.auth.token &&
+         request.auth.token.email == 'karishmaanif@gmail.com') ||
+        exists(/databases/$(database)/documents/organizers/$(request.auth.uid))
+      );
+    }
+
+    // Validate required fields exist on the incoming document
+    function hasRequiredFields(data, fields) {
+      return data.keys().hasAll(fields);
+    }
+
+    // Validate that the incoming document contains only allowed fields
+    function hasOnlyAllowedFields(data, fields) {
+      return data.keys().hasOnly(fields);
+    }
+
+    // Validate string type and inclusive length bounds
+    function validStringLength(value, minLen, maxLen) {
+      return value is string &&
+        value.size() >= minLen &&
+        value.size() <= maxLen;
+    }
+
+    // Validate that immutable fields have not changed on update
+    function areImmutableFieldsUnchanged(fields) {
+      return !request.resource.data.diff(resource.data).affectedKeys().hasAny(fields);
+    }
+
+    // ===============================================================
+    // Domain Validators (Called on BOTH create and update)
+    // ===============================================================
+
+    function registrationFields() {
+      return [
+        'referenceId',
+        'track',
+        'fullName',
+        'email',
+        'phone',
+        'organization',
+        'sponsorCategory',
+        'notes',
+        'status',
+        'createdAt',
+        'createdAtIso'
+      ];
+    }
+
+    function isValidRegistration(data) {
+      return hasOnlyAllowedFields(data, registrationFields()) &&
+        hasRequiredFields(data, registrationFields()) &&
+        validStringLength(data.referenceId, 6, 40) &&
+        data.track is string &&
+        data.track in ['triquest', 'warfare-ot', 'warfare-drill', 'warfare-fitness', 'visitor', 'sponsor'] &&
+        validStringLength(data.fullName, 1, 120) &&
+        validStringLength(data.email, 3, 160) &&
+        validStringLength(data.phone, 6, 30) &&
+        validStringLength(data.organization, 1, 160) &&
+        validStringLength(data.sponsorCategory, 0, 120) &&
+        validStringLength(data.notes, 0, 1000) &&
+        data.status is string &&
+        data.status in ['Pending', 'Approved', 'Waitlisted', 'Rejected'] &&
+        data.createdAt is timestamp &&
+        validStringLength(data.createdAtIso, 10, 40);
+    }
+
+    function isValidRegistrationUpdate() {
+      return request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status', 'notes']) &&
+        areImmutableFieldsUnchanged([
+          'referenceId',
+          'track',
+          'fullName',
+          'email',
+          'phone',
+          'organization',
+          'sponsorCategory',
+          'createdAt',
+          'createdAtIso'
+        ]);
+    }
+
+    // ===============================================================
+    // Collection Rules
+    // ===============================================================
+
+    match /registrations/{docId} {
+      // Only authorized organizers may get or list registrations (contains applicant PII)
+      allow read: if isOrganizer();
+
+      // Public visitors/students/cadets/sponsors may submit a new registration without signing in
+      allow create: if isValidRegistration(request.resource.data) &&
+        request.resource.data.status == 'Pending' &&
+        request.resource.data.createdAt == request.time;
+
+      // Only authorized organizers may update status and/or notes while preserving all other fields
+      allow update: if isOrganizer() &&
+        isValidRegistration(request.resource.data) &&
+        isValidRegistrationUpdate();
+
+      // Only authorized organizers may delete a registration
+      allow delete: if isOrganizer();
+    }
+
+    match /organizers/{uid} {
+      // Users may only check/read their own organizer record
+      allow read: if isOwner(uid);
+
+      // Organizer records are managed exclusively via Firebase Console / Admin SDK
+      allow write: if false;
+    }
+
+    // Default deny catch-all for all other collections and subcollections
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
