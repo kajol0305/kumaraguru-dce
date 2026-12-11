@@ -9,17 +9,10 @@ export default {
         mono: ['JetBrains Mono', 'monospace'],
       },
       colors: {
-        army: '#D91E27',
-        navy: '#002D62',
-        air: '#5EB6E4',
-      },
-      animation: {
-        float: 'float 6s ease-in-out infinite',
-      },
-      keyframes: {
-        float: {
-          '0%, 100%': { transform: 'translateY(0px)' },
-          '50%': { transform: 'translateY(-8px)' },
+        dce: {
+          red: '#cc332e',
+          white: '#ffffff',
+          dark: '#252525',
         },
       },
     },

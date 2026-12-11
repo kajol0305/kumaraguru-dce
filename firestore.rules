@@ -85,11 +85,21 @@ service cloud.firestore {
       return [
         'referenceId',
         'track',
+        'participantType',
+        'regimentNumber',
+        'feeAmount',
         'fullName',
         'email',
         'phone',
+        'alternatePhone',
+        'gender',
         'organization',
+        'departmentYear',
+        'nccWing',
+        'nccRank',
+        'contingentSize',
         'sponsorCategory',
+        'paymentStatus',
         'notes',
         'status',
         'createdAt',
@@ -103,11 +113,24 @@ service cloud.firestore {
         validStringLength(data.referenceId, 6, 40) &&
         data.track is string &&
         data.track in ['triquest', 'warfare-ot', 'warfare-drill', 'warfare-fitness', 'visitor', 'sponsor'] &&
+        data.participantType is string &&
+        data.participantType in ['ncc-cadet', 'common'] &&
+        validStringLength(data.regimentNumber, 0, 60) &&
+        data.feeAmount is int &&
+        data.feeAmount >= 0 &&
+        data.feeAmount <= 100000 &&
         validStringLength(data.fullName, 1, 120) &&
         validStringLength(data.email, 3, 160) &&
         validStringLength(data.phone, 6, 30) &&
+        validStringLength(data.alternatePhone, 0, 30) &&
+        validStringLength(data.gender, 0, 20) &&
         validStringLength(data.organization, 1, 160) &&
+        validStringLength(data.departmentYear, 0, 100) &&
+        validStringLength(data.nccWing, 0, 40) &&
+        validStringLength(data.nccRank, 0, 40) &&
+        validStringLength(data.contingentSize, 0, 60) &&
         validStringLength(data.sponsorCategory, 0, 120) &&
+        validStringLength(data.paymentStatus, 0, 60) &&
         validStringLength(data.notes, 0, 1000) &&
         data.status is string &&
         data.status in ['Pending', 'Approved', 'Waitlisted', 'Rejected'] &&
@@ -120,11 +143,21 @@ service cloud.firestore {
         areImmutableFieldsUnchanged([
           'referenceId',
           'track',
+          'participantType',
+          'regimentNumber',
+          'feeAmount',
           'fullName',
           'email',
           'phone',
+          'alternatePhone',
+          'gender',
           'organization',
+          'departmentYear',
+          'nccWing',
+          'nccRank',
+          'contingentSize',
           'sponsorCategory',
+          'paymentStatus',
           'createdAt',
           'createdAtIso'
         ]);
