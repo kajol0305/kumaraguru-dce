@@ -136,14 +136,14 @@ export const EventDetailPage: React.FC<EventDetailPageProps> = ({
               <div className="reveal-up rounded-3xl bg-[#252525] text-[#ffffff] p-8 sm:p-10 space-y-4 border-2 border-[#252525] shadow-[8px_8px_0px_#cc332e]">
                 <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#cc332e] text-[#ffffff] font-mono text-xs font-extrabold uppercase tracking-widest">
                   <Clock className="w-3.5 h-3.5" />
-                  <span>Sessions Status</span>
+                  <span>Officer Conclave Status</span>
                 </div>
                 <h2 className="text-2xl sm:text-3xl font-black text-[#ffffff]">
                   Will update soon
                 </h2>
                 <p className="text-sm sm:text-base text-white/80 leading-relaxed max-w-2xl">
-                  The Officer-Led Sessions &amp; Career Conclave speaker lineup, session timings for{' '}
-                  <strong className="text-[#ffffff]">{EVENT_DATES}</strong>, and session registration will be updated soon. Meanwhile, competition registrations for Warfare (Drill &amp; OT) and TriQuest are active.
+                  The Officer Conclave speaker lineup, event timings for{' '}
+                  <strong className="text-[#ffffff]">{EVENT_DATES}</strong>, and conclave registration will be updated soon. Meanwhile, competition registrations for Warfare (Drill &amp; OT) and TriQuest are active.
                 </p>
                 <div className="pt-2 flex flex-wrap gap-2.5">
                   <button

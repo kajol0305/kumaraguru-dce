@@ -9,8 +9,8 @@ export type DceRoute =
   | '/competitions/triquest'
   | '/events/exhibits';
 
-export const EVENT_DATES = 'February 10, 11 & 12, 2027';
-export const EVENT_DATES_SHORT = 'Feb 10, 11 & 12, 2027';
+export const EVENT_DATES = 'February 9, 10 & 11, 2027';
+export const EVENT_DATES_SHORT = 'Feb 9, 10 & 11, 2027';
 
 // Drop in your payment link(s) here once received.
 export const PAYMENT_LINKS: Partial<Record<RegistrationTrack, string>> = {
@@ -25,7 +25,7 @@ export interface GlanceItem {
 }
 
 export const EVENT_AT_A_GLANCE: GlanceItem[] = [
-  { label: 'Event Dates', value: 'February 10, 11 & 12, 2027' },
+  { label: 'Event Dates', value: 'February 9, 10 & 11, 2027' },
   { label: 'Venue', value: 'Ramanandha Adigalar Auditorium' },
   { label: 'Organiser', value: 'NCC of KI' },
   { label: 'Duration', value: '3 Days' },
@@ -41,16 +41,16 @@ export const EXECUTIVE_SUMMARY = {
     'A defence-focused educational and career-awareness event that brings students into direct interaction with invited defence officers and representatives from the Indian Army, Navy, Air Force, Coast Guard and paramilitary organisations.',
   schedule: [
     {
-      days: 'Days 1 & 2 · Feb 10 & 11, 2027',
+      days: 'Days 1 & 2 · Feb 9 & 10, 2027',
       audience: 'College students, defence aspirants and NCC cadets',
     },
     {
-      days: 'Day 3 · Feb 12, 2027',
+      days: 'Day 3 · Feb 11, 2027',
       audience: 'Exclusively for school students',
     },
   ],
   deliveredThrough: [
-    'Officer-led sessions',
+    'Officer Conclave',
     'Interactive discussions',
     'Institutional stalls',
     'Student competitions',
@@ -119,26 +119,26 @@ export const EVENT_PAGES: EventPageSpec[] = [
     category: 'Event',
     comingSoon: true,
     statusNote: 'Will update soon',
-    title: 'Officer-Led Sessions & Career Conclave',
-    subtitle: 'Will update soon · Feb 10, 11 & 12, 2027',
+    title: 'Officer Conclave',
+    subtitle: 'Will update soon · Feb 9, 10 & 11, 2027',
     audience: 'NCC Cadets (Free) · Common Person (₹250)',
     feeSummary: 'Will update soon',
     overviewDesc:
-      'Direct interaction with invited Armed Forces officers and career guidance sessions. Full schedule and session registration will be updated soon.',
+      'Direct interaction with invited Armed Forces officers and career guidance during the Officer Conclave. Full schedule and registration will be updated soon.',
     registerTrack: 'visitor',
     highlights: [
-      'Session schedule, guest officers & registration: Will update soon',
-      'Event Dates: February 10, 11 & 12, 2027',
+      'Officer Conclave schedule, guest officers & registration: Will update soon',
+      'Event Dates: February 9, 10 & 11, 2027',
       'Venue: Ramanandha Adigalar Auditorium, Kumaraguru Institutions',
       'Fee Structure: Free for NCC Cadets (with Regiment Number) · ₹250 for Common Person',
     ],
     details: [
       {
-        heading: 'Session Update Status',
+        heading: 'Officer Conclave Update Status',
         points: [
-          'Will update soon — detailed speaker lineup, session timings for Feb 10, 11 & 12, 2027, and session registration opening will be announced shortly.',
-          'Days 1 & 2 (Feb 10 & 11, 2027): College students, defence aspirants and NCC cadets.',
-          'Day 3 (Feb 12, 2027): Exclusively for school students.',
+          'Will update soon — detailed speaker lineup, Officer Conclave timings for Feb 9, 10 & 11, 2027, and conclave registration opening will be announced shortly.',
+          'Days 1 & 2 (Feb 9 & 10, 2027): College students, defence aspirants and NCC cadets.',
+          'Day 3 (Feb 11, 2027): Exclusively for school students.',
         ],
       },
     ],
@@ -146,12 +146,12 @@ export const EVENT_PAGES: EventPageSpec[] = [
       {
         label: 'NCC Cadets',
         fee: 'FREE (₹0)',
-        note: 'Valid NCC Regiment Number required once session registration opens.',
+        note: 'Valid NCC Regiment Number required once Officer Conclave registration opens.',
       },
       {
         label: 'Common Person / Students',
         fee: '₹250',
-        note: 'Applicable for non-NCC participants once session registration opens.',
+        note: 'Applicable for non-NCC participants once Officer Conclave registration opens.',
       },
     ],
   },
@@ -160,22 +160,23 @@ export const EVENT_PAGES: EventPageSpec[] = [
     route: '/competitions/warfare-drill',
     category: 'Competition',
     title: 'Warfare — Contingent Drill',
-    subtitle: 'NCC Cadet Competition · Feb 10–12, 2027',
-    audience: 'NCC Cadets (Regiment Number Required)',
+    subtitle: 'NCC Cadet Competition · Feb 9–11, 2027',
+    audience: 'NCC Cadets (1 Registration Per Contingent)',
     feeSummary: '₹450',
     overviewDesc:
-      'Precision squad and contingent drill competition testing discipline, coordination, command bearing, and turnout among NCC contingents.',
+      'Precision squad and contingent drill competition testing discipline, coordination, command bearing, and turnout among NCC contingents. Only one person (Contingent Commander) needs to register per contingent.',
     registerTrack: 'warfare-drill',
     highlights: [
+      'One registration per contingent is sufficient — only the Contingent Commander needs to register for the squad',
       'Exclusive to NCC Cadets (Regiment Number, Unit, Wing & Rank required)',
       'Tests turn-out, marching precision, word of command, and squad cohesion',
-      'Registration fee: ₹450 (payment link will be updated once received)',
-      'Event Dates: February 10, 11 & 12, 2027',
+      'Registration fee: ₹450 per contingent · Event Dates: February 9, 10 & 11, 2027',
     ],
     details: [
       {
         heading: 'Competition Format & Rules',
         points: [
+          'One Registration Per Contingent: Only 1 person (Contingent Commander / Team Lead) needs to submit the registration form on behalf of the entire squad.',
           'Contingents perform ceremonial inspection, squad march-past, and command sequences.',
           'Judged on turnout, synchronization, drill discipline, and commander bearing.',
           'Participants must carry their valid NCC Cadet ID / Institution ID and Regiment Number.',
@@ -184,7 +185,7 @@ export const EVENT_PAGES: EventPageSpec[] = [
       {
         heading: 'Required Registration Details',
         points: [
-          'Contingent Commander / Participant Full Name, Email, Phone & Alternate Contact.',
+          'Contingent Commander Full Name, Email, Phone & Alternate Contact (1 entry covers the full contingent).',
           'College / Institution, Department & Year, Gender.',
           'NCC Unit / Battalion, Wing (Army / Navy / Air), Rank, and Regiment Number.',
           'Contingent size and squad member names / regiment numbers.',
@@ -195,7 +196,7 @@ export const EVENT_PAGES: EventPageSpec[] = [
       {
         label: 'Warfare — Drill Competition',
         fee: '₹450',
-        note: 'NCC Regiment Number mandatory. Payment link will be updated shortly.',
+        note: 'One registration per contingent is sufficient. NCC Regiment Number mandatory; payment link will be updated shortly.',
       },
     ],
   },
@@ -204,7 +205,7 @@ export const EVENT_PAGES: EventPageSpec[] = [
     route: '/competitions/warfare-ot',
     category: 'Competition',
     title: 'Warfare — Obstacle Training (OT)',
-    subtitle: 'NCC Cadet Competition · Feb 10–12, 2027',
+    subtitle: 'NCC Cadet Competition · Feb 9–11, 2027',
     audience: 'NCC Cadets (Regiment Number Required)',
     feeSummary: '₹200',
     overviewDesc:
@@ -214,7 +215,7 @@ export const EVENT_PAGES: EventPageSpec[] = [
       'Exclusive to NCC Cadets (Regiment Number, Unit, Wing & Rank required)',
       'Timed obstacle course evaluating speed, endurance, and technique',
       'Registration fee: ₹200 (payment link will be updated once received)',
-      'Event Dates: February 10, 11 & 12, 2027',
+      'Event Dates: February 9, 10 & 11, 2027',
     ],
     details: [
       {
@@ -247,7 +248,7 @@ export const EVENT_PAGES: EventPageSpec[] = [
     route: '/competitions/triquest',
     category: 'Competition',
     title: 'TriQuest',
-    subtitle: 'For Defence Aspirants · SSB Selection Competition · Feb 10–12, 2027',
+    subtitle: 'For Defence Aspirants · SSB Selection Competition · Feb 9–11, 2027',
     audience: 'Defence Aspirants & NCC Cadets',
     feeSummary: '₹500',
     overviewDesc:
@@ -257,7 +258,7 @@ export const EVENT_PAGES: EventPageSpec[] = [
       'Open to defence aspirants, college students, and NCC cadets',
       'Covers leadership, communication, problem-solving and strategic thinking',
       'Registration fee: ₹500 (payment link will be updated once received)',
-      'Event Dates: February 10, 11 & 12, 2027',
+      'Event Dates: February 9, 10 & 11, 2027',
     ],
     details: [
       {
@@ -292,7 +293,7 @@ export const EVENT_PAGES: EventPageSpec[] = [
     title: 'Exhibition Stalls & Performances',
     subtitle: 'Service Stalls, Defence Tech & Live Demonstrations',
     audience: 'Expo Visitors, Institutions & Defence Partners',
-    feeSummary: 'Partner Inquiry · Feb 10–12, 2027',
+    feeSummary: 'Partner Inquiry · Feb 9–11, 2027',
     overviewDesc:
       'Service & organisation stalls, indigenous defence technology & startup stalls, and live demonstrations by defence units.',
     registerTrack: 'sponsor',
@@ -300,7 +301,7 @@ export const EVENT_PAGES: EventPageSpec[] = [
       'Service & organisation stalls: Army, Navy, Air Force, Coast Guard & Paramilitary',
       'Defence technology & startup stalls: Aerospace, robotics, unmanned systems & simulation',
       'Performances & demonstrations by defence units',
-      'Event Dates: February 10, 11 & 12, 2027',
+      'Event Dates: February 9, 10 & 11, 2027',
     ],
     details: [
       {
@@ -341,7 +342,7 @@ export interface PricingRow {
 export const PRICING_TABLE: PricingRow[] = [
   {
     track: 'visitor',
-    name: 'Sessions & Expo Pass',
+    name: 'Officer Conclave & Expo Pass',
     category: 'Event',
     nccFee: 'FREE (₹0)',
     commonFee: '₹250',

@@ -13,7 +13,7 @@ interface NavbarProps {
 
 const NAV_LINKS: { label: string; route: DceRoute }[] = [
   { label: 'Overview', route: '/' },
-  { label: 'Sessions', route: '/events/sessions' },
+  { label: 'Officer Conclave', route: '/events/sessions' },
   { label: 'Warfare Drill', route: '/competitions/warfare-drill' },
   { label: 'Warfare OT', route: '/competitions/warfare-ot' },
   { label: 'TriQuest', route: '/competitions/triquest' },
@@ -66,7 +66,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                 Kumaraguru <span className="text-[#cc332e]">DCE</span>
               </div>
               <div className="font-mono text-[10px] font-bold uppercase tracking-widest text-white/60 mt-0.5">
-                FEB 10–12 // 2027
+                FEB 9–11 // 2027
               </div>
             </div>
           </button>

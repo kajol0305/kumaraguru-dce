@@ -38,21 +38,21 @@ interface DceOverviewPageProps {
 const MISSION_DAYS = [
   {
     code: 'DAY 01',
-    date: 'FEB 10, 2027',
+    date: 'FEB 9, 2027',
     title: 'College & Cadet Conclave',
-    detail: 'Opening ceremony, officer-led career briefings, defence stalls, and initial competition heats.',
+    detail: 'Opening ceremony, Officer Conclave career briefings, defence stalls, and initial competition heats.',
     audience: 'College Students · Defence Aspirants · NCC Cadets',
   },
   {
     code: 'DAY 02',
-    date: 'FEB 11, 2027',
-    title: 'TriQuest & Warfare Finals',
-    detail: 'Warfare Contingent Drill & OT challenges, TriQuest SSB stages, and institutional exhibits.',
+    date: 'FEB 10, 2027',
+    title: 'TriQuest & Warfare Finals · Officer Conclave',
+    detail: 'TriQuest & Warfare Finals alongside Officer Conclave.',
     audience: 'College Students · Defence Aspirants · NCC Cadets',
   },
   {
     code: 'DAY 03',
-    date: 'FEB 12, 2027',
+    date: 'FEB 11, 2027',
     title: 'School Outreach Horizon',
     detail: 'Dedicated Armed Forces career awareness & live exhibition tour exclusively for school students.',
     audience: 'Exclusively for School Students',
@@ -61,12 +61,12 @@ const MISSION_DAYS = [
 
 const MARQUEE_ITEMS = [
   'DEFENCE CAREER EXPO 2027',
-  'FEB 10 · 11 · 12, 2027',
+  'FEB 9 · 10 · 11, 2027',
   'VANGUARD: STRONGER STRATEGIC HORIZON',
   'WARFARE DRILL // ₹450',
   'WARFARE OT // ₹200',
   'TRIQUEST SSB // ₹500',
-  'SESSIONS // WILL UPDATE SOON',
+  'OFFICER CONCLAVE // WILL UPDATE SOON',
   'NCC OF KUMARAGURU INSTITUTIONS',
 ];
 

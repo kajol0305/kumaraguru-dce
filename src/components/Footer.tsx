@@ -47,7 +47,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, onOpenOrganizer }) =
             onClick={() => onNavigate('/events/sessions')}
             className="hover:text-[#cc332e] transition-colors"
           >
-            Sessions
+            Officer Conclave
           </button>
           <button
             type="button"

@@ -31,7 +31,7 @@ const TRACK_LABELS: Record<Exclude<RegistrationTrack, 'warfare-fitness'>, string
   'warfare-drill': 'Warfare: Drill (₹450)',
   'warfare-ot': 'Warfare: OT (₹200)',
   triquest: 'TriQuest (₹500)',
-  visitor: 'Sessions (Will update soon)',
+  visitor: 'Officer Conclave (Will update soon)',
   sponsor: 'Exhibition Stall / Partner',
 };
 
@@ -291,11 +291,11 @@ export const RegistrationModal: React.FC<RegistrationModalProps> = ({
             <div className="rounded-2xl bg-[#252525] text-[#ffffff] p-7 text-center space-y-4 border-2 border-[#cc332e]">
               <Clock className="w-11 h-11 text-[#cc332e] mx-auto" />
               <div className="inline-block px-3 py-1 rounded-full bg-[#cc332e] text-[#ffffff] text-[11px] font-extrabold uppercase tracking-widest">
-                Officer-Led Sessions
+                Officer Conclave
               </div>
               <h4 className="text-2xl font-black">Will update soon</h4>
               <p className="text-sm text-white/80 max-w-md mx-auto leading-relaxed">
-                Session registration and schedules for <strong>{EVENT_DATES}</strong> will be updated soon (Free for NCC Cadets · ₹250 for Common Person). Competition registrations are open now:
+                Officer Conclave registration and schedules for <strong>{EVENT_DATES}</strong> will be updated soon (Free for NCC Cadets · ₹250 for Common Person). Competition registrations are open now:
               </p>
               <div className="flex flex-wrap justify-center gap-2 pt-1">
                 <button
@@ -331,8 +331,13 @@ export const RegistrationModal: React.FC<RegistrationModalProps> = ({
                         Participant Category
                       </div>
                       {isWarfare ? (
-                        <div className="text-xs font-bold text-white/90 mt-1">
-                          NCC Cadets Only (Regiment Number, Unit, Wing &amp; Rank Required)
+                        <div className="text-xs font-bold text-white/90 mt-1 space-y-1">
+                          <div>NCC Cadets Only (Regiment Number, Unit, Wing &amp; Rank Required)</div>
+                          {track === 'warfare-drill' && (
+                            <div className="inline-block px-2.5 py-1 rounded-lg bg-[#cc332e]/25 border border-[#cc332e]/50 text-[#ffffff] text-[11px]">
+                              Note: Only 1 person (Contingent Commander) needs to register per contingent.
+                            </div>
+                          )}
                         </div>
                       ) : (
                         <div className="mt-1.5 inline-flex rounded-full bg-white/10 p-1 gap-1">

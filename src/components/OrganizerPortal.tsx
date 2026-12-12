@@ -36,7 +36,7 @@ interface OrganizerPortalProps {
 }
 
 const TRACK_NAMES: Record<RegistrationTrack, string> = {
-  visitor: 'Sessions & Expo Pass',
+  visitor: 'Officer Conclave & Expo Pass',
   'warfare-drill': 'Warfare · Drill',
   'warfare-ot': 'Warfare · OT',
   'warfare-fitness': 'Warfare · Fitness',
@@ -459,7 +459,7 @@ export const OrganizerPortal: React.FC<OrganizerPortalProps> = ({ isOpen, onClos
                 {[
                   { label: 'Total Entries', value: counts.total, color: 'bg-[#252525] text-[#ffffff]' },
                   {
-                    label: 'Sessions',
+                    label: 'Officer Conclave',
                     value: counts.sessions,
                     color: 'bg-[#ffffff] text-[#252525] border border-[#252525]/20',
                   },
@@ -514,7 +514,7 @@ export const OrganizerPortal: React.FC<OrganizerPortalProps> = ({ isOpen, onClos
                     <option value="warfare-drill">Warfare · Drill</option>
                     <option value="warfare-ot">Warfare · OT</option>
                     <option value="triquest">TriQuest</option>
-                    <option value="visitor">Sessions &amp; Expo Pass</option>
+                    <option value="visitor">Officer Conclave &amp; Expo Pass</option>
                     <option value="sponsor">Partner / Stall</option>
                   </select>
 
