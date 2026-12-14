@@ -81,7 +81,7 @@ const SHOWCASE_CARDS: ShowcaseCard[] = [
     id: 'warfare',
     tag: 'Competition · Drill & OT',
     title: 'Warfare',
-    accentGradient: 'from-[#1a1a1a] via-[#2b1010] to-[#cc332e]/80',
+    accentGradient: 'from-[#1a1a1a] via-[#2b1010] to-[#cc332e]/85',
     description:
       'Flagship tactical competition bringing together Contingent Drill (₹450 · 1 registration per contingent) and Obstacle Training / OT (₹200) under one unified arena.',
     route: '/competitions/warfare',
@@ -103,7 +103,7 @@ const SHOWCASE_CARDS: ShowcaseCard[] = [
     id: 'conclave',
     tag: 'Conclave · Will update soon',
     title: 'Officer Conclave',
-    accentGradient: 'from-[#141414] via-[#252525] to-[#cc332e]/70',
+    accentGradient: 'from-[#141414] via-[#252525] to-[#cc332e]/75',
     description:
       'Direct interaction with invited Armed Forces officers and career guidance for Army, Navy, Air Force & Coast Guard entry schemes (Free for NCC Cadets · ₹250 for Common Person).',
     route: '/events/sessions',
@@ -148,9 +148,8 @@ export const DceOverviewPage: React.FC<DceOverviewPageProps> = ({
 
   return (
     <div className="bg-[#ffffff] text-[#252525]">
-      {/* 1. Centered High-Impact Hero (Black / Rich Red / White) */}
+      {/* 1. Centered High-Impact Hero */}
       <section className="relative pt-24 pb-16 lg:pt-28 lg:pb-20 bg-gradient-to-b from-[#161616] via-[#252525] to-[#1a0d0d] text-[#ffffff] dce-grid-dark overflow-hidden">
-        {/* Dramatic Red Radial Glows */}
         <div
           className="pointer-events-none absolute -top-20 left-1/2 -translate-x-1/2 w-[44rem] h-[28rem] rounded-full bg-[#cc332e]/30 blur-3xl animate-pulse"
           aria-hidden="true"
@@ -163,12 +162,11 @@ export const DceOverviewPage: React.FC<DceOverviewPageProps> = ({
         <div className="relative max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-7">
           {/* Centered Top Theme Ribbon + Emblem */}
           <div className="animate-hero-1 flex flex-col items-center gap-5">
-            <div className="inline-flex items-center gap-2.5 px-5 py-2 rounded-full bg-[#cc332e] text-[#ffffff] text-xs sm:text-sm font-bold uppercase tracking-[0.18em] shadow-[0_0_28px_rgba(204,51,46,0.6)]">
+            <div className="inline-flex items-center gap-2.5 px-6 py-2 rounded-full bg-[#cc332e] text-[#ffffff] text-sm sm:text-base font-extrabold uppercase tracking-[0.16em] shadow-[0_0_28px_rgba(204,51,46,0.6)]">
               <span className="w-2.5 h-2.5 rounded-full bg-[#ffffff] animate-pulse" />
               <span>Vanguard · Towards a Stronger Strategic Horizon</span>
             </div>
 
-            {/* Centered DCE Emblem with Red Pulse Ring */}
             <div className="relative flex justify-center">
               <div
                 className="animate-radar absolute inset-0 m-auto w-32 h-32 sm:w-36 sm:h-36 rounded-2xl border-2 border-[#cc332e]/70 pointer-events-none"
@@ -186,14 +184,14 @@ export const DceOverviewPage: React.FC<DceOverviewPageProps> = ({
 
           {/* Centered Giant Display Headline */}
           <div className="animate-hero-2 space-y-4">
-            <h1 className="text-5xl sm:text-7xl lg:text-[5.75rem] font-extrabold uppercase tracking-tight leading-[0.94] text-[#ffffff]">
+            <h1 className="text-5xl sm:text-7xl lg:text-[6rem] font-extrabold uppercase tracking-tight leading-[0.94] text-[#ffffff]">
               Defence Career Expo{' '}
-              <span className="inline-block px-4 py-0.5 rounded-xl bg-[#cc332e] text-[#ffffff] shadow-[0_10px_30px_rgba(204,51,46,0.5)]">
+              <span className="inline-block px-4 py-0.5 rounded-tl-2xl rounded-br-2xl rounded-tr-md rounded-bl-md bg-[#cc332e] text-[#ffffff] shadow-[0_10px_30px_rgba(204,51,46,0.5)]">
                 2027
               </span>
             </h1>
 
-            <p className="text-lg sm:text-2xl font-bold text-[#ffffff]/95 max-w-3xl mx-auto">
+            <p className="text-xl sm:text-2xl font-bold text-[#ffffff]/95 max-w-3xl mx-auto">
               NCC of{' '}
               <span className="text-[#ff5752] underline decoration-[#cc332e] decoration-4 underline-offset-4">
                 Kumaraguru Institutions
@@ -201,7 +199,7 @@ export const DceOverviewPage: React.FC<DceOverviewPageProps> = ({
               · {EVENT_DATES}
             </p>
 
-            <p className="text-base sm:text-lg text-white/80 leading-relaxed max-w-2xl mx-auto">
+            <p className="text-base sm:text-xl text-white/85 leading-relaxed max-w-3xl mx-auto">
               {EXECUTIVE_SUMMARY.intro}
             </p>
           </div>
@@ -211,23 +209,23 @@ export const DceOverviewPage: React.FC<DceOverviewPageProps> = ({
             <button
               type="button"
               onClick={() => onOpenModal('triquest')}
-              className="btn-shine inline-flex items-center gap-2.5 px-8 py-4 rounded-full bg-[#cc332e] hover:bg-[#b52b27] text-[#ffffff] text-base font-extrabold shadow-[0_10px_30px_rgba(204,51,46,0.55)] hover:-translate-y-0.5 transition-all"
+              className="btn-shine inline-flex items-center gap-2.5 px-8 py-4 rounded-full bg-[#cc332e] hover:bg-[#b52b27] text-[#ffffff] text-base sm:text-lg font-extrabold shadow-[0_10px_30px_rgba(204,51,46,0.55)] hover:-translate-y-0.5 transition-all"
             >
               <span>Register for Competitions</span>
               <ArrowRight className="w-5 h-5" />
             </button>
             <a
               href="#events"
-              className="inline-flex items-center gap-2 px-8 py-4 rounded-full bg-[#ffffff] hover:bg-white/90 text-[#252525] text-base font-extrabold border-2 border-[#cc332e] shadow-xl hover:-translate-y-0.5 transition-all"
+              className="inline-flex items-center gap-2 px-8 py-4 rounded-full bg-[#ffffff] hover:bg-white/90 text-[#252525] text-base sm:text-lg font-extrabold border-2 border-[#cc332e] shadow-xl hover:-translate-y-0.5 transition-all"
             >
               <span>Explore Events</span>
             </a>
           </div>
 
-          {/* Centered 3-Day Schedule Selector */}
-          <div className="animate-hero-4 max-w-3xl mx-auto rounded-3xl bg-black/60 border-2 border-[#cc332e]/50 p-5 sm:p-6 text-left space-y-4 shadow-[0_12px_40px_rgba(204,51,46,0.22)]">
+          {/* Centered Beveled 3-Day Schedule Selector */}
+          <div className="animate-hero-4 max-w-4xl mx-auto rounded-tl-[2.5rem] rounded-br-[2.5rem] rounded-tr-xl rounded-bl-xl bg-black/65 border-2 border-[#cc332e]/55 p-6 sm:p-8 text-left space-y-4 shadow-[0_12px_40px_rgba(204,51,46,0.22)]">
             <div className="flex flex-wrap items-center justify-between gap-3">
-              <span className="text-xs sm:text-sm font-bold uppercase tracking-wider text-[#ff6b66]">
+              <span className="text-sm sm:text-base font-extrabold uppercase tracking-wider text-[#ff6b66]">
                 3-Day Event Schedule ({EVENT_DATES_SHORT})
               </span>
               <div className="flex flex-wrap gap-2">
@@ -236,10 +234,10 @@ export const DceOverviewPage: React.FC<DceOverviewPageProps> = ({
                     key={day.code}
                     type="button"
                     onClick={() => setActiveDayIdx(idx)}
-                    className={`px-4 py-1.5 rounded-full text-xs sm:text-sm font-extrabold transition-all ${
+                    className={`px-5 py-2 rounded-tl-xl rounded-br-xl rounded-tr-sm rounded-bl-sm text-sm font-extrabold transition-all ${
                       activeDayIdx === idx
                         ? 'bg-[#cc332e] text-[#ffffff] shadow-[0_0_15px_rgba(204,51,46,0.6)]'
-                        : 'bg-white/10 text-white/75 hover:bg-white/20 hover:text-white'
+                        : 'bg-white/10 text-white/80 hover:bg-white/20 hover:text-white'
                     }`}
                   >
                     {day.code}
@@ -250,16 +248,18 @@ export const DceOverviewPage: React.FC<DceOverviewPageProps> = ({
 
             <div
               key={activeDay.code}
-              className="animate-page-enter flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-3 border-t border-white/15"
+              className="animate-page-enter flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-4 border-t border-dashed border-white/20"
             >
               <div>
-                <div className="text-xs sm:text-sm font-bold text-[#ff6b66]">{activeDay.date}</div>
-                <div className="text-lg sm:text-xl font-extrabold text-[#ffffff] mt-0.5">
+                <div className="text-sm sm:text-base font-extrabold text-[#ff6b66]">
+                  {activeDay.date}
+                </div>
+                <div className="text-xl sm:text-2xl font-extrabold text-[#ffffff] mt-0.5">
                   {activeDay.title}
                 </div>
-                <p className="text-sm text-white/80 mt-0.5">{activeDay.detail}</p>
+                <p className="text-base text-white/85 mt-1">{activeDay.detail}</p>
               </div>
-              <span className="px-4 py-2 rounded-full bg-[#cc332e]/20 border border-[#cc332e]/50 text-xs sm:text-sm font-bold text-white shrink-0 self-start sm:self-center">
+              <span className="px-5 py-2.5 rounded-full bg-[#cc332e]/25 border border-[#cc332e]/60 text-sm font-bold text-white shrink-0 self-start sm:self-center">
                 {activeDay.audience}
               </span>
             </div>
@@ -269,25 +269,27 @@ export const DceOverviewPage: React.FC<DceOverviewPageProps> = ({
             <a
               href="#events"
               aria-label="Scroll to Events & Competitions"
-              className="inline-flex items-center justify-center w-10 h-10 rounded-full bg-[#cc332e] hover:bg-[#b52b27] text-white shadow-lg transition-transform hover:translate-y-0.5"
+              className="inline-flex items-center justify-center w-11 h-11 rounded-full bg-[#cc332e] hover:bg-[#b52b27] text-white shadow-lg transition-transform hover:translate-y-0.5"
             >
               <ChevronDown className="w-5 h-5" />
             </a>
           </div>
         </div>
 
-        {/* Centered At-a-Glance Cards */}
+        {/* Distinct Diagonal-Cut At-a-Glance Cards */}
         <div className="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 mt-12">
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
             {EVENT_AT_A_GLANCE.map((item) => (
               <div
                 key={item.label}
-                className="rounded-2xl bg-black/55 border border-[#cc332e]/35 hover:border-[#cc332e] p-5 text-center transition-all hover:-translate-y-0.5 shadow-md"
+                className="rounded-tl-[1.75rem] rounded-br-[1.75rem] rounded-tr-md rounded-bl-md bg-black/60 border border-[#cc332e]/40 border-l-4 border-l-[#cc332e] hover:border-[#cc332e] p-5 sm:p-6 text-left transition-all hover:-translate-y-0.5 shadow-md"
               >
-                <div className="text-xs font-extrabold uppercase tracking-wider text-[#ff6b66]">
+                <div className="text-xs sm:text-sm font-extrabold uppercase tracking-wider text-[#ff6b66]">
                   {item.label}
                 </div>
-                <div className="mt-1.5 text-base font-bold text-[#ffffff]">{item.value}</div>
+                <div className="mt-1.5 text-base sm:text-lg font-bold text-[#ffffff] leading-snug">
+                  {item.value}
+                </div>
               </div>
             ))}
           </div>
@@ -295,36 +297,36 @@ export const DceOverviewPage: React.FC<DceOverviewPageProps> = ({
       </section>
 
       {/* Bold Red Kinetic Marquee Strip */}
-      <div className="marquee-wrapper bg-[#cc332e] text-[#ffffff] border-y-2 border-[#252525] overflow-hidden py-3.5 select-none shadow-md">
-        <div className="animate-marquee items-center gap-8 text-sm sm:text-base font-extrabold uppercase tracking-widest">
+      <div className="marquee-wrapper bg-[#cc332e] text-[#ffffff] border-y-2 border-[#252525] overflow-hidden py-4 select-none shadow-md">
+        <div className="animate-marquee items-center gap-8 text-base sm:text-lg font-extrabold uppercase tracking-widest">
           {[...MARQUEE_ITEMS, ...MARQUEE_ITEMS].map((txt, i) => (
             <span key={`${txt}-${i}`} className="inline-flex items-center gap-8 whitespace-nowrap">
               <span>{txt}</span>
-              <span className="text-[#252525] text-lg">✦</span>
+              <span className="text-[#252525] text-xl">✦</span>
             </span>
           ))}
         </div>
       </div>
 
-      {/* 2. Events & Competitions — Centered Header & Bold Black-Red Interactive Cards */}
+      {/* 2. Events & Competitions — Beveled Tactical Interactive Panels */}
       <section id="events" className="py-16 lg:py-24 bg-[#ffffff] dce-grid-light">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
           <div className="reveal-up text-center max-w-3xl mx-auto space-y-3">
-            <span className="inline-block px-4 py-1.5 rounded-full bg-[#cc332e] text-[#ffffff] text-xs font-extrabold uppercase tracking-[0.18em] shadow-sm">
+            <span className="inline-block px-5 py-1.5 rounded-full bg-[#cc332e] text-[#ffffff] text-sm font-extrabold uppercase tracking-[0.16em] shadow-sm">
               Events &amp; Competitions
             </span>
-            <h2 className="text-4xl sm:text-6xl lg:text-7xl font-extrabold uppercase tracking-tight text-[#252525]">
+            <h2 className="text-5xl sm:text-6xl lg:text-7xl font-extrabold uppercase tracking-tight text-[#252525]">
               Explore DCE 2027
             </h2>
             <div className="w-16 h-1.5 bg-[#cc332e] mx-auto rounded-full" />
-            <p className="text-base sm:text-lg text-[#252525]/75">
+            <p className="text-base sm:text-xl text-[#252525]/80 font-medium">
               Overview of DCE 2027 ({EVENT_DATES_SHORT}). Tap any card to preview details, then select{' '}
               <strong className="text-[#cc332e]">Explore More</strong> to open its full page.
             </p>
           </div>
 
-          {/* SINE-Style Interactive Expand Cards in Rich Black + Red + White (Photo-Free, No NCC tags) */}
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8">
+          {/* SINE-Style Interactive Panels with Distinctive Diagonal Beveled Shape */}
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-7 lg:gap-9">
             {SHOWCASE_CARDS.map((card, idx) => {
               const isExpanded = expandedCardId === card.id;
 
@@ -332,13 +334,13 @@ export const DceOverviewPage: React.FC<DceOverviewPageProps> = ({
                 <div
                   key={card.id}
                   style={{ transitionDelay: `${idx * 50}ms` }}
-                  className="reveal-up group relative h-[300px] sm:h-[320px] rounded-3xl overflow-hidden border-2 border-[#cc332e]/80 shadow-[0_14px_35px_rgba(204,51,46,0.18)] hover:shadow-[0_18px_45px_rgba(204,51,46,0.34)] transition-all duration-300"
+                  className="reveal-up group relative h-[320px] sm:h-[340px] rounded-tl-[2.75rem] rounded-br-[2.75rem] rounded-tr-xl rounded-bl-xl overflow-hidden border-2 border-[#cc332e]/85 shadow-[0_14px_35px_rgba(204,51,46,0.18)] hover:shadow-[0_18px_45px_rgba(204,51,46,0.34)] transition-all duration-300"
                 >
                   {!isExpanded ? (
                     <button
                       type="button"
                       onClick={() => setExpandedCardId(card.id)}
-                      className={`relative w-full h-full text-left bg-gradient-to-br ${card.accentGradient} p-7 sm:p-8 flex flex-col justify-between focus:outline-none`}
+                      className={`relative w-full h-full text-left bg-gradient-to-br ${card.accentGradient} p-7 sm:p-9 flex flex-col justify-between focus:outline-none`}
                     >
                       <div
                         className="pointer-events-none absolute -right-10 -top-10 w-52 h-52 rounded-full bg-[#cc332e]/30 blur-xl"
@@ -346,8 +348,11 @@ export const DceOverviewPage: React.FC<DceOverviewPageProps> = ({
                       />
 
                       <div className="relative flex items-center justify-between gap-2">
-                        <span className="inline-block px-4 py-1.5 rounded-full bg-[#cc332e] text-[#ffffff] text-xs sm:text-sm font-extrabold tracking-wide shadow-md">
+                        <span className="inline-block px-4 py-1.5 rounded-full bg-[#cc332e] text-[#ffffff] text-sm font-extrabold tracking-wide shadow-md">
                           {card.tag}
+                        </span>
+                        <span className="font-display text-3xl font-extrabold text-white/25">
+                          0{idx + 1}
                         </span>
                       </div>
 
@@ -357,11 +362,11 @@ export const DceOverviewPage: React.FC<DceOverviewPageProps> = ({
                             {card.title}
                           </h3>
                           {card.subEvents && (
-                            <div className="mt-3 flex flex-wrap gap-2">
+                            <div className="mt-3.5 flex flex-wrap gap-2">
                               {card.subEvents.map((sub) => (
                                 <span
                                   key={sub.label}
-                                  className="px-3 py-1 rounded-full bg-black/45 border border-[#cc332e]/60 text-xs sm:text-sm font-bold text-[#ffffff]"
+                                  className="px-3.5 py-1 rounded-full bg-black/50 border border-[#cc332e]/60 text-sm font-bold text-[#ffffff]"
                                 >
                                   {sub.label} · {sub.fee}
                                 </span>
@@ -375,10 +380,10 @@ export const DceOverviewPage: React.FC<DceOverviewPageProps> = ({
                       </div>
                     </button>
                   ) : (
-                    <div className="relative w-full h-full bg-gradient-to-br from-[#b82824] via-[#7e1916] to-[#1a1a1a] text-[#ffffff] p-7 sm:p-8 flex flex-col justify-between">
+                    <div className="relative w-full h-full bg-gradient-to-br from-[#b82824] via-[#7e1916] to-[#1a1a1a] text-[#ffffff] p-7 sm:p-9 flex flex-col justify-between">
                       <div className="space-y-3.5">
                         <div className="flex items-center justify-between gap-3">
-                          <span className="px-3.5 py-1 rounded-full bg-[#ffffff] text-[#cc332e] text-xs sm:text-sm font-extrabold tracking-wide">
+                          <span className="px-4 py-1.5 rounded-full bg-[#ffffff] text-[#cc332e] text-sm font-extrabold tracking-wide">
                             {card.title}
                           </span>
                           <button
@@ -387,11 +392,11 @@ export const DceOverviewPage: React.FC<DceOverviewPageProps> = ({
                             aria-label={`Close ${card.title} preview`}
                             className="p-2 rounded-full bg-black/30 hover:bg-black/50 text-white transition-colors"
                           >
-                            <X className="w-4 h-4" />
+                            <X className="w-5 h-5" />
                           </button>
                         </div>
 
-                        <p className="text-sm sm:text-base font-medium text-white/95 leading-relaxed">
+                        <p className="text-base sm:text-lg font-medium text-white/95 leading-relaxed">
                           {card.description}
                         </p>
 
@@ -402,7 +407,7 @@ export const DceOverviewPage: React.FC<DceOverviewPageProps> = ({
                                 key={sub.label}
                                 type="button"
                                 onClick={() => onNavigate(sub.route)}
-                                className="px-3.5 py-1.5 rounded-xl bg-black/35 hover:bg-[#ffffff] hover:text-[#252525] border border-white/25 text-xs sm:text-sm font-bold text-[#ffffff] transition-colors"
+                                className="px-4 py-2 rounded-xl bg-black/35 hover:bg-[#ffffff] hover:text-[#252525] border border-white/25 text-sm font-bold text-[#ffffff] transition-colors"
                               >
                                 {sub.label} ({sub.fee}) →
                               </button>
@@ -415,7 +420,7 @@ export const DceOverviewPage: React.FC<DceOverviewPageProps> = ({
                         <button
                           type="button"
                           onClick={() => onNavigate(card.route)}
-                          className="px-6 py-2.5 rounded-xl bg-[#ffffff] hover:bg-[#252525] text-[#252525] hover:text-[#ffffff] text-sm font-extrabold shadow-lg transition-colors"
+                          className="px-6 py-3 rounded-tl-xl rounded-br-xl rounded-tr-sm rounded-bl-sm bg-[#ffffff] hover:bg-[#252525] text-[#252525] hover:text-[#ffffff] text-base font-extrabold shadow-lg transition-colors"
                         >
                           Explore More
                         </button>
@@ -432,27 +437,27 @@ export const DceOverviewPage: React.FC<DceOverviewPageProps> = ({
       {/* Dynamic Crimson Hazard Divider */}
       <div className="h-3 w-full dce-hazard-stripe" aria-hidden="true" />
 
-      {/* 3. Registration Fees & Eligibility */}
+      {/* 3. Fees & Eligibility — Split Pass / Ticket Board Shape (Completely Different from Standard Boxes) */}
       <section className="py-16 lg:py-24 bg-[#1c1c1c] text-[#ffffff] dce-grid-dark">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
-          <div className="reveal-up text-center max-w-2xl mx-auto space-y-3">
-            <span className="inline-block px-4 py-1.5 rounded-full bg-[#cc332e] text-[#ffffff] text-xs font-extrabold uppercase tracking-widest">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
+          <div className="reveal-up text-center max-w-3xl mx-auto space-y-3">
+            <span className="inline-block px-5 py-1.5 rounded-full bg-[#cc332e] text-[#ffffff] text-sm font-extrabold uppercase tracking-widest">
               Registration Fees
             </span>
-            <h2 className="text-4xl sm:text-6xl font-extrabold uppercase tracking-tight">
+            <h2 className="text-5xl sm:text-6xl font-extrabold uppercase tracking-tight">
               Fees &amp; Eligibility
             </h2>
             <div className="w-16 h-1.5 bg-[#cc332e] mx-auto rounded-full" />
-            <p className="text-base text-white/80">
+            <p className="text-base sm:text-xl text-white/85">
               Switch your category to view exact fees. NCC Cadets must provide a valid{' '}
               <strong className="text-[#ffffff]">Regiment Number</strong>.
             </p>
 
-            <div className="pt-2 inline-flex items-center p-1.5 rounded-full bg-black border-2 border-[#cc332e]/50">
+            <div className="pt-2 inline-flex items-center p-1.5 rounded-full bg-black border-2 border-[#cc332e]/60">
               <button
                 type="button"
                 onClick={() => setFeePreviewType('ncc-cadet')}
-                className={`inline-flex items-center gap-1.5 px-5 py-2.5 rounded-full text-xs sm:text-sm font-extrabold transition-colors ${
+                className={`inline-flex items-center gap-2 px-6 py-3 rounded-full text-sm sm:text-base font-extrabold transition-colors ${
                   feePreviewType === 'ncc-cadet'
                     ? 'bg-[#cc332e] text-[#ffffff]'
                     : 'text-white/75 hover:text-white'
@@ -464,7 +469,7 @@ export const DceOverviewPage: React.FC<DceOverviewPageProps> = ({
               <button
                 type="button"
                 onClick={() => setFeePreviewType('common')}
-                className={`inline-flex items-center gap-1.5 px-5 py-2.5 rounded-full text-xs sm:text-sm font-extrabold transition-colors ${
+                className={`inline-flex items-center gap-2 px-6 py-3 rounded-full text-sm sm:text-base font-extrabold transition-colors ${
                   feePreviewType === 'common'
                     ? 'bg-[#cc332e] text-[#ffffff]'
                     : 'text-white/75 hover:text-white'
@@ -476,7 +481,8 @@ export const DceOverviewPage: React.FC<DceOverviewPageProps> = ({
             </div>
           </div>
 
-          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          {/* Wide Horizontal Split Ticket-Pass Rows (2-Column Grid) */}
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
             {PRICING_TABLE.map((row, idx) => {
               const selectedFee =
                 feePreviewType === 'ncc-cadet' ? row.nccFee : row.commonFee;
@@ -488,39 +494,56 @@ export const DceOverviewPage: React.FC<DceOverviewPageProps> = ({
                 <div
                   key={`${row.track}-${feePreviewType}`}
                   style={{ transitionDelay: `${idx * 40}ms` }}
-                  className={`reveal-up rounded-3xl border-2 p-6 flex flex-col justify-between text-center transition-all duration-300 ${
+                  className={`reveal-up rounded-tl-[2.25rem] rounded-br-[2.25rem] rounded-tr-lg rounded-bl-lg border-2 overflow-hidden flex flex-col sm:flex-row transition-all duration-300 ${
                     notEligible
                       ? 'bg-white/[0.02] border-white/10 opacity-50'
-                      : 'bg-black/60 border-[#cc332e]/45 hover:border-[#cc332e] hover:-translate-y-1 shadow-[0_8px_28px_rgba(204,51,46,0.18)]'
+                      : 'bg-black/70 border-[#cc332e]/55 hover:border-[#cc332e] shadow-[0_10px_30px_rgba(204,51,46,0.18)]'
                   }`}
                 >
-                  <div>
-                    <span className="inline-block px-3 py-1 rounded-full bg-[#cc332e] text-[#ffffff] text-[11px] font-extrabold uppercase tracking-wider mb-3">
-                      {row.status}
-                    </span>
-                    <div className="text-xs font-bold uppercase tracking-wider text-white/65">
-                      {row.category}
+                  {/* Left Chamber: Event Identity & Info */}
+                  <div className="flex-1 p-6 sm:p-7 flex flex-col justify-between gap-4 border-b sm:border-b-0 sm:border-r border-dashed border-[#cc332e]/45">
+                    <div className="space-y-2">
+                      <div className="flex flex-wrap items-center gap-2.5">
+                        <span className="px-3.5 py-1 rounded-full bg-[#cc332e] text-[#ffffff] text-xs font-extrabold uppercase tracking-wider">
+                          {row.status}
+                        </span>
+                        <span className="text-xs sm:text-sm font-bold uppercase tracking-wider text-white/70">
+                          {row.category}
+                        </span>
+                      </div>
+                      <h3 className="text-2xl sm:text-3xl font-extrabold text-[#ffffff] leading-tight">
+                        {row.name}
+                      </h3>
                     </div>
-                    <h3 className="mt-1.5 text-xl font-extrabold text-[#ffffff]">{row.name}</h3>
-                    <div className="mt-3 font-display text-5xl font-extrabold tracking-wide text-[#ff5752]">
-                      {selectedFee}
+
+                    <div>
+                      <button
+                        type="button"
+                        onClick={() => onNavigate(row.route)}
+                        className="text-sm sm:text-base font-bold text-white/90 hover:text-[#ff6b66] inline-flex items-center gap-1.5"
+                      >
+                        <span>View Full Details</span>
+                        <ArrowRight className="w-4 h-4" />
+                      </button>
                     </div>
                   </div>
 
-                  <div className="mt-6 pt-4 border-t border-white/15 flex items-center justify-between">
-                    <button
-                      type="button"
-                      onClick={() => onNavigate(row.route)}
-                      className="text-xs sm:text-sm font-bold text-white/85 hover:text-[#ff6b66] inline-flex items-center gap-1"
-                    >
-                      <span>View Page</span>
-                      <ArrowRight className="w-3.5 h-3.5" />
-                    </button>
+                  {/* Right Chamber: Fee Stub & Register Action */}
+                  <div className="sm:w-52 bg-gradient-to-b from-[#cc332e]/20 to-black/80 p-6 flex flex-row sm:flex-col items-center justify-between sm:justify-center gap-3 text-center">
+                    <div>
+                      <div className="text-xs font-bold uppercase tracking-wider text-white/65">
+                        Entry Fee
+                      </div>
+                      <div className="font-display text-4xl sm:text-5xl font-extrabold tracking-wide text-[#ff5752] leading-none mt-1">
+                        {selectedFee}
+                      </div>
+                    </div>
+
                     {!notEligible && row.track !== 'visitor' && (
                       <button
                         type="button"
                         onClick={() => onOpenModal(row.track)}
-                        className="btn-shine px-4 py-2 rounded-full bg-[#cc332e] hover:bg-[#b52b27] text-[#ffffff] text-xs font-extrabold transition-colors"
+                        className="btn-shine sm:w-full px-5 py-2.5 rounded-full bg-[#cc332e] hover:bg-[#b52b27] text-[#ffffff] text-sm font-extrabold transition-colors shadow-md"
                       >
                         Register
                       </button>
@@ -533,14 +556,14 @@ export const DceOverviewPage: React.FC<DceOverviewPageProps> = ({
         </div>
       </section>
 
-      {/* 4. Theme Vanguard, Aim & Objectives */}
+      {/* 4. Theme Vanguard, Aim & Objectives — Staggered Beveled Shapes & Bigger Wording */}
       <section className="py-16 lg:py-24 bg-[#ffffff] text-[#252525]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
           <div className="reveal-up text-center max-w-3xl mx-auto space-y-3">
-            <span className="inline-block px-4 py-1.5 rounded-full bg-[#cc332e] text-[#ffffff] text-xs font-extrabold uppercase tracking-[0.18em]">
+            <span className="inline-block px-5 py-1.5 rounded-full bg-[#cc332e] text-[#ffffff] text-sm font-extrabold uppercase tracking-[0.16em]">
               Theme &amp; Vision
             </span>
-            <h2 className="text-4xl sm:text-6xl font-extrabold uppercase tracking-tight text-[#252525]">
+            <h2 className="text-5xl sm:text-6xl font-extrabold uppercase tracking-tight text-[#252525]">
               {THEME_CONTENT.title}
             </h2>
             <div className="w-16 h-1.5 bg-[#cc332e] mx-auto rounded-full" />
@@ -548,37 +571,37 @@ export const DceOverviewPage: React.FC<DceOverviewPageProps> = ({
 
           <div className="grid lg:grid-cols-12 gap-8 items-start">
             <div className="reveal-up lg:col-span-5 space-y-6">
-              <div className="rounded-3xl bg-gradient-to-br from-[#252525] to-[#141414] text-[#ffffff] p-7 sm:p-8 space-y-4 border-t-4 border-[#cc332e] shadow-xl">
-                <div className="text-xs font-extrabold uppercase tracking-widest text-[#ff6b66]">
+              <div className="rounded-tr-[2.75rem] rounded-bl-[2.75rem] rounded-tl-xl rounded-br-xl bg-gradient-to-br from-[#252525] to-[#141414] text-[#ffffff] p-7 sm:p-8 space-y-4 border-t-4 border-[#cc332e] shadow-xl">
+                <div className="text-sm font-extrabold uppercase tracking-widest text-[#ff6b66]">
                   Vanguard Pillars
                 </div>
-                <div className="space-y-3">
+                <div className="space-y-3.5">
                   {THEME_CONTENT.pillars.map((pillar) => (
                     <div
                       key={pillar.heading}
-                      className="rounded-2xl bg-white/[0.06] border-l-4 border-[#cc332e] p-4"
+                      className="rounded-tr-2xl rounded-bl-2xl rounded-tl-md rounded-br-md bg-white/[0.06] border-l-4 border-[#cc332e] p-5"
                     >
-                      <div className="text-base font-extrabold text-[#ffffff]">
+                      <div className="text-lg font-extrabold text-[#ffffff]">
                         {pillar.heading}
                       </div>
-                      <p className="mt-1 text-sm text-white/80 leading-relaxed">{pillar.body}</p>
+                      <p className="mt-1.5 text-base text-white/85 leading-relaxed">{pillar.body}</p>
                     </div>
                   ))}
                 </div>
               </div>
 
-              <div className="rounded-3xl border-2 border-[#cc332e]/25 p-6 sm:p-7 space-y-4 bg-[#ffffff] shadow-md">
-                <div className="inline-flex items-center gap-2 text-xs sm:text-sm font-extrabold uppercase tracking-widest text-[#cc332e]">
-                  <Target className="w-4 h-4" />
+              <div className="rounded-tl-[2.5rem] rounded-br-[2.5rem] rounded-tr-xl rounded-bl-xl border-2 border-[#cc332e]/30 p-7 space-y-4 bg-[#ffffff] shadow-md">
+                <div className="inline-flex items-center gap-2 text-sm font-extrabold uppercase tracking-widest text-[#cc332e]">
+                  <Target className="w-5 h-5" />
                   <span>Our Aim</span>
                 </div>
-                <ul className="space-y-3">
+                <ul className="space-y-3.5">
                   {AIMS.map((aim) => (
                     <li
                       key={aim}
-                      className="flex items-start gap-2.5 text-sm sm:text-base font-semibold text-[#252525]"
+                      className="flex items-start gap-3 text-base sm:text-lg font-semibold text-[#252525]"
                     >
-                      <CheckCircle2 className="w-5 h-5 text-[#cc332e] shrink-0 mt-0.5" />
+                      <CheckCircle2 className="w-5 h-5 text-[#cc332e] shrink-0 mt-1" />
                       <span>{aim}</span>
                     </li>
                   ))}
@@ -587,55 +610,58 @@ export const DceOverviewPage: React.FC<DceOverviewPageProps> = ({
             </div>
 
             <div className="reveal-up lg:col-span-7 space-y-6">
-              <div className="rounded-3xl border-2 border-[#252525]/15 p-7 sm:p-8 bg-[#ffffff] space-y-5 shadow-md">
+              <div className="rounded-tl-[2.5rem] rounded-br-[2.5rem] rounded-tr-xl rounded-bl-xl border-2 border-[#252525]/15 p-7 sm:p-8 bg-[#ffffff] space-y-5 shadow-md">
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <div>
-                    <span className="text-xs font-extrabold uppercase tracking-widest text-[#cc332e]">
+                    <span className="text-sm font-extrabold uppercase tracking-widest text-[#cc332e]">
                       Core Objectives
                     </span>
                     <h3 className="text-2xl sm:text-3xl font-extrabold text-[#252525] mt-0.5">
                       Strategic Objectives of DCE 2027
                     </h3>
                   </div>
-                  <span className="text-xs font-extrabold px-3.5 py-1.5 rounded-full bg-[#cc332e] text-[#ffffff]">
+                  <span className="text-sm font-extrabold px-4 py-1.5 rounded-full bg-[#cc332e] text-[#ffffff]">
                     06 GOALS
                   </span>
                 </div>
 
-                <div className="grid sm:grid-cols-2 gap-4">
+                {/* Notched Horizontal Pill-Cut Objective Strips */}
+                <div className="space-y-3.5">
                   {OBJECTIVES.map((obj, idx) => (
                     <div
                       key={obj}
-                      className="rounded-2xl border border-[#252525]/15 hover:border-[#cc332e] bg-[#252525]/[0.02] p-4 sm:p-5 flex items-start gap-3 transition-all hover:-translate-y-0.5"
+                      className="rounded-r-3xl rounded-l-xl border border-[#252525]/15 border-l-4 border-l-[#cc332e] hover:border-[#cc332e] bg-[#252525]/[0.025] p-4 sm:p-5 flex items-center gap-4 transition-all hover:translate-x-1"
                     >
-                      <span className="w-8 h-8 rounded-lg bg-[#cc332e] text-[#ffffff] text-sm font-extrabold flex items-center justify-center shrink-0">
+                      <span className="font-display w-10 h-10 rounded-full bg-[#cc332e] text-[#ffffff] text-xl font-extrabold flex items-center justify-center shrink-0">
                         0{idx + 1}
                       </span>
-                      <p className="text-sm text-[#252525]/85 leading-relaxed font-medium">{obj}</p>
+                      <p className="text-base sm:text-lg text-[#252525]/90 leading-snug font-semibold">
+                        {obj}
+                      </p>
                     </div>
                   ))}
                 </div>
               </div>
 
               <div className="grid sm:grid-cols-2 gap-4">
-                <div className="rounded-2xl bg-[#252525] text-[#ffffff] p-5 sm:p-6 flex items-start gap-3 border-l-4 border-[#cc332e] shadow-md">
+                <div className="rounded-tl-[2rem] rounded-br-[2rem] rounded-tr-md rounded-bl-md bg-[#252525] text-[#ffffff] p-6 flex items-start gap-3.5 border-l-4 border-[#cc332e] shadow-md">
                   <MapPin className="w-6 h-6 text-[#cc332e] shrink-0 mt-0.5" />
                   <div>
-                    <div className="text-xs font-bold uppercase tracking-wider text-[#ff6b66]">
+                    <div className="text-xs sm:text-sm font-extrabold uppercase tracking-wider text-[#ff6b66]">
                       Venue Location
                     </div>
-                    <div className="text-sm sm:text-base font-bold mt-1">
+                    <div className="text-base sm:text-lg font-bold mt-1 leading-snug">
                       Ramanandha Adigalar Auditorium, Kumaraguru Institutions, Coimbatore
                     </div>
                   </div>
                 </div>
-                <div className="rounded-2xl border-2 border-[#cc332e]/30 bg-[#ffffff] p-5 sm:p-6 flex items-start gap-3 shadow-md">
+                <div className="rounded-tl-[2rem] rounded-br-[2rem] rounded-tr-md rounded-bl-md border-2 border-[#cc332e]/35 bg-[#ffffff] p-6 flex items-start gap-3.5 shadow-md">
                   <Users className="w-6 h-6 text-[#cc332e] shrink-0 mt-0.5" />
                   <div>
-                    <div className="text-xs font-bold uppercase tracking-wider text-[#cc332e]">
+                    <div className="text-xs sm:text-sm font-extrabold uppercase tracking-wider text-[#cc332e]">
                       Confirmed Dates
                     </div>
-                    <div className="text-sm sm:text-base font-bold text-[#252525] mt-1 inline-flex items-center gap-1.5">
+                    <div className="text-base sm:text-lg font-bold text-[#252525] mt-1 inline-flex items-center gap-2">
                       <Calendar className="w-4 h-4 text-[#cc332e]" />
                       <span>{EVENT_DATES}</span>
                     </div>

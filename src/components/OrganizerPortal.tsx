@@ -484,9 +484,12 @@ export const OrganizerPortal: React.FC<OrganizerPortalProps> = ({ isOpen, onClos
                     color: 'bg-[#cc332e] text-[#ffffff]',
                   },
                 ].map((stat) => (
-                  <div key={stat.label} className={`rounded-2xl p-4 ${stat.color}`}>
-                    <div className="text-2xl font-black">{stat.value}</div>
-                    <div className="text-[11px] font-bold opacity-80">{stat.label}</div>
+                  <div
+                    key={stat.label}
+                    className={`rounded-tl-2xl rounded-br-2xl rounded-tr-md rounded-bl-md p-4 ${stat.color}`}
+                  >
+                    <div className="font-display text-3xl font-extrabold">{stat.value}</div>
+                    <div className="text-xs font-bold opacity-85 mt-0.5">{stat.label}</div>
                   </div>
                 ))}
               </div>
@@ -539,9 +542,9 @@ export const OrganizerPortal: React.FC<OrganizerPortalProps> = ({ isOpen, onClos
                   <strong>Register DCE</strong> to see it appear here live.
                 </div>
               ) : (
-                <div className="overflow-x-auto rounded-2xl border border-[#252525]/15">
-                  <table className="w-full text-left border-collapse text-xs sm:text-sm">
-                    <thead className="bg-[#252525] text-[#ffffff] text-[11px] uppercase tracking-wider">
+                <div className="overflow-x-auto rounded-tl-3xl rounded-br-3xl rounded-tr-lg rounded-bl-lg border-2 border-[#cc332e]/30 shadow-sm">
+                  <table className="w-full text-left border-collapse text-sm sm:text-base">
+                    <thead className="bg-[#252525] text-[#ffffff] text-xs sm:text-sm uppercase tracking-wider border-b-2 border-[#cc332e]">
                       <tr>
                         <th className="py-3 px-4">Ref ID &amp; Event</th>
                         <th className="py-3 px-4">Participant / Contact</th>
