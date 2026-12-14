@@ -351,20 +351,20 @@ export const OrganizerPortal: React.FC<OrganizerPortalProps> = ({ isOpen, onClos
       aria-modal="true"
       aria-labelledby="organizer-portal-title"
     >
-      <div className="w-full max-w-6xl bg-white text-slate-900 rounded-2xl shadow-2xl border border-slate-200 overflow-hidden max-h-[92vh] flex flex-col">
+      <div className="w-full max-w-6xl bg-[#ffffff] text-[#252525] rounded-3xl shadow-2xl border border-[#252525]/20 overflow-hidden max-h-[92vh] flex flex-col">
         <DceAccentStripe heightClass="h-1.5" />
 
         {/* Header */}
-        <div className="px-6 py-4 border-b border-white/10 flex items-center justify-between gap-4 bg-[#17365d] text-white">
+        <div className="px-6 py-4 border-b border-white/10 flex items-center justify-between gap-4 bg-[#252525] text-[#ffffff]">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-xl bg-white/15 text-white flex items-center justify-center">
+            <div className="w-10 h-10 rounded-xl bg-[#cc332e] text-[#ffffff] flex items-center justify-center">
               <ClipboardList className="w-5 h-5" />
             </div>
             <div>
-              <span className="text-[11px] font-semibold uppercase tracking-wider text-sky-300">
+              <span className="text-[10px] font-bold uppercase tracking-widest text-[#cc332e]">
                 Kumaraguru DCE · Organising Committee
               </span>
-              <h2 id="organizer-portal-title" className="text-lg sm:text-xl font-bold text-white">
+              <h2 id="organizer-portal-title" className="text-lg sm:text-xl font-black text-[#ffffff]">
                 Kumaraguru DCE Review Desk
               </h2>
             </div>
@@ -418,19 +418,19 @@ export const OrganizerPortal: React.FC<OrganizerPortalProps> = ({ isOpen, onClos
         <div className="p-6 overflow-y-auto flex-1">
           {!user ? (
             <div className="max-w-md mx-auto py-10 space-y-5 text-center">
-              <div className="w-14 h-14 rounded-2xl bg-[#17365d] text-white flex items-center justify-center mx-auto">
-                <Lock className="w-6 h-6 text-sky-300" />
+              <div className="w-14 h-14 rounded-2xl bg-[#252525] text-[#ffffff] flex items-center justify-center mx-auto">
+                <Lock className="w-6 h-6 text-[#cc332e]" />
               </div>
               <div>
-                <h3 className="text-xl font-bold text-slate-900">Organizer Google Sign-In</h3>
-                <p className="mt-1.5 text-sm text-slate-600">
+                <h3 className="text-xl font-black text-[#252525]">Organizer Google Sign-In</h3>
+                <p className="mt-1.5 text-sm text-[#252525]/70">
                   Sign in with your authorized organizer Google account (<strong>karishmaanif@gmail.com</strong>) to
                   review, approve, and export live registrations from Cloud Firestore.
                 </p>
               </div>
 
               {authError && (
-                <div className="rounded-xl bg-red-50 border border-red-200 p-3 text-xs text-red-700 flex items-center gap-2 text-left">
+                <div className="rounded-xl bg-[#cc332e]/10 border border-[#cc332e]/30 p-3 text-xs text-[#cc332e] flex items-center gap-2 text-left">
                   <AlertCircle className="w-4 h-4 shrink-0" />
                   <span>{authError}</span>
                 </div>
@@ -440,7 +440,7 @@ export const OrganizerPortal: React.FC<OrganizerPortalProps> = ({ isOpen, onClos
                 type="button"
                 onClick={handleGoogleSignIn}
                 disabled={loading}
-                className="w-full py-3.5 px-5 rounded-lg bg-[#17365d] hover:bg-[#1d63b8] text-white text-sm font-semibold transition-colors shadow-sm"
+                className="w-full py-3.5 px-5 rounded-xl bg-[#cc332e] hover:bg-[#252525] text-[#ffffff] text-sm font-bold transition-colors shadow-sm"
               >
                 {loading ? 'Signing in...' : 'Sign in with Google'}
               </button>

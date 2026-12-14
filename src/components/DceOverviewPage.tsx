@@ -32,23 +32,23 @@ interface DceOverviewPageProps {
 
 const MISSION_DAYS = [
   {
-    code: 'Day 01',
-    date: 'February 9, 2027',
+    code: 'DAY 01',
+    date: 'FEB 9, 2027',
     title: 'College & Cadet Conclave',
     detail:
       'Opening ceremony, Officer Conclave career briefings, defence stalls, and initial competition heats.',
     audience: 'College Students · Defence Aspirants · NCC Cadets',
   },
   {
-    code: 'Day 02',
-    date: 'February 10, 2027',
+    code: 'DAY 02',
+    date: 'FEB 10, 2027',
     title: 'TriQuest & Warfare Finals · Officer Conclave',
     detail: 'TriQuest & Warfare Finals alongside Officer Conclave.',
     audience: 'College Students · Defence Aspirants · NCC Cadets',
   },
   {
-    code: 'Day 03',
-    date: 'February 11, 2027',
+    code: 'DAY 03',
+    date: 'FEB 11, 2027',
     title: 'School Outreach Horizon',
     detail:
       'Dedicated Armed Forces career awareness & live exhibition tour exclusively for school students.',
@@ -56,11 +56,21 @@ const MISSION_DAYS = [
   },
 ];
 
+const MARQUEE_ITEMS = [
+  'DEFENCE CAREER EXPO 2027',
+  'FEB 9 · 10 · 11, 2027',
+  'VANGUARD: STRONGER STRATEGIC HORIZON',
+  'WARFARE DRILL · ₹450',
+  'WARFARE OT · ₹200',
+  'TRIQUEST SSB · ₹500',
+  'OFFICER CONCLAVE · WILL UPDATE SOON',
+  'NCC OF KUMARAGURU INSTITUTIONS',
+];
+
 interface ShowcaseCard {
   id: string;
   tag: string;
   title: string;
-  surfaceClass: string;
   description: string;
   route: DceRoute;
   subEvents?: { label: string; fee: string; route: DceRoute }[];
@@ -71,7 +81,6 @@ const SHOWCASE_CARDS: ShowcaseCard[] = [
     id: 'warfare',
     tag: 'Competition · Drill & OT',
     title: 'Warfare',
-    surfaceClass: 'from-[#0f172a] via-[#17365d] to-[#1e40af]',
     description:
       'Flagship tactical competition bringing together Contingent Drill (₹450 · 1 registration per contingent) and Obstacle Training / OT (₹200) under one unified arena.',
     route: '/competitions/warfare',
@@ -84,7 +93,6 @@ const SHOWCASE_CARDS: ShowcaseCard[] = [
     id: 'triquest',
     tag: 'Competition · ₹500',
     title: 'TriQuest',
-    surfaceClass: 'from-[#111827] via-[#1f2937] to-[#17365d]',
     description:
       'Three-stage Services Selection Board (SSB) simulation featuring PPDT, Group Planning Exercise (GPE), and Mock Interview for defence aspirants.',
     route: '/competitions/triquest',
@@ -93,7 +101,6 @@ const SHOWCASE_CARDS: ShowcaseCard[] = [
     id: 'conclave',
     tag: 'Conclave · Will update soon',
     title: 'Officer Conclave',
-    surfaceClass: 'from-[#172554] via-[#17365d] to-[#0f172a]',
     description:
       'Direct interaction with invited Armed Forces officers and career guidance for Army, Navy, Air Force & Coast Guard entry schemes (Free for NCC Cadets · ₹250 for Common Person).',
     route: '/events/sessions',
@@ -102,7 +109,6 @@ const SHOWCASE_CARDS: ShowcaseCard[] = [
     id: 'exhibits',
     tag: 'Exhibition · Partner Inquiry',
     title: 'Exhibition Stalls & Performances',
-    surfaceClass: 'from-[#1e293b] via-[#0f172a] to-[#17365d]',
     description:
       'Service & organisation stalls across Armed Forces and paramilitary units, indigenous defence technology showcases, and live demonstrations.',
     route: '/events/exhibits',
@@ -116,6 +122,7 @@ export const DceOverviewPage: React.FC<DceOverviewPageProps> = ({
   const [activeDayIdx, setActiveDayIdx] = useState(0);
   const [expandedCardId, setExpandedCardId] = useState<string | null>(null);
   const [feePreviewType, setFeePreviewType] = useState<ParticipantType>('ncc-cadet');
+  const [tilt, setTilt] = useState({ x: 0, y: 0 });
 
   const activeDay = MISSION_DAYS[activeDayIdx];
 
@@ -136,65 +143,90 @@ export const DceOverviewPage: React.FC<DceOverviewPageProps> = ({
     return () => observer.disconnect();
   }, []);
 
+  const handleCardMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
+    const rect = e.currentTarget.getBoundingClientRect();
+    const px = (e.clientX - rect.left) / rect.width - 0.5;
+    const py = (e.clientY - rect.top) / rect.height - 0.5;
+    setTilt({ x: -py * 12, y: px * 12 });
+  };
+
   return (
-    <div className="bg-white text-slate-900">
-      {/* 1. Institutional Hero Section */}
-      <section className="relative pt-24 pb-16 lg:pt-28 lg:pb-20 bg-gradient-to-br from-[#0f172a] via-[#17365d] to-[#1e293b] text-white overflow-hidden">
+    <div className="bg-[#ffffff] text-[#252525]">
+      {/* 1. Hero Section (Black / Red / White) */}
+      <section className="relative pt-24 pb-16 lg:pt-28 lg:pb-20 bg-[#252525] text-[#ffffff] dce-grid-dark overflow-hidden">
+        <div
+          className="pointer-events-none select-none absolute -bottom-10 left-4 text-[7rem] sm:text-[12rem] lg:text-[15rem] font-extrabold tracking-tighter text-white/[0.03] leading-none"
+          aria-hidden="true"
+        >
+          VANGUARD
+        </div>
+        <div
+          className="pointer-events-none absolute -top-28 -right-28 w-[30rem] h-[30rem] rounded-full bg-[#cc332e]/25 blur-3xl animate-pulse"
+          aria-hidden="true"
+        />
+
         <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
-          {/* Top Bar */}
+          {/* Top Command Bar */}
           <div className="animate-hero-1 flex flex-wrap items-center justify-between gap-3">
             <a
               href="https://ncc.kumaraguru.in/"
               target="_blank"
               rel="noreferrer"
-              className="group inline-flex items-center gap-2 px-3.5 py-1.5 rounded-lg bg-white/10 hover:bg-white/15 border border-white/15 text-xs font-medium text-white transition-colors"
+              className="group inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/5 hover:bg-[#cc332e] border border-white/20 text-xs font-bold text-[#ffffff] transition-all duration-200 hover:-translate-y-0.5"
             >
               <ArrowLeft className="w-3.5 h-3.5 transition-transform group-hover:-translate-x-0.5" />
               <span>NCC of Kumaraguru Institutions</span>
-              <ArrowUpRight className="w-3.5 h-3.5 opacity-70" />
+              <ArrowUpRight className="w-3 h-3 opacity-75" />
             </a>
 
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-lg bg-white/10 border border-white/15 text-xs font-semibold text-white">
-              <Calendar className="w-3.5 h-3.5 text-sky-300" />
-              <span>{EVENT_DATES}</span>
+            <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-black/60 border border-[#cc332e]/60 text-[11px] font-bold tracking-wider text-white shadow-[0_0_20px_rgba(204,51,46,0.25)]">
+              <span className="relative flex h-2.5 w-2.5">
+                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#cc332e] opacity-75" />
+                <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-[#cc332e]" />
+              </span>
+              <span>{EVENT_DATES_SHORT.toUpperCase()}</span>
             </div>
           </div>
 
           {/* Main 12-Col Split */}
-          <div className="grid lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+          <div className="grid lg:grid-cols-12 gap-10 items-center">
             {/* Left 7 cols */}
             <div className="lg:col-span-7 space-y-6">
-              <div className="animate-hero-1 flex flex-wrap items-center gap-2">
-                <span className="inline-flex items-center px-3 py-1 rounded-md bg-[#cc332e] text-white text-xs font-semibold tracking-wide">
-                  NCC of Kumaraguru Institutions
+              <div className="animate-hero-1 flex flex-wrap items-center gap-2.5">
+                <span className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-[#cc332e] text-[#ffffff] text-[11px] font-bold uppercase tracking-[0.14em] -rotate-1 shadow-[3px_3px_0px_#ffffff]">
+                  <span>NCC OF KI</span>
                 </span>
-                <span className="inline-flex items-center px-3 py-1 rounded-md bg-white/10 border border-white/15 text-white text-xs font-medium">
-                  3-Day Flagship Expo · {EVENT_DATES_SHORT}
+                <span className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-[#ffffff] text-[#252525] text-[11px] font-bold uppercase tracking-[0.12em] rotate-1">
+                  <span>3 DAYS · FEB 9–11, 2027</span>
                 </span>
               </div>
 
-              <h1 className="animate-hero-2 text-4xl sm:text-5xl lg:text-[3.5rem] font-extrabold tracking-tight leading-[1.08] text-white">
-                Defence Career Expo{' '}
-                <span className="text-sky-300">2027</span>
+              <h1 className="animate-hero-2 text-5xl sm:text-6xl lg:text-[4.4rem] font-extrabold tracking-tight leading-[0.98]">
+                DEFENCE
+                <br />
+                CAREER EXPO{' '}
+                <span className="inline-block px-3 py-0.5 bg-[#cc332e] text-[#ffffff] -rotate-2 shadow-[5px_5px_0px_#ffffff]">
+                  2027
+                </span>
               </h1>
 
-              <div className="animate-hero-3 border-l-2 border-sky-400 pl-4 space-y-1.5">
-                <div className="text-xs font-semibold uppercase tracking-wider text-sky-300">
+              <div className="animate-hero-3 border-l-4 border-[#cc332e] pl-4 space-y-1.5">
+                <div className="text-xs font-bold uppercase tracking-[0.16em] text-[#cc332e]">
                   Theme · Vanguard
                 </div>
-                <p className="text-base sm:text-lg font-semibold text-white">
+                <p className="text-base sm:text-lg font-bold text-[#ffffff]">
                   {THEME_CONTENT.title}
                 </p>
-                <p className="text-sm sm:text-base text-slate-200 leading-relaxed max-w-xl">
+                <p className="text-sm text-white/80 leading-relaxed max-w-xl">
                   {EXECUTIVE_SUMMARY.intro}
                 </p>
               </div>
 
-              {/* 3-Day Schedule Selector */}
-              <div className="animate-hero-3 rounded-2xl bg-slate-900/65 backdrop-blur-sm border border-white/15 p-5 space-y-3.5 shadow-lg">
+              {/* Interactive 3-Day Mission Selector */}
+              <div className="animate-hero-3 rounded-2xl bg-black/45 border-2 border-white/15 p-4 space-y-3 shadow-[6px_6px_0px_rgba(204,51,46,0.65)]">
                 <div className="flex flex-wrap items-center justify-between gap-2">
-                  <span className="text-xs font-medium text-slate-300">
-                    Event Schedule Overview
+                  <span className="text-[11px] font-bold uppercase tracking-widest text-white/60">
+                    Tap Day to Preview Schedule
                   </span>
                   <div className="flex gap-1.5">
                     {MISSION_DAYS.map((day, idx) => (
@@ -202,10 +234,10 @@ export const DceOverviewPage: React.FC<DceOverviewPageProps> = ({
                         key={day.code}
                         type="button"
                         onClick={() => setActiveDayIdx(idx)}
-                        className={`px-3.5 py-1.5 rounded-lg text-xs font-semibold transition-colors ${
+                        className={`px-3.5 py-1 rounded-full text-[11px] font-bold transition-all duration-200 ${
                           activeDayIdx === idx
-                            ? 'bg-white text-slate-900 shadow-sm'
-                            : 'bg-white/10 text-slate-200 hover:bg-white/20'
+                            ? 'bg-[#cc332e] text-[#ffffff] scale-105 shadow-[2px_2px_0px_#ffffff]'
+                            : 'bg-white/10 text-white/70 hover:text-white hover:bg-white/20'
                         }`}
                       >
                         {day.code}
@@ -216,50 +248,60 @@ export const DceOverviewPage: React.FC<DceOverviewPageProps> = ({
 
                 <div
                   key={activeDay.code}
-                  className="animate-page-enter flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-3 border-t border-white/10"
+                  className="animate-page-enter flex flex-col sm:flex-row sm:items-center justify-between gap-2 pt-2 border-t border-white/10"
                 >
                   <div>
-                    <div className="text-xs font-semibold text-sky-300">{activeDay.date}</div>
-                    <div className="text-sm sm:text-base font-bold text-white mt-0.5">
-                      {activeDay.title}
-                    </div>
-                    <p className="text-xs sm:text-sm text-slate-300 mt-0.5">{activeDay.detail}</p>
+                    <div className="text-xs font-bold text-[#cc332e]">{activeDay.date}</div>
+                    <div className="text-sm font-bold text-[#ffffff]">{activeDay.title}</div>
+                    <p className="text-xs text-white/75 mt-0.5">{activeDay.detail}</p>
                   </div>
-                  <span className="px-3 py-1.5 rounded-lg bg-white/10 border border-white/15 text-xs font-medium text-slate-100 shrink-0 self-start">
+                  <span className="px-3 py-1.5 rounded-xl bg-white/10 border border-white/15 text-[11px] font-semibold text-white/95 shrink-0 self-start">
                     {activeDay.audience}
                   </span>
                 </div>
               </div>
 
-              {/* CTAs */}
+              {/* Kinetic CTAs */}
               <div className="animate-hero-4 flex flex-wrap items-center gap-3.5 pt-1">
                 <button
                   type="button"
                   onClick={() => onOpenModal('triquest')}
-                  className="group inline-flex items-center gap-2 px-6 py-3 rounded-lg bg-[#cc332e] hover:bg-[#b52b27] text-white text-sm font-semibold shadow-sm transition-colors"
+                  className="btn-shine group inline-flex items-center gap-2.5 px-7 py-3.5 rounded-full bg-[#cc332e] hover:bg-[#b52b27] text-[#ffffff] text-sm font-bold tracking-wide shadow-[5px_5px_0px_#ffffff] hover:shadow-[2px_2px_0px_#ffffff] hover:translate-x-[3px] hover:translate-y-[3px] transition-all duration-200"
                 >
                   <span>Register for Competitions</span>
-                  <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5" />
+                  <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
                 </button>
                 <a
                   href="#events"
-                  className="inline-flex items-center gap-2 px-6 py-3 rounded-lg bg-white hover:bg-slate-100 text-slate-900 text-sm font-semibold shadow-sm transition-colors"
+                  className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full bg-[#ffffff] hover:bg-white/90 text-[#252525] text-sm font-bold border-2 border-[#ffffff] shadow-[5px_5px_0px_#cc332e] hover:shadow-[2px_2px_0px_#cc332e] hover:translate-x-[3px] hover:translate-y-[3px] transition-all duration-200"
                 >
                   <span>Explore Events</span>
                 </a>
               </div>
             </div>
 
-            {/* Right 5 cols: Official Emblem Card */}
+            {/* Right 5 cols: 3D Mouse-Tilt Emblem Card */}
             <div className="lg:col-span-5 animate-hero-4">
-              <div className="rounded-2xl bg-slate-900/70 backdrop-blur-sm border border-white/15 p-6 sm:p-7 shadow-xl space-y-5">
-                <div className="flex items-center justify-between text-xs text-slate-300 font-medium">
-                  <span>Kumaraguru Institutions</span>
-                  <span className="text-sky-300 font-semibold">Coimbatore</span>
+              <div
+                onMouseMove={handleCardMouseMove}
+                onMouseLeave={() => setTilt({ x: 0, y: 0 })}
+                style={{
+                  transform: `perspective(900px) rotateX(${tilt.x}deg) rotateY(${tilt.y}deg)`,
+                  transition: 'transform 180ms ease-out',
+                }}
+                className="relative rounded-3xl bg-black/80 border-2 border-white/20 p-6 sm:p-8 shadow-[10px_10px_0px_#cc332e] space-y-6"
+              >
+                <div className="flex items-center justify-between text-[11px] font-semibold text-white/60">
+                  <span>NCC OF KI</span>
+                  <span className="text-[#cc332e] font-bold">KCT · COIMBATORE</span>
                 </div>
 
-                <div className="flex justify-center py-2">
-                  <div className="w-52 h-52 sm:w-60 sm:h-60 rounded-2xl overflow-hidden bg-black border border-white/15 p-2 shadow-lg">
+                <div className="relative flex justify-center py-2">
+                  <div
+                    className="animate-radar absolute inset-0 m-auto w-52 h-52 rounded-full border-2 border-[#cc332e]/50 pointer-events-none"
+                    aria-hidden="true"
+                  />
+                  <div className="animate-float-slow relative w-52 h-52 sm:w-60 sm:h-60 rounded-2xl overflow-hidden bg-black border-2 border-[#cc332e] p-2 shadow-2xl">
                     <img
                       src="/assets/dce-logo.jpg"
                       alt="Defence Career Expo 2027 Logo"
@@ -268,26 +310,31 @@ export const DceOverviewPage: React.FC<DceOverviewPageProps> = ({
                   </div>
                 </div>
 
+                {/* Quick Jump Pills */}
                 <div className="space-y-2.5">
-                  <div className="text-xs font-medium text-slate-300 text-center">
-                    Flagship Competitions
+                  <div className="text-[11px] font-bold uppercase tracking-widest text-white/55 text-center">
+                    Instant Competition Jump
                   </div>
                   <div className="grid grid-cols-2 gap-2.5">
                     <button
                       type="button"
                       onClick={() => onNavigate('/competitions/warfare')}
-                      className="rounded-xl bg-white/10 hover:bg-white/15 border border-white/15 p-3 text-center transition-colors"
+                      className="group rounded-xl bg-white/5 hover:bg-[#cc332e] border border-white/15 p-3 text-center transition-all duration-200 hover:-translate-y-1"
                     >
-                      <div className="text-xs font-semibold text-white">Warfare</div>
-                      <div className="text-xs text-sky-300 mt-0.5">Drill ₹450 · OT ₹200</div>
+                      <div className="text-xs font-bold text-[#ffffff]">Warfare</div>
+                      <div className="text-[11px] font-semibold text-[#cc332e] group-hover:text-white mt-0.5">
+                        Drill ₹450 · OT ₹200
+                      </div>
                     </button>
                     <button
                       type="button"
                       onClick={() => onNavigate('/competitions/triquest')}
-                      className="rounded-xl bg-white/10 hover:bg-white/15 border border-white/15 p-3 text-center transition-colors"
+                      className="group rounded-xl bg-white/5 hover:bg-[#cc332e] border border-white/15 p-3 text-center transition-all duration-200 hover:-translate-y-1"
                     >
-                      <div className="text-xs font-semibold text-white">TriQuest</div>
-                      <div className="text-xs text-sky-300 mt-0.5">SSB · ₹500</div>
+                      <div className="text-xs font-bold text-[#ffffff]">TriQuest</div>
+                      <div className="text-[11px] font-semibold text-[#cc332e] group-hover:text-white mt-0.5">
+                        SSB · ₹500
+                      </div>
                     </button>
                   </div>
                 </div>
@@ -295,40 +342,63 @@ export const DceOverviewPage: React.FC<DceOverviewPageProps> = ({
             </div>
           </div>
 
-          {/* At-a-Glance Grid */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5 pt-2">
-            {EVENT_AT_A_GLANCE.map((item) => (
+          {/* Glance Strip */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5">
+            {EVENT_AT_A_GLANCE.map((item, idx) => (
               <div
                 key={item.label}
-                className="rounded-xl bg-white/[0.06] border border-white/10 p-4 transition-colors hover:bg-white/10"
+                className="rounded-2xl bg-white/[0.04] border border-white/15 p-4 flex items-start gap-3 hover:border-[#cc332e] hover:-translate-y-1 transition-all duration-200"
               >
-                <div className="text-xs font-medium text-sky-300">{item.label}</div>
-                <div className="mt-1 text-sm font-semibold text-white">{item.value}</div>
+                <span className="text-xs font-bold px-2 py-0.5 rounded bg-[#cc332e] text-[#ffffff] mt-0.5">
+                  0{idx + 1}
+                </span>
+                <div>
+                  <div className="text-[10px] font-bold uppercase tracking-widest text-white/55">
+                    {item.label}
+                  </div>
+                  <div className="mt-0.5 text-sm font-bold text-[#ffffff]">{item.value}</div>
+                </div>
               </div>
             ))}
           </div>
         </div>
       </section>
 
-      {/* 2. Events & Competitions SINE-Style Showcase */}
-      <section id="events" className="py-16 lg:py-24 bg-white border-b border-slate-200">
+      {/* Kinetic Marquee Ticker */}
+      <div className="marquee-wrapper bg-[#cc332e] text-[#ffffff] border-y-2 border-[#252525] overflow-hidden py-3 select-none">
+        <div className="animate-marquee items-center gap-8 text-xs sm:text-sm font-bold uppercase tracking-widest">
+          {[...MARQUEE_ITEMS, ...MARQUEE_ITEMS].map((txt, i) => (
+            <span key={`${txt}-${i}`} className="inline-flex items-center gap-8 whitespace-nowrap">
+              <span>{txt}</span>
+              <span className="text-[#252525] text-base">✦</span>
+            </span>
+          ))}
+        </div>
+      </div>
+
+      {/* 2. Events & Competitions — SINE-Style Interactive Cards (Black / Red / White, Photo-Free, No NCC tags) */}
+      <section id="events" className="py-16 lg:py-24 bg-[#ffffff] dce-grid-light">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
-          <div className="reveal-up flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-slate-200 pb-6">
+          <div className="reveal-up flex flex-col md:flex-row md:items-end justify-between gap-4 border-b-2 border-[#252525] pb-6">
             <div>
-              <span className="text-xs font-semibold uppercase tracking-wider text-[#1d63b8]">
-                Competitions &amp; Programs
-              </span>
-              <h2 className="mt-1 text-3xl sm:text-4xl font-extrabold tracking-tight text-slate-900">
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#252525] text-[#ffffff] text-[11px] font-bold uppercase tracking-[0.16em] mb-3">
+                <span>Events &amp; Competitions</span>
+              </div>
+              <h2 className="text-3xl sm:text-5xl font-extrabold tracking-tight text-[#252525]">
                 Events &amp; Competitions
               </h2>
-              <p className="mt-2 text-sm sm:text-base text-slate-600 max-w-2xl">
-                Overview of DCE 2027 ({EVENT_DATES_SHORT}). Click any card to view key details and
-                select <strong>Explore More</strong> to open its full page.
+              <p className="mt-2 text-sm sm:text-base text-[#252525]/75 max-w-2xl">
+                Overview of DCE 2027 ({EVENT_DATES_SHORT}). Tap any card to preview details, then click{' '}
+                <strong>Explore More</strong> to open its full page.
               </p>
+            </div>
+            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border-2 border-[#252525] text-xs font-bold text-[#252525] bg-[#ffffff] shadow-[3px_3px_0px_#cc332e]">
+              <span>TAP CARD TO EXPLORE</span>
+              <ArrowRight className="w-3.5 h-3.5 text-[#cc332e]" />
             </div>
           </div>
 
-          {/* SINE IIT Bombay-Style Interactive Clean Cards (Photo-Free) */}
+          {/* SINE IIT Bombay-Style Interactive Expand Cards in Black/Red/White (No Photos, No NCC tags) */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             {SHOWCASE_CARDS.map((card, idx) => {
               const isExpanded = expandedCardId === card.id;
@@ -337,36 +407,36 @@ export const DceOverviewPage: React.FC<DceOverviewPageProps> = ({
                 <div
                   key={card.id}
                   style={{ transitionDelay: `${idx * 50}ms` }}
-                  className="reveal-up group relative h-[290px] sm:h-[310px] rounded-2xl overflow-hidden border border-slate-200 shadow-sm hover:shadow-xl transition-all duration-300"
+                  className="reveal-up group relative h-[280px] sm:h-[300px] rounded-3xl overflow-hidden border-2 border-[#252525] shadow-[6px_6px_0px_#252525] hover:shadow-[8px_8px_0px_#cc332e] transition-all duration-300"
                 >
                   {!isExpanded ? (
                     <button
                       type="button"
                       onClick={() => setExpandedCardId(card.id)}
-                      className={`relative w-full h-full text-left bg-gradient-to-br ${card.surfaceClass} p-6 sm:p-8 flex flex-col justify-between focus:outline-none`}
+                      className="relative w-full h-full text-left bg-gradient-to-br from-[#252525] via-[#1b1b1b] to-[#111111] p-6 sm:p-8 flex flex-col justify-between focus:outline-none"
                     >
                       <div
-                        className="pointer-events-none absolute -right-12 -top-12 w-48 h-48 rounded-full bg-white/[0.06]"
+                        className="pointer-events-none absolute -right-12 -top-12 w-44 h-44 rounded-full bg-[#cc332e]/20"
                         aria-hidden="true"
                       />
 
-                      <div className="relative flex items-center justify-between gap-3">
-                        <span className="inline-block px-3 py-1 rounded-md bg-white/15 border border-white/20 text-white text-xs font-medium">
+                      <div className="relative">
+                        <span className="inline-block px-3 py-1 rounded-full bg-[#cc332e] text-[#ffffff] text-xs font-bold tracking-wide">
                           {card.tag}
                         </span>
                       </div>
 
                       <div className="relative flex items-end justify-between gap-4">
                         <div>
-                          <h3 className="text-2xl sm:text-3xl font-bold text-white leading-tight">
+                          <h3 className="text-2xl sm:text-3xl font-extrabold text-[#ffffff] leading-tight">
                             {card.title}
                           </h3>
                           {card.subEvents && (
-                            <div className="mt-3 flex flex-wrap gap-2">
+                            <div className="mt-2.5 flex flex-wrap gap-2">
                               {card.subEvents.map((sub) => (
                                 <span
                                   key={sub.label}
-                                  className="px-2.5 py-1 rounded-md bg-white/15 border border-white/20 text-xs font-medium text-white"
+                                  className="px-2.5 py-0.5 rounded-full bg-white/10 border border-white/20 text-xs font-semibold text-[#ffffff]"
                                 >
                                   {sub.label} · {sub.fee}
                                 </span>
@@ -374,16 +444,16 @@ export const DceOverviewPage: React.FC<DceOverviewPageProps> = ({
                             </div>
                           )}
                         </div>
-                        <span className="w-10 h-10 rounded-full bg-white/15 border border-white/25 text-white flex items-center justify-center shrink-0 transition-all duration-200 group-hover:translate-x-1 group-hover:bg-white group-hover:text-slate-900">
+                        <span className="w-11 h-11 rounded-full bg-white/10 border border-white/25 text-[#ffffff] flex items-center justify-center shrink-0 transition-all duration-300 group-hover:translate-x-1 group-hover:bg-[#cc332e] group-hover:border-[#cc332e]">
                           <ArrowRight className="w-5 h-5" />
                         </span>
                       </div>
                     </button>
                   ) : (
-                    <div className="relative w-full h-full bg-gradient-to-br from-[#0f2942] via-[#17365d] to-[#1d63b8] text-white p-6 sm:p-8 flex flex-col justify-between">
+                    <div className="relative w-full h-full bg-gradient-to-br from-[#252525] via-[#2b1717] to-[#141414] text-[#ffffff] p-6 sm:p-8 flex flex-col justify-between">
                       <div className="space-y-3">
                         <div className="flex items-center justify-between gap-3">
-                          <span className="px-3 py-1 rounded-md bg-white/15 border border-white/20 text-white text-xs font-semibold">
+                          <span className="px-3 py-1 rounded-full bg-[#cc332e] text-[#ffffff] text-xs font-bold tracking-wide">
                             {card.title}
                           </span>
                           <button
@@ -396,7 +466,7 @@ export const DceOverviewPage: React.FC<DceOverviewPageProps> = ({
                           </button>
                         </div>
 
-                        <p className="text-sm sm:text-base text-slate-100 leading-relaxed">
+                        <p className="text-sm sm:text-base text-white/90 leading-relaxed">
                           {card.description}
                         </p>
 
@@ -407,7 +477,7 @@ export const DceOverviewPage: React.FC<DceOverviewPageProps> = ({
                                 key={sub.label}
                                 type="button"
                                 onClick={() => onNavigate(sub.route)}
-                                className="px-3 py-1.5 rounded-lg bg-white/15 hover:bg-white/25 border border-white/20 text-xs font-semibold text-white transition-colors"
+                                className="px-3 py-1.5 rounded-xl bg-white/10 hover:bg-[#cc332e] border border-white/20 text-xs font-bold text-[#ffffff] transition-colors"
                               >
                                 {sub.label} ({sub.fee}) →
                               </button>
@@ -420,7 +490,7 @@ export const DceOverviewPage: React.FC<DceOverviewPageProps> = ({
                         <button
                           type="button"
                           onClick={() => onNavigate(card.route)}
-                          className="px-5 py-2.5 rounded-lg bg-white hover:bg-slate-100 text-slate-900 text-xs sm:text-sm font-semibold shadow-sm transition-colors"
+                          className="px-5 py-2.5 rounded-xl bg-[#ffffff] hover:bg-[#cc332e] text-[#252525] hover:text-[#ffffff] text-xs sm:text-sm font-bold shadow-md transition-colors"
                         >
                           Explore More
                         </button>
@@ -434,31 +504,34 @@ export const DceOverviewPage: React.FC<DceOverviewPageProps> = ({
         </div>
       </section>
 
-      {/* 3. Registration Fees & Eligibility */}
-      <section className="py-16 lg:py-20 bg-slate-50 border-b border-slate-200">
+      {/* Moving hazard stripe divider */}
+      <div className="h-3 w-full dce-hazard-stripe" aria-hidden="true" />
+
+      {/* 3. Interactive Fee Simulator */}
+      <section className="py-16 lg:py-20 bg-[#252525] text-[#ffffff] dce-grid-dark">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
           <div className="reveal-up flex flex-col lg:flex-row lg:items-end justify-between gap-5">
             <div>
-              <span className="text-xs font-semibold uppercase tracking-wider text-[#1d63b8]">
-                Fee Structure
+              <span className="inline-block px-3 py-1 rounded-full bg-[#cc332e] text-[#ffffff] text-[11px] font-bold uppercase tracking-widest mb-2.5">
+                Live Fee Checker
               </span>
-              <h2 className="mt-1 text-3xl sm:text-4xl font-extrabold text-slate-900">
+              <h2 className="text-3xl sm:text-4xl font-extrabold">
                 Registration Fees &amp; Eligibility
               </h2>
-              <p className="mt-1.5 text-sm text-slate-600 max-w-2xl">
-                Switch your participant category to preview fees. NCC Cadets must provide a valid{' '}
-                <strong className="text-slate-900">Regiment Number</strong>.
+              <p className="mt-1.5 text-sm text-white/75 max-w-2xl">
+                Switch your category to see your exact fee. NCC Cadets must provide a valid{' '}
+                <strong className="text-[#ffffff]">Regiment Number</strong>.
               </p>
             </div>
 
-            <div className="inline-flex items-center p-1 rounded-xl bg-white border border-slate-200 shadow-sm self-start">
+            <div className="inline-flex items-center p-1.5 rounded-full bg-black/60 border-2 border-white/20 self-start">
               <button
                 type="button"
                 onClick={() => setFeePreviewType('ncc-cadet')}
-                className={`inline-flex items-center gap-1.5 px-4 py-2 rounded-lg text-xs font-semibold transition-colors ${
+                className={`inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-xs font-bold transition-all duration-200 ${
                   feePreviewType === 'ncc-cadet'
-                    ? 'bg-[#17365d] text-white'
-                    : 'text-slate-600 hover:text-slate-900'
+                    ? 'bg-[#cc332e] text-[#ffffff] shadow-[2px_2px_0px_#ffffff]'
+                    : 'text-white/70 hover:text-white'
                 }`}
               >
                 <Shield className="w-3.5 h-3.5" />
@@ -467,10 +540,10 @@ export const DceOverviewPage: React.FC<DceOverviewPageProps> = ({
               <button
                 type="button"
                 onClick={() => setFeePreviewType('common')}
-                className={`inline-flex items-center gap-1.5 px-4 py-2 rounded-lg text-xs font-semibold transition-colors ${
+                className={`inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-xs font-bold transition-all duration-200 ${
                   feePreviewType === 'common'
-                    ? 'bg-[#17365d] text-white'
-                    : 'text-slate-600 hover:text-slate-900'
+                    ? 'bg-[#cc332e] text-[#ffffff] shadow-[2px_2px_0px_#ffffff]'
+                    : 'text-white/70 hover:text-white'
                 }`}
               >
                 <UserCheck className="w-3.5 h-3.5" />
@@ -490,31 +563,33 @@ export const DceOverviewPage: React.FC<DceOverviewPageProps> = ({
               return (
                 <div
                   key={`${row.track}-${feePreviewType}`}
-                  style={{ transitionDelay: `${idx * 40}ms` }}
-                  className={`reveal-up rounded-2xl border p-5 flex flex-col justify-between transition-all duration-200 ${
+                  style={{ transitionDelay: `${idx * 50}ms` }}
+                  className={`reveal-up rounded-2xl border-2 p-5 flex flex-col justify-between transition-all duration-300 ${
                     notEligible
-                      ? 'bg-slate-100/80 border-slate-200 opacity-60'
-                      : 'bg-white border-slate-200 shadow-sm hover:shadow-md hover:border-slate-300'
+                      ? 'bg-white/[0.02] border-white/10 opacity-55'
+                      : 'bg-black/45 border-white/20 hover:border-[#cc332e] hover:-translate-y-1 hover:shadow-[6px_6px_0px_#cc332e]'
                   }`}
                 >
                   <div>
                     <div className="flex items-center justify-between gap-2 mb-3">
-                      <span className="text-xs font-medium text-slate-500">{row.category}</span>
-                      <span className="px-2.5 py-0.5 rounded-md bg-slate-100 text-slate-700 text-[11px] font-semibold">
+                      <span className="text-[11px] font-semibold uppercase tracking-wider text-white/60">
+                        {row.category}
+                      </span>
+                      <span className="px-2 py-0.5 rounded-full bg-[#cc332e]/20 text-[#cc332e] text-[10px] font-bold">
                         {row.status}
                       </span>
                     </div>
-                    <h3 className="text-lg font-bold text-slate-900">{row.name}</h3>
-                    <div className="mt-3 text-2xl sm:text-3xl font-extrabold text-[#17365d]">
+                    <h3 className="text-lg font-extrabold text-[#ffffff]">{row.name}</h3>
+                    <div className="mt-3 text-3xl font-extrabold text-[#cc332e]">
                       {selectedFee}
                     </div>
                   </div>
 
-                  <div className="mt-5 pt-3.5 border-t border-slate-100 flex items-center justify-between">
+                  <div className="mt-5 pt-3 border-t border-white/10 flex items-center justify-between">
                     <button
                       type="button"
                       onClick={() => onNavigate(row.route)}
-                      className="text-xs font-semibold text-slate-700 hover:text-[#1d63b8] inline-flex items-center gap-1"
+                      className="text-xs font-bold text-white/80 hover:text-[#cc332e] inline-flex items-center gap-1"
                     >
                       <span>View Page</span>
                       <ArrowRight className="w-3.5 h-3.5" />
@@ -523,7 +598,7 @@ export const DceOverviewPage: React.FC<DceOverviewPageProps> = ({
                       <button
                         type="button"
                         onClick={() => onOpenModal(row.track)}
-                        className="px-3.5 py-1.5 rounded-lg bg-[#17365d] hover:bg-[#1d63b8] text-white text-xs font-semibold transition-colors"
+                        className="btn-shine px-3.5 py-1.5 rounded-full bg-[#cc332e] hover:bg-[#b52b27] text-[#ffffff] text-[11px] font-bold"
                       >
                         Register
                       </button>
@@ -536,23 +611,23 @@ export const DceOverviewPage: React.FC<DceOverviewPageProps> = ({
         </div>
       </section>
 
-      {/* 4. Theme, Aim & Strategic Objectives */}
-      <section className="py-16 lg:py-20 bg-white text-slate-900">
+      {/* 4. Vanguard Blueprint */}
+      <section className="py-16 lg:py-20 bg-[#ffffff] text-[#252525] border-b border-[#252525]/10">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-12 gap-8 items-start">
           <div className="reveal-up lg:col-span-5 space-y-6">
-            <div className="rounded-2xl bg-[#17365d] text-white p-7 sm:p-8 space-y-4 shadow-sm">
-              <div className="text-xs font-semibold uppercase tracking-wider text-sky-300">
-                Theme Overview
+            <div className="rounded-3xl bg-[#252525] text-[#ffffff] p-7 sm:p-8 space-y-4 border-2 border-[#252525] shadow-[8px_8px_0px_#cc332e]">
+              <div className="text-[11px] font-bold uppercase tracking-widest text-[#cc332e]">
+                Vanguard Manifesto
               </div>
-              <h3 className="text-2xl font-bold leading-snug">{THEME_CONTENT.title}</h3>
+              <h3 className="text-2xl font-extrabold leading-snug">{THEME_CONTENT.title}</h3>
               <div className="space-y-3">
                 {THEME_CONTENT.pillars.map((pillar) => (
                   <div
                     key={pillar.heading}
-                    className="rounded-xl bg-white/10 border border-white/10 p-4"
+                    className="rounded-xl bg-white/5 border-l-4 border-[#cc332e] p-4 hover:bg-white/10 transition-colors"
                   >
-                    <div className="text-sm font-semibold text-white">{pillar.heading}</div>
-                    <p className="mt-1 text-xs sm:text-sm text-slate-200 leading-relaxed">
+                    <div className="text-sm font-bold text-[#ffffff]">{pillar.heading}</div>
+                    <p className="mt-1 text-xs sm:text-sm text-white/75 leading-relaxed">
                       {pillar.body}
                     </p>
                   </div>
@@ -560,15 +635,18 @@ export const DceOverviewPage: React.FC<DceOverviewPageProps> = ({
               </div>
             </div>
 
-            <div className="rounded-2xl border border-slate-200 p-6 space-y-3.5 bg-white shadow-sm">
-              <div className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#1d63b8]">
+            <div className="rounded-3xl border-2 border-[#252525] p-6 space-y-3.5 bg-[#ffffff] shadow-[6px_6px_0px_#252525]">
+              <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-[#cc332e]">
                 <Target className="w-4 h-4" />
                 <span>Our Aim</span>
               </div>
               <ul className="space-y-2.5">
                 {AIMS.map((aim) => (
-                  <li key={aim} className="flex items-start gap-2.5 text-sm font-medium text-slate-700">
-                    <CheckCircle2 className="w-4 h-4 text-[#1d63b8] shrink-0 mt-0.5" />
+                  <li
+                    key={aim}
+                    className="flex items-start gap-2.5 text-sm font-semibold text-[#252525]"
+                  >
+                    <CheckCircle2 className="w-4 h-4 text-[#cc332e] shrink-0 mt-0.5" />
                     <span>{aim}</span>
                   </li>
                 ))}
@@ -577,18 +655,18 @@ export const DceOverviewPage: React.FC<DceOverviewPageProps> = ({
           </div>
 
           <div className="reveal-up lg:col-span-7 space-y-6">
-            <div className="rounded-2xl border border-slate-200 p-7 bg-white space-y-5 shadow-sm">
+            <div className="rounded-3xl border-2 border-[#252525] p-7 bg-[#ffffff] space-y-5 shadow-[6px_6px_0px_#252525]">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <div>
-                  <span className="text-xs font-semibold uppercase tracking-wider text-[#1d63b8]">
+                  <span className="text-[11px] font-bold uppercase tracking-widest text-[#cc332e]">
                     Core Objectives
                   </span>
-                  <h3 className="mt-0.5 text-2xl font-bold text-slate-900">
+                  <h3 className="text-2xl font-extrabold text-[#252525]">
                     Strategic Objectives of DCE 2027
                   </h3>
                 </div>
-                <span className="text-xs font-semibold px-3 py-1 rounded-md bg-slate-100 text-slate-700">
-                  6 Objectives
+                <span className="text-xs font-bold px-3 py-1 rounded-full bg-[#cc332e] text-[#ffffff]">
+                  06 Goals
                 </span>
               </div>
 
@@ -596,33 +674,37 @@ export const DceOverviewPage: React.FC<DceOverviewPageProps> = ({
                 {OBJECTIVES.map((obj, idx) => (
                   <div
                     key={obj}
-                    className="rounded-xl border border-slate-200 bg-slate-50/70 p-4 flex items-start gap-3"
+                    className="group rounded-2xl border-2 border-[#252525]/15 hover:border-[#cc332e] bg-[#ffffff] p-4 flex items-start gap-3 transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[4px_4px_0px_#cc332e]"
                   >
-                    <span className="w-6 h-6 rounded-md bg-[#17365d] text-white text-xs font-semibold flex items-center justify-center shrink-0">
-                      {idx + 1}
+                    <span className="w-7 h-7 rounded-lg bg-[#252525] group-hover:bg-[#cc332e] text-[#ffffff] text-xs font-bold flex items-center justify-center shrink-0 transition-colors">
+                      0{idx + 1}
                     </span>
-                    <p className="text-xs sm:text-sm text-slate-700 leading-relaxed">{obj}</p>
+                    <p className="text-xs sm:text-sm text-[#252525]/85 leading-relaxed">{obj}</p>
                   </div>
                 ))}
               </div>
             </div>
 
             <div className="grid sm:grid-cols-2 gap-4">
-              <div className="rounded-2xl bg-slate-900 text-white p-5 flex items-start gap-3 shadow-sm">
-                <MapPin className="w-5 h-5 text-sky-300 shrink-0 mt-0.5" />
+              <div className="rounded-2xl bg-[#252525] text-[#ffffff] p-5 flex items-start gap-3 shadow-[5px_5px_0px_#cc332e]">
+                <MapPin className="w-5 h-5 text-[#cc332e] shrink-0 mt-0.5" />
                 <div>
-                  <div className="text-xs font-medium text-slate-400">Venue Location</div>
-                  <div className="text-sm font-semibold mt-0.5">
+                  <div className="text-[10px] font-bold uppercase tracking-wider text-white/60">
+                    Venue Location
+                  </div>
+                  <div className="text-sm font-bold mt-0.5">
                     Ramanandha Adigalar Auditorium, Kumaraguru Institutions, Coimbatore
                   </div>
                 </div>
               </div>
-              <div className="rounded-2xl border border-slate-200 bg-white p-5 flex items-start gap-3 shadow-sm">
-                <Users className="w-5 h-5 text-[#1d63b8] shrink-0 mt-0.5" />
+              <div className="rounded-2xl border-2 border-[#252525] p-5 flex items-start gap-3 shadow-[5px_5px_0px_#252525]">
+                <Users className="w-5 h-5 text-[#cc332e] shrink-0 mt-0.5" />
                 <div>
-                  <div className="text-xs font-medium text-slate-500">Confirmed Dates</div>
-                  <div className="text-sm font-semibold text-slate-900 mt-0.5 inline-flex items-center gap-1.5">
-                    <Calendar className="w-3.5 h-3.5 text-[#1d63b8]" />
+                  <div className="text-[10px] font-bold uppercase tracking-wider text-[#252525]/60">
+                    Confirmed Dates
+                  </div>
+                  <div className="text-sm font-bold text-[#252525] mt-0.5 inline-flex items-center gap-1.5">
+                    <Calendar className="w-3.5 h-3.5 text-[#cc332e]" />
                     <span>{EVENT_DATES}</span>
                   </div>
                 </div>

@@ -9,64 +9,68 @@ interface FooterProps {
 
 export const Footer: React.FC<FooterProps> = ({ onNavigate, onOpenOrganizer }) => {
   return (
-    <footer className="bg-slate-900 text-white border-t border-slate-800">
+    <footer className="bg-[#252525] text-[#ffffff] border-t border-white/10">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 text-center space-y-6">
-        <div className="text-xs font-semibold uppercase tracking-[0.2em] text-sky-300">
+        <div className="text-xs font-bold uppercase tracking-[0.22em] text-[#cc332e]">
           Vanguard · Towards a Stronger Strategic Horizon
         </div>
 
         <div className="flex flex-wrap items-center justify-center gap-4">
           <DceLogoMark className="w-11 h-11" />
-          <div className="h-8 w-px bg-white/15" />
-          <img
-            src="/assets/ncc-ki-logo.png"
-            alt="NCC of Kumaraguru Institutions"
-            className="h-10 w-auto object-contain brightness-0 invert"
-          />
-          <div className="h-8 w-px bg-white/15" />
-          <img
-            src="/assets/ki-logo.png"
-            alt="Kumaraguru Institutions"
-            className="h-9 w-auto object-contain brightness-0 invert"
-          />
+          <div className="h-8 w-px bg-white/20" />
+          <div className="px-3 py-1.5 rounded-xl bg-white/95">
+            <img
+              src="/assets/ncc-ki-logo.png"
+              alt="NCC of Kumaraguru Institutions"
+              className="h-8 w-auto object-contain"
+            />
+          </div>
+          <div className="h-8 w-px bg-white/20" />
+          <div className="px-3 py-1.5 rounded-xl bg-white/95">
+            <img
+              src="/assets/ki-logo.png"
+              alt="Kumaraguru Institutions"
+              className="h-7 w-auto object-contain"
+            />
+          </div>
         </div>
 
-        <p className="text-sm text-slate-300 max-w-2xl mx-auto">
+        <p className="text-sm text-white/75 max-w-2xl mx-auto">
           Defence Career Expo 2027 (Kumaraguru DCE) · {EVENT_DATES} · Ramanandha Adigalar Auditorium · NCC of Kumaraguru Institutions ·{' '}
-          <a href="mailto:ncc@kct.ac.in" className="text-white underline decoration-sky-400">
+          <a href="mailto:ncc@kct.ac.in" className="text-[#ffffff] underline decoration-[#cc332e]">
             ncc@kct.ac.in
           </a>
         </p>
 
-        <div className="flex flex-wrap items-center justify-center gap-6 text-xs font-semibold text-slate-300">
-          <button type="button" onClick={() => onNavigate('/')} className="hover:text-white transition-colors">
+        <div className="flex flex-wrap items-center justify-center gap-5 text-xs font-bold text-white/80">
+          <button type="button" onClick={() => onNavigate('/')} className="hover:text-[#cc332e] transition-colors">
             DCE Overview
           </button>
           <button
             type="button"
             onClick={() => onNavigate('/events/sessions')}
-            className="hover:text-white transition-colors"
+            className="hover:text-[#cc332e] transition-colors"
           >
             Officer Conclave
           </button>
           <button
             type="button"
             onClick={() => onNavigate('/competitions/warfare')}
-            className="hover:text-white transition-colors"
+            className="hover:text-[#cc332e] transition-colors"
           >
             Warfare (OT &amp; Drill)
           </button>
           <button
             type="button"
             onClick={() => onNavigate('/competitions/triquest')}
-            className="hover:text-white transition-colors"
+            className="hover:text-[#cc332e] transition-colors"
           >
             TriQuest
           </button>
           <button
             type="button"
             onClick={() => onNavigate('/events/exhibits')}
-            className="hover:text-white transition-colors"
+            className="hover:text-[#cc332e] transition-colors"
           >
             Exhibits
           </button>
@@ -74,25 +78,25 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, onOpenOrganizer }) =
             href="https://ncc.kumaraguru.in/"
             target="_blank"
             rel="noreferrer"
-            className="hover:text-white transition-colors"
+            className="hover:text-[#cc332e] transition-colors"
           >
             ncc.kumaraguru.in
           </a>
           <button
             type="button"
             onClick={onOpenOrganizer}
-            className="text-sky-300 hover:text-white transition-colors"
+            className="text-[#cc332e] hover:text-[#ffffff] transition-colors"
           >
             Organizer Review Desk
           </button>
         </div>
 
-        <div className="border-t border-white/10 pt-5 text-xs text-slate-400">
+        <div className="border-t border-white/10 pt-5 text-xs text-white/55">
           <p>© Kumaraguru DCE 2027 · NCC of Kumaraguru Institutions. All rights reserved.</p>
         </div>
       </div>
 
-      <DceAccentStripe heightClass="h-2" />
+      <DceAccentStripe heightClass="h-2.5" />
     </footer>
   );
 };

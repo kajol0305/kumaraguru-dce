@@ -11,9 +11,8 @@ export default {
       colors: {
         dce: {
           red: '#cc332e',
-          navy: '#17365d',
           white: '#ffffff',
-          dark: '#1e293b',
+          dark: '#252525',
         },
       },
     },
