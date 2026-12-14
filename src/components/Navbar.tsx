@@ -60,7 +60,7 @@ export const Navbar: React.FC<NavbarProps> = ({
           >
             <DceLogoMark className="w-9 h-9 transition-transform duration-200 group-hover:scale-105" />
             <div>
-              <div className="font-display text-sm font-extrabold tracking-tight leading-none text-[#252525]">
+              <div className="font-display text-lg font-extrabold uppercase tracking-wide leading-none text-[#252525]">
                 Kumaraguru <span className="text-[#cc332e]">DCE</span>
               </div>
               <div className="text-[11px] font-medium text-[#252525]/60 mt-0.5">

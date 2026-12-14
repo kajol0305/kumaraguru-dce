@@ -162,7 +162,7 @@ export const DceOverviewPage: React.FC<DceOverviewPageProps> = ({
 
           {/* Centered Bold Headline & Theme Subtitle */}
           <div className="animate-hero-2 space-y-4">
-            <h1 className="text-4xl sm:text-6xl lg:text-[4.25rem] font-extrabold tracking-tight leading-[1.05] text-[#ffffff]">
+            <h1 className="text-5xl sm:text-7xl lg:text-[5.25rem] font-extrabold uppercase tracking-tight leading-[0.95] text-[#ffffff]">
               Defence Career Expo{' '}
               <span className="text-[#cc332e]">2027</span>
             </h1>
@@ -274,7 +274,7 @@ export const DceOverviewPage: React.FC<DceOverviewPageProps> = ({
             <span className="inline-block px-4 py-1.5 rounded-md bg-[#252525] text-[#ffffff] text-[11px] font-bold uppercase tracking-[0.18em]">
               Events &amp; Competitions
             </span>
-            <h2 className="text-3xl sm:text-5xl font-extrabold tracking-tight text-[#252525]">
+            <h2 className="text-4xl sm:text-6xl font-extrabold uppercase tracking-tight text-[#252525]">
               Explore DCE 2027
             </h2>
             <div className="w-12 h-1 bg-[#cc332e] mx-auto" />
@@ -397,7 +397,7 @@ export const DceOverviewPage: React.FC<DceOverviewPageProps> = ({
             <span className="inline-block px-3.5 py-1 rounded-md bg-[#cc332e] text-[#ffffff] text-[11px] font-bold uppercase tracking-widest">
               Registration Fees
             </span>
-            <h2 className="text-3xl sm:text-4xl font-extrabold">
+            <h2 className="text-4xl sm:text-5xl font-extrabold uppercase tracking-tight">
               Registration Fees &amp; Eligibility
             </h2>
             <div className="w-12 h-1 bg-[#cc332e] mx-auto" />
@@ -460,7 +460,7 @@ export const DceOverviewPage: React.FC<DceOverviewPageProps> = ({
                       {row.category}
                     </div>
                     <h3 className="mt-1 text-lg font-extrabold text-[#ffffff]">{row.name}</h3>
-                    <div className="mt-3 text-3xl font-extrabold text-[#cc332e]">
+                    <div className="mt-3 font-display text-4xl font-extrabold tracking-wide text-[#cc332e]">
                       {selectedFee}
                     </div>
                   </div>
@@ -498,7 +498,7 @@ export const DceOverviewPage: React.FC<DceOverviewPageProps> = ({
             <span className="inline-block px-4 py-1.5 rounded-md bg-[#252525] text-[#ffffff] text-[11px] font-bold uppercase tracking-[0.18em]">
               Theme &amp; Vision
             </span>
-            <h2 className="text-3xl sm:text-5xl font-extrabold tracking-tight text-[#252525]">
+            <h2 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold uppercase tracking-tight text-[#252525]">
               {THEME_CONTENT.title}
             </h2>
             <div className="w-12 h-1 bg-[#cc332e] mx-auto" />

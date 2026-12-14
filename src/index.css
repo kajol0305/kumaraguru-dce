@@ -5,15 +5,19 @@
 @layer base {
   html {
     scroll-behavior: smooth;
-    font-family: 'DM Sans', 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    font-family: 'Outfit', system-ui, -apple-system, sans-serif;
   }
 
   h1,
-  h2,
+  h2 {
+    font-family: 'Barlow Condensed', 'Outfit', system-ui, -apple-system, sans-serif;
+    letter-spacing: 0.01em;
+  }
+
   h3,
   h4 {
-    font-family: 'Plus Jakarta Sans', 'DM Sans', system-ui, -apple-system, sans-serif;
-    letter-spacing: -0.02em;
+    font-family: 'Outfit', system-ui, -apple-system, sans-serif;
+    letter-spacing: -0.015em;
   }
 
   body {

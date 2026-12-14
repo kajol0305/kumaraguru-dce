@@ -92,7 +92,7 @@ export const EventDetailPage: React.FC<EventDetailPageProps> = ({
             <div className="animate-hero-1 text-xs font-bold uppercase tracking-[0.2em] text-[#cc332e]">
               {isWarfareHub ? `Competition Arena · ${EVENT_DATES}` : spec.subtitle}
             </div>
-            <h1 className="animate-hero-2 text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-[#ffffff] leading-[1.04]">
+            <h1 className="animate-hero-2 text-4xl sm:text-6xl lg:text-[4.25rem] font-extrabold uppercase tracking-tight text-[#ffffff] leading-[0.98]">
               {isWarfareHub ? 'Warfare — Drill & OT' : spec.title}
             </h1>
             <p className="animate-hero-3 text-base sm:text-lg text-white/80 leading-relaxed border-l-4 border-[#cc332e] pl-4">
@@ -309,7 +309,7 @@ export const EventDetailPage: React.FC<EventDetailPageProps> = ({
                     >
                       <div className="flex items-center justify-between gap-2">
                         <span className="text-xs font-bold text-white/80">{fb.label}</span>
-                        <span className="text-base font-extrabold text-[#cc332e]">{fb.fee}</span>
+                        <span className="font-display text-xl font-extrabold tracking-wide text-[#cc332e]">{fb.fee}</span>
                       </div>
                       <p className="text-xs text-white/65 leading-relaxed">{fb.note}</p>
                     </div>
