@@ -34,67 +34,78 @@ export const Navbar: React.FC<NavbarProps> = ({
 
   return (
     <header className="fixed top-0 inset-x-0 z-50 bg-[#252525]/95 backdrop-blur-md text-[#ffffff] border-b border-white/15">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
-        {/* Left: NCC Official Logo + DCE Crest */}
-        <div className="flex items-center gap-3 shrink-0">
-          <a
-            href="https://ncc.kumaraguru.in/"
-            target="_blank"
-            rel="noreferrer"
-            title="Official NCC of Kumaraguru Institutions"
-            className="hidden sm:inline-flex items-center px-2 py-1 rounded-lg bg-white/95 hover:bg-white transition-colors"
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 grid grid-cols-[auto_1fr_auto] lg:grid-cols-3 items-center gap-3">
+        {/* Left: Navigation Links (Desktop) / Menu Toggle (Mobile) */}
+        <div className="flex items-center">
+          <button
+            type="button"
+            onClick={() => setMobileOpen((prev) => !prev)}
+            className="lg:hidden p-2 rounded-lg text-white/85 hover:bg-white/10 transition-colors"
+            aria-label="Toggle navigation menu"
           >
-            <img
-              src="/assets/ncc-ki-logo.png"
-              alt="NCC of Kumaraguru Institutions"
-              className="h-7 w-auto object-contain"
-            />
-          </a>
+            {mobileOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+          </button>
 
+          <nav className="hidden lg:flex items-center gap-0.5 text-xs font-semibold">
+            {NAV_LINKS.map((item) => {
+              const active =
+                currentRoute === item.route ||
+                (item.route === '/competitions/warfare' &&
+                  (currentRoute === '/competitions/warfare-drill' ||
+                    currentRoute === '/competitions/warfare-ot'));
+              return (
+                <button
+                  key={item.route}
+                  type="button"
+                  onClick={() => handleNav(item.route)}
+                  className={`px-2.5 py-1.5 rounded-full transition-all whitespace-nowrap ${
+                    active
+                      ? 'bg-[#cc332e] text-[#ffffff]'
+                      : 'text-white/75 hover:text-white hover:bg-white/10'
+                  }`}
+                >
+                  {item.label}
+                </button>
+              );
+            })}
+          </nav>
+        </div>
+
+        {/* Center: Official DCE Emblem Logo */}
+        <div className="flex items-center justify-center">
           <button
             type="button"
             onClick={() => handleNav('/')}
-            className="flex items-center gap-2.5 text-left group"
+            className="flex items-center gap-2.5 text-center group"
           >
-            <DceLogoMark className="w-9 h-9 transition-transform duration-200 group-hover:scale-105" />
-            <div>
-              <div className="font-display text-sm font-black tracking-tight leading-none text-[#ffffff]">
+            <a
+              href="https://ncc.kumaraguru.in/"
+              target="_blank"
+              rel="noreferrer"
+              onClick={(e) => e.stopPropagation()}
+              title="Official NCC of Kumaraguru Institutions"
+              className="hidden sm:inline-flex items-center px-1.5 py-1 rounded-lg bg-white/95 hover:bg-white transition-colors"
+            >
+              <img
+                src="/assets/ncc-ki-logo.png"
+                alt="NCC of Kumaraguru Institutions"
+                className="h-6 w-auto object-contain"
+              />
+            </a>
+            <DceLogoMark className="w-10 h-10 border-[#cc332e] shadow-[0_0_16px_rgba(204,51,46,0.35)] transition-transform duration-200 group-hover:scale-105" />
+            <div className="text-left">
+              <div className="font-display text-sm sm:text-base font-black tracking-tight leading-none text-[#ffffff]">
                 Kumaraguru <span className="text-[#cc332e]">DCE</span>
               </div>
-              <div className="text-[11px] font-medium text-white/65 tracking-wide mt-0.5">
+              <div className="text-[10px] font-bold uppercase tracking-wider text-white/65 mt-0.5">
                 Feb 9–11, 2027
               </div>
             </div>
           </button>
         </div>
 
-        {/* Center: Navigation Links */}
-        <nav className="hidden lg:flex items-center gap-1 text-xs font-semibold">
-          {NAV_LINKS.map((item) => {
-            const active =
-              currentRoute === item.route ||
-              (item.route === '/competitions/warfare' &&
-                (currentRoute === '/competitions/warfare-drill' ||
-                  currentRoute === '/competitions/warfare-ot'));
-            return (
-              <button
-                key={item.route}
-                type="button"
-                onClick={() => handleNav(item.route)}
-                className={`px-3 py-1.5 rounded-full transition-all whitespace-nowrap ${
-                  active
-                    ? 'bg-[#cc332e] text-[#ffffff]'
-                    : 'text-white/75 hover:text-white hover:bg-white/10'
-                }`}
-              >
-                {item.label}
-              </button>
-            );
-          })}
-        </nav>
-
         {/* Right: Actions */}
-        <div className="flex items-center gap-2 shrink-0">
+        <div className="flex items-center justify-end gap-2 shrink-0">
           <a
             href="https://ncc.kumaraguru.in/"
             target="_blank"
@@ -121,15 +132,6 @@ export const Navbar: React.FC<NavbarProps> = ({
             className="btn-shine px-4 sm:px-5 py-2 rounded-full bg-[#cc332e] hover:bg-[#b52b27] text-[#ffffff] text-xs font-extrabold transition-colors whitespace-nowrap"
           >
             Register DCE
-          </button>
-
-          <button
-            type="button"
-            onClick={() => setMobileOpen((prev) => !prev)}
-            className="lg:hidden p-2 rounded-lg text-white/85 hover:bg-white/10 transition-colors"
-            aria-label="Toggle navigation menu"
-          >
-            {mobileOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
           </button>
         </div>
       </div>
