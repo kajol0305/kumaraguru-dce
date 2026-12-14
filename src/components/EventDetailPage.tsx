@@ -22,16 +22,24 @@ import { RegistrationTrack } from '../types/registration';
 
 interface EventDetailPageProps {
   spec: EventPageSpec;
+  isWarfareHub?: boolean;
   onNavigate: (route: DceRoute) => void;
   onOpenModal: (track?: RegistrationTrack) => void;
 }
 
 export const EventDetailPage: React.FC<EventDetailPageProps> = ({
   spec,
+  isWarfareHub = false,
   onNavigate,
   onOpenModal,
 }) => {
-  const otherPages = EVENT_PAGES.filter((p) => p.route !== spec.route);
+  const drillSpec = EVENT_PAGES.find((p) => p.route === '/competitions/warfare-drill')!;
+  const otSpec = EVENT_PAGES.find((p) => p.route === '/competitions/warfare-ot')!;
+  const otherPages = EVENT_PAGES.filter((p) =>
+    isWarfareHub
+      ? p.route !== '/competitions/warfare-drill' && p.route !== '/competitions/warfare-ot'
+      : p.route !== spec.route
+  );
   const paymentUrl = PAYMENT_LINKS[spec.registerTrack];
 
   useEffect(() => {
@@ -86,16 +94,37 @@ export const EventDetailPage: React.FC<EventDetailPageProps> = ({
 
           <div className="max-w-4xl space-y-4">
             <div className="animate-hero-1 font-mono text-xs font-bold uppercase tracking-[0.2em] text-[#cc332e]">
-              {spec.subtitle}
+              {isWarfareHub ? `NCC Cadet Arena · ${EVENT_DATES}` : spec.subtitle}
             </div>
             <h1 className="animate-hero-2 text-3xl sm:text-5xl lg:text-6xl font-black tracking-tight text-[#ffffff] leading-[1.02]">
-              {spec.title}
+              {isWarfareHub ? 'Warfare — Drill & OT' : spec.title}
             </h1>
             <p className="animate-hero-3 text-base sm:text-lg text-white/80 leading-relaxed border-l-4 border-[#cc332e] pl-4">
-              {spec.overviewDesc}
+              {isWarfareHub
+                ? 'Warfare unites two flagship NCC cadet competitions — Contingent Drill and Obstacle Training (OT). Choose your event below to view full rules or register.'
+                : spec.overviewDesc}
             </p>
 
-            {spec.comingSoon ? (
+            {isWarfareHub ? (
+              <div className="animate-hero-4 pt-2 flex flex-wrap items-center gap-3.5">
+                <button
+                  type="button"
+                  onClick={() => onOpenModal('warfare-drill')}
+                  className="btn-shine group inline-flex items-center gap-2 px-6 py-3.5 rounded-full bg-[#cc332e] hover:bg-[#b52b27] text-[#ffffff] text-sm font-extrabold shadow-[5px_5px_0px_#ffffff] hover:shadow-[2px_2px_0px_#ffffff] hover:translate-x-[3px] hover:translate-y-[3px] transition-all duration-200"
+                >
+                  <span>Register Warfare: Drill (₹450)</span>
+                  <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
+                </button>
+                <button
+                  type="button"
+                  onClick={() => onOpenModal('warfare-ot')}
+                  className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full bg-[#ffffff] hover:bg-white/90 text-[#252525] text-sm font-extrabold border-2 border-[#ffffff] shadow-[5px_5px_0px_#cc332e] hover:shadow-[2px_2px_0px_#cc332e] hover:translate-x-[3px] hover:translate-y-[3px] transition-all duration-200"
+                >
+                  <span>Register Warfare: OT (₹200)</span>
+                  <ArrowRight className="w-4 h-4" />
+                </button>
+              </div>
+            ) : spec.comingSoon ? (
               <div className="animate-hero-4 pt-2 flex flex-wrap items-center gap-3">
                 <span className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full bg-[#cc332e] text-[#ffffff] text-sm font-extrabold shadow-[4px_4px_0px_#ffffff]">
                   <Clock className="w-4 h-4 animate-spin" style={{ animationDuration: '6s' }} />
@@ -129,7 +158,63 @@ export const EventDetailPage: React.FC<EventDetailPageProps> = ({
 
       {/* Main Content */}
       <section className="py-14 lg:py-20 bg-[#ffffff] dce-grid-light">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-12 gap-10 items-start">
+        {isWarfareHub ? (
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
+            <div className="grid lg:grid-cols-2 gap-8">
+              {[drillSpec, otSpec].map((sub) => (
+                <div
+                  key={sub.id}
+                  className="reveal-up rounded-3xl border-2 border-[#252525] bg-[#ffffff] p-7 sm:p-8 shadow-[8px_8px_0px_#cc332e] flex flex-col justify-between space-y-6"
+                >
+                  <div className="space-y-4">
+                    <div className="flex items-center justify-between gap-3">
+                      <span className="px-3 py-1 rounded-full bg-[#cc332e] text-[#ffffff] font-mono text-xs font-extrabold uppercase tracking-wider">
+                        Under Warfare
+                      </span>
+                      <span className="px-3.5 py-1 rounded-full bg-[#252525] text-[#ffffff] font-mono text-xs font-black">
+                        {sub.feeSummary}
+                      </span>
+                    </div>
+
+                    <div>
+                      <h2 className="text-2xl sm:text-3xl font-black text-[#252525]">{sub.title}</h2>
+                      <p className="mt-2 text-sm text-[#252525]/80 leading-relaxed">{sub.overviewDesc}</p>
+                    </div>
+
+                    <div className="space-y-2.5 pt-2">
+                      {sub.highlights.map((hl) => (
+                        <div key={hl} className="flex items-start gap-2.5 text-sm text-[#252525]/90">
+                          <CheckCircle2 className="w-4 h-4 text-[#cc332e] shrink-0 mt-0.5" />
+                          <span>{hl}</span>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+
+                  <div className="pt-4 border-t border-[#252525]/15 flex flex-wrap items-center justify-between gap-3">
+                    <button
+                      type="button"
+                      onClick={() => onNavigate(sub.route)}
+                      className="text-xs font-extrabold text-[#252525] hover:text-[#cc332e] inline-flex items-center gap-1.5"
+                    >
+                      <span>View Full Rules &amp; Details</span>
+                      <ArrowRight className="w-3.5 h-3.5" />
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => onOpenModal(sub.registerTrack)}
+                      className="btn-shine inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#cc332e] hover:bg-[#b52b27] text-[#ffffff] text-xs font-extrabold"
+                    >
+                      <span>Register ({sub.feeSummary})</span>
+                      <ArrowRight className="w-3.5 h-3.5" />
+                    </button>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        ) : (
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-12 gap-10 items-start">
           {/* Left 8 cols */}
           <div className="lg:col-span-8 space-y-8">
             {spec.comingSoon && (
@@ -305,6 +390,7 @@ export const EventDetailPage: React.FC<EventDetailPageProps> = ({
             </div>
           </aside>
         </div>
+        )}
       </section>
     </div>
   );

@@ -51,17 +51,10 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, onOpenOrganizer }) =
           </button>
           <button
             type="button"
-            onClick={() => onNavigate('/competitions/warfare-drill')}
+            onClick={() => onNavigate('/competitions/warfare')}
             className="hover:text-[#cc332e] transition-colors"
           >
-            Warfare Drill
-          </button>
-          <button
-            type="button"
-            onClick={() => onNavigate('/competitions/warfare-ot')}
-            className="hover:text-[#cc332e] transition-colors"
-          >
-            Warfare OT
+            Warfare (OT &amp; Drill)
           </button>
           <button
             type="button"

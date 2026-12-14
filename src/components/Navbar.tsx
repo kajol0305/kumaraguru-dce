@@ -14,8 +14,7 @@ interface NavbarProps {
 const NAV_LINKS: { label: string; route: DceRoute }[] = [
   { label: 'Overview', route: '/' },
   { label: 'Officer Conclave', route: '/events/sessions' },
-  { label: 'Warfare Drill', route: '/competitions/warfare-drill' },
-  { label: 'Warfare OT', route: '/competitions/warfare-ot' },
+  { label: 'Warfare', route: '/competitions/warfare' },
   { label: 'TriQuest', route: '/competitions/triquest' },
   { label: 'Exhibits', route: '/events/exhibits' },
 ];
@@ -77,8 +76,8 @@ export const Navbar: React.FC<NavbarProps> = ({
           {NAV_LINKS.map((item) => {
             const active =
               currentRoute === item.route ||
-              (currentRoute === '/competitions/warfare' &&
-                (item.route === '/competitions/warfare-drill' || item.route === '/competitions/warfare-ot'));
+              (item.route === '/competitions/warfare' &&
+                (currentRoute === '/competitions/warfare-drill' || currentRoute === '/competitions/warfare-ot'));
             return (
               <button
                 key={item.route}

@@ -11,7 +11,7 @@ import { RegistrationTrack } from './types/registration';
 function parseRoute(pathname: string): DceRoute {
   const clean = pathname.replace(/\/+$/, '') || '/';
   if (clean === '/events/sessions') return '/events/sessions';
-  if (clean === '/competitions/warfare') return '/competitions/warfare-drill';
+  if (clean === '/competitions/warfare') return '/competitions/warfare';
   if (clean === '/competitions/warfare-drill') return '/competitions/warfare-drill';
   if (clean === '/competitions/warfare-ot') return '/competitions/warfare-ot';
   if (clean === '/competitions/triquest') return '/competitions/triquest';
@@ -59,7 +59,14 @@ export function App() {
       />
 
       <main className="flex-1">
-        {activeEventSpec ? (
+        {route === '/competitions/warfare' ? (
+          <EventDetailPage
+            spec={EVENT_PAGES.find((p) => p.route === '/competitions/warfare-drill')!}
+            isWarfareHub
+            onNavigate={navigate}
+            onOpenModal={handleOpenModal}
+          />
+        ) : activeEventSpec ? (
           <EventDetailPage
             spec={activeEventSpec}
             onNavigate={navigate}

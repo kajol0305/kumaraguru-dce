@@ -510,7 +510,7 @@ export const OrganizerPortal: React.FC<OrganizerPortalProps> = ({ isOpen, onClos
                     onChange={(e) => setTrackFilter(e.target.value as 'all' | RegistrationTrack)}
                     className="px-3.5 py-2.5 rounded-xl border border-[#252525]/20 bg-[#ffffff] text-xs font-bold text-[#252525]"
                   >
-                    <option value="all">All Tracks</option>
+                    <option value="all">All Events</option>
                     <option value="warfare-drill">Warfare · Drill</option>
                     <option value="warfare-ot">Warfare · OT</option>
                     <option value="triquest">TriQuest</option>
@@ -543,7 +543,7 @@ export const OrganizerPortal: React.FC<OrganizerPortalProps> = ({ isOpen, onClos
                   <table className="w-full text-left border-collapse text-xs sm:text-sm">
                     <thead className="bg-[#252525] text-[#ffffff] text-[11px] uppercase tracking-wider">
                       <tr>
-                        <th className="py-3 px-4">Ref ID &amp; Track</th>
+                        <th className="py-3 px-4">Ref ID &amp; Event</th>
                         <th className="py-3 px-4">Participant / Contact</th>
                         <th className="py-3 px-4">Regiment Number</th>
                         <th className="py-3 px-4">Unit / Institution</th>

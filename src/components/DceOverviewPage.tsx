@@ -5,16 +5,14 @@ import {
   ArrowUpRight,
   Calendar,
   CheckCircle2,
-  Clock,
-  Compass,
   Crosshair,
   MapPin,
   Shield,
   Sparkles,
   Target,
-  Trophy,
   UserCheck,
   Users,
+  X,
 } from 'lucide-react';
 import {
   AIMS,
@@ -22,7 +20,6 @@ import {
   EVENT_AT_A_GLANCE,
   EVENT_DATES,
   EVENT_DATES_SHORT,
-  EVENT_PAGES,
   EXECUTIVE_SUMMARY,
   OBJECTIVES,
   PRICING_TABLE,
@@ -70,11 +67,65 @@ const MARQUEE_ITEMS = [
   'NCC OF KUMARAGURU INSTITUTIONS',
 ];
 
+interface ShowcaseCard {
+  id: string;
+  tag: string;
+  title: string;
+  image: string;
+  description: string;
+  route: DceRoute;
+  subEvents?: { label: string; fee: string; route: DceRoute }[];
+}
+
+const SHOWCASE_CARDS: ShowcaseCard[] = [
+  {
+    id: 'warfare',
+    tag: 'Competition · NCC Cadets',
+    title: 'Warfare',
+    image: '/assets/unit-4tn.jpg',
+    description:
+      'Flagship NCC tactical competition bringing together Contingent Drill (₹450 · 1 registration per contingent) and Obstacle Training / OT (₹200) under one unified arena.',
+    route: '/competitions/warfare',
+    subEvents: [
+      { label: 'Contingent Drill', fee: '₹450', route: '/competitions/warfare-drill' },
+      { label: 'Obstacle Training (OT)', fee: '₹200', route: '/competitions/warfare-ot' },
+    ],
+  },
+  {
+    id: 'triquest',
+    tag: 'Competition · ₹500',
+    title: 'TriQuest',
+    image: '/assets/unit-5tn-girls.jpg',
+    description:
+      'Three-stage Services Selection Board (SSB) simulation featuring PPDT, Group Planning Exercise (GPE), and Mock Interview for defence aspirants and NCC cadets.',
+    route: '/competitions/triquest',
+  },
+  {
+    id: 'conclave',
+    tag: 'Event · Will update soon',
+    title: 'Officer Conclave',
+    image: '/assets/mvb-tricolour.jpg',
+    description:
+      'Direct interaction with invited Armed Forces officers and career guidance for Army, Navy, Air Force & Coast Guard entry schemes (Free for NCC Cadets · ₹250 for Common Person).',
+    route: '/events/sessions',
+  },
+  {
+    id: 'exhibits',
+    tag: 'Event · Partner Inquiry',
+    title: 'Exhibition Stalls & Performances',
+    image: '/assets/unit-5tn-air.jpg',
+    description:
+      'Service & organisation stalls across Armed Forces and paramilitary units, indigenous defence technology showcases, and live demonstrations.',
+    route: '/events/exhibits',
+  },
+];
+
 export const DceOverviewPage: React.FC<DceOverviewPageProps> = ({
   onNavigate,
   onOpenModal,
 }) => {
   const [activeDayIdx, setActiveDayIdx] = useState(0);
+  const [expandedCardId, setExpandedCardId] = useState<string | null>(null);
   const [feePreviewType, setFeePreviewType] = useState<ParticipantType>('ncc-cadet');
   const [tilt, setTilt] = useState({ x: 0, y: 0 });
 
@@ -154,7 +205,7 @@ export const DceOverviewPage: React.FC<DceOverviewPageProps> = ({
                 </span>
                 <span className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-[#ffffff] text-[#252525] font-mono text-[11px] font-extrabold uppercase tracking-[0.15em] rotate-1">
                   <Sparkles className="w-3.5 h-3.5 text-[#cc332e]" />
-                  <span>3 DAYS // 4 TRACKS</span>
+                  <span>3 DAYS // FEB 9–11, 2027</span>
                 </span>
               </div>
 
@@ -273,35 +324,25 @@ export const DceOverviewPage: React.FC<DceOverviewPageProps> = ({
                   <div className="font-mono text-[10px] font-bold uppercase tracking-widest text-white/55 text-center">
                     Instant Competition Jump
                   </div>
-                  <div className="grid grid-cols-3 gap-2.5">
+                  <div className="grid grid-cols-2 gap-2.5">
                     <button
                       type="button"
-                      onClick={() => onNavigate('/competitions/warfare-drill')}
-                      className="group rounded-xl bg-white/5 hover:bg-[#cc332e] border border-white/15 p-2.5 text-center transition-all duration-200 hover:-translate-y-1"
+                      onClick={() => onNavigate('/competitions/warfare')}
+                      className="group rounded-xl bg-white/5 hover:bg-[#cc332e] border border-white/15 p-3 text-center transition-all duration-200 hover:-translate-y-1"
                     >
-                      <div className="text-[11px] font-extrabold text-[#ffffff]">Drill</div>
-                      <div className="font-mono text-xs font-black text-[#cc332e] group-hover:text-white">
-                        ₹450
-                      </div>
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => onNavigate('/competitions/warfare-ot')}
-                      className="group rounded-xl bg-white/5 hover:bg-[#cc332e] border border-white/15 p-2.5 text-center transition-all duration-200 hover:-translate-y-1"
-                    >
-                      <div className="text-[11px] font-extrabold text-[#ffffff]">OT</div>
-                      <div className="font-mono text-xs font-black text-[#cc332e] group-hover:text-white">
-                        ₹200
+                      <div className="text-xs font-extrabold text-[#ffffff]">Warfare</div>
+                      <div className="font-mono text-[11px] font-bold text-[#cc332e] group-hover:text-white mt-0.5">
+                        Drill ₹450 · OT ₹200
                       </div>
                     </button>
                     <button
                       type="button"
                       onClick={() => onNavigate('/competitions/triquest')}
-                      className="group rounded-xl bg-white/5 hover:bg-[#cc332e] border border-white/15 p-2.5 text-center transition-all duration-200 hover:-translate-y-1"
+                      className="group rounded-xl bg-white/5 hover:bg-[#cc332e] border border-white/15 p-3 text-center transition-all duration-200 hover:-translate-y-1"
                     >
-                      <div className="text-[11px] font-extrabold text-[#ffffff]">TriQuest</div>
-                      <div className="font-mono text-xs font-black text-[#cc332e] group-hover:text-white">
-                        ₹500
+                      <div className="text-xs font-extrabold text-[#ffffff]">TriQuest</div>
+                      <div className="font-mono text-[11px] font-bold text-[#cc332e] group-hover:text-white mt-0.5">
+                        SSB · ₹500
                       </div>
                     </button>
                   </div>
@@ -344,118 +385,135 @@ export const DceOverviewPage: React.FC<DceOverviewPageProps> = ({
         </div>
       </div>
 
-      {/* 2. Events & Competitions Bento Command Hub */}
+      {/* 2. Events & Competitions SINE-Style Showcase */}
       <section id="events" className="py-16 lg:py-24 bg-[#ffffff] dce-grid-light">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
           <div className="reveal-up flex flex-col md:flex-row md:items-end justify-between gap-4 border-b-2 border-[#252525] pb-6">
             <div>
               <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#252525] text-[#ffffff] font-mono text-[11px] font-extrabold uppercase tracking-[0.18em] mb-3">
-                <span>02 // PICK YOUR TRACK</span>
+                <span>02 // EVENTS &amp; COMPETITIONS</span>
               </div>
               <h2 className="text-3xl sm:text-5xl font-black tracking-tight text-[#252525]">
                 Events &amp; Competitions
               </h2>
               <p className="mt-2 text-sm sm:text-base text-[#252525]/75 max-w-2xl">
-                Overview of DCE 2027 ({EVENT_DATES_SHORT}). Tap any card to jump into its full page.
+                Overview of DCE 2027 ({EVENT_DATES_SHORT}). Tap any card to preview details, then click{' '}
+                <strong>Explore More</strong> to open its full page.
               </p>
             </div>
             <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border-2 border-[#252525] font-mono text-xs font-extrabold text-[#252525] bg-[#ffffff] shadow-[3px_3px_0px_#cc332e]">
-              <span>TAP TO OPEN PAGE</span>
+              <span>TAP CARD TO EXPLORE</span>
               <ArrowRight className="w-3.5 h-3.5 text-[#cc332e]" />
             </div>
           </div>
 
-          {/* Bento Grid */}
-          <div className="grid grid-cols-1 md:grid-cols-6 gap-6">
-            {EVENT_PAGES.map((item, idx) => {
-              const isCompetition = item.category === 'Competition';
-              const spanClass = idx < 2 ? 'md:col-span-3' : 'md:col-span-2';
+          {/* SINE IIT Bombay-Style Interactive Photo/Expand Cards */}
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            {SHOWCASE_CARDS.map((card, idx) => {
+              const isExpanded = expandedCardId === card.id;
 
               return (
-                <button
-                  key={item.id}
-                  type="button"
-                  onClick={() => onNavigate(item.route)}
+                <div
+                  key={card.id}
                   style={{ transitionDelay: `${idx * 60}ms` }}
-                  className={`reveal-up ${spanClass} group relative text-left rounded-3xl overflow-hidden border-2 transition-all duration-300 flex flex-col justify-between p-6 sm:p-7 hover:-translate-x-1 hover:-translate-y-1 ${
-                    item.comingSoon
-                      ? 'bg-[#252525] text-[#ffffff] border-[#252525] shadow-[6px_6px_0px_#cc332e] hover:shadow-[10px_10px_0px_#cc332e]'
-                      : isCompetition
-                        ? 'bg-[#ffffff] text-[#252525] border-[#252525] shadow-[6px_6px_0px_#252525] hover:shadow-[10px_10px_0px_#cc332e]'
-                        : 'bg-[#ffffff] text-[#252525] border-[#252525] shadow-[6px_6px_0px_#252525] hover:shadow-[10px_10px_0px_#cc332e]'
-                  }`}
+                  className="reveal-up group relative h-[320px] sm:h-[340px] rounded-3xl overflow-hidden border-2 border-[#252525] shadow-[6px_6px_0px_#252525] hover:shadow-[10px_10px_0px_#cc332e] transition-all duration-300"
                 >
-                  <div>
-                    <div className="flex items-center justify-between gap-2 mb-5">
-                      <span
-                        className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full font-mono text-[11px] font-extrabold uppercase tracking-wider ${
-                          isCompetition
-                            ? 'bg-[#cc332e] text-[#ffffff]'
-                            : item.comingSoon
-                              ? 'bg-white/10 text-[#ffffff] border border-white/20'
-                              : 'bg-[#252525] text-[#ffffff]'
-                        }`}
-                      >
-                        {isCompetition ? <Trophy className="w-3 h-3" /> : <Compass className="w-3 h-3" />}
-                        <span>
-                          0{idx + 1} // {item.category}
-                        </span>
-                      </span>
+                  {!isExpanded ? (
+                    <button
+                      type="button"
+                      onClick={() => setExpandedCardId(card.id)}
+                      className="relative w-full h-full text-left focus:outline-none"
+                    >
+                      <img
+                        src={card.image}
+                        alt={card.title}
+                        className="absolute inset-0 w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                      />
+                      <div
+                        className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/40 to-black/20"
+                        aria-hidden="true"
+                      />
 
-                      <span
-                        className={`inline-flex items-center gap-1 px-3 py-1 rounded-full font-mono text-[11px] font-black transition-transform group-hover:scale-105 ${
-                          item.comingSoon
-                            ? 'bg-[#cc332e] text-[#ffffff]'
-                            : 'bg-[#252525] text-[#ffffff]'
-                        }`}
-                      >
-                        {item.comingSoon && <Clock className="w-3 h-3" />}
-                        <span>{item.feeSummary}</span>
-                      </span>
+                      <div className="relative h-full p-6 sm:p-7 flex flex-col justify-between">
+                        <div>
+                          <span className="inline-block px-3 py-1 rounded-full bg-[#cc332e] text-[#ffffff] font-mono text-[11px] font-extrabold uppercase tracking-wider shadow-sm">
+                            {card.tag}
+                          </span>
+                        </div>
+
+                        <div className="flex items-end justify-between gap-4">
+                          <div>
+                            <h3 className="text-2xl sm:text-3xl font-black text-[#ffffff] leading-tight">
+                              {card.title}
+                            </h3>
+                            {card.subEvents && (
+                              <div className="mt-2 flex flex-wrap gap-1.5">
+                                {card.subEvents.map((sub) => (
+                                  <span
+                                    key={sub.label}
+                                    className="px-2.5 py-0.5 rounded-full bg-white/15 backdrop-blur-sm border border-white/25 text-[11px] font-bold text-[#ffffff]"
+                                  >
+                                    {sub.label} · {sub.fee}
+                                  </span>
+                                ))}
+                              </div>
+                            )}
+                          </div>
+                          <span className="w-11 h-11 rounded-full bg-white/15 backdrop-blur-sm border border-white/30 text-[#ffffff] flex items-center justify-center shrink-0 transition-transform duration-300 group-hover:translate-x-1 group-hover:bg-[#cc332e] group-hover:border-[#cc332e]">
+                            <ArrowRight className="w-5 h-5" />
+                          </span>
+                        </div>
+                      </div>
+                    </button>
+                  ) : (
+                    <div className="relative w-full h-full bg-gradient-to-br from-[#0f2942] via-[#1b3a5c] to-[#252525] text-[#ffffff] p-6 sm:p-8 flex flex-col justify-between">
+                      <div className="space-y-3">
+                        <div className="flex items-center justify-between gap-3">
+                          <span className="px-3 py-1 rounded-full bg-[#cc332e] text-[#ffffff] font-mono text-[10px] font-extrabold uppercase tracking-wider">
+                            {card.title}
+                          </span>
+                          <button
+                            type="button"
+                            onClick={() => setExpandedCardId(null)}
+                            aria-label={`Close ${card.title} preview`}
+                            className="p-1.5 rounded-full bg-white/10 hover:bg-white/20 text-white/80 hover:text-white transition-colors"
+                          >
+                            <X className="w-4 h-4" />
+                          </button>
+                        </div>
+
+                        <p className="text-sm sm:text-base text-white/90 leading-relaxed">
+                          {card.description}
+                        </p>
+
+                        {card.subEvents && (
+                          <div className="flex flex-wrap gap-2 pt-1">
+                            {card.subEvents.map((sub) => (
+                              <button
+                                key={sub.label}
+                                type="button"
+                                onClick={() => onNavigate(sub.route)}
+                                className="px-3 py-1.5 rounded-xl bg-white/10 hover:bg-[#cc332e] border border-white/20 text-xs font-bold text-[#ffffff] transition-colors"
+                              >
+                                {sub.label} ({sub.fee}) →
+                              </button>
+                            ))}
+                          </div>
+                        )}
+                      </div>
+
+                      <div className="flex items-center justify-end pt-2">
+                        <button
+                          type="button"
+                          onClick={() => onNavigate(card.route)}
+                          className="px-5 py-2.5 rounded-xl bg-[#ffffff] hover:bg-[#cc332e] text-[#252525] hover:text-[#ffffff] text-xs sm:text-sm font-extrabold shadow-md transition-colors"
+                        >
+                          Explore More
+                        </button>
+                      </div>
                     </div>
-
-                    <h3
-                      className={`text-xl sm:text-2xl font-black leading-tight transition-colors ${
-                        item.comingSoon
-                          ? 'text-[#ffffff] group-hover:text-[#cc332e]'
-                          : 'text-[#252525] group-hover:text-[#cc332e]'
-                      }`}
-                    >
-                      {item.title}
-                    </h3>
-                    <div
-                      className={`mt-1.5 font-mono text-[11px] font-bold ${
-                        item.comingSoon ? 'text-white/60' : 'text-[#252525]/55'
-                      }`}
-                    >
-                      {item.subtitle}
-                    </div>
-                    <p
-                      className={`mt-3 text-sm leading-relaxed ${
-                        item.comingSoon ? 'text-white/80' : 'text-[#252525]/80'
-                      }`}
-                    >
-                      {item.overviewDesc}
-                    </p>
-                  </div>
-
-                  <div
-                    className={`mt-6 pt-4 border-t flex items-center justify-between gap-2 ${
-                      item.comingSoon ? 'border-white/15' : 'border-[#252525]/15'
-                    }`}
-                  >
-                    <span
-                      className={`text-xs font-bold ${
-                        item.comingSoon ? 'text-white/70' : 'text-[#252525]/70'
-                      }`}
-                    >
-                      {item.audience}
-                    </span>
-                    <span className="w-10 h-10 rounded-full bg-[#cc332e] text-[#ffffff] flex items-center justify-center shrink-0 transition-transform duration-300 group-hover:rotate-[-45deg] group-hover:scale-110">
-                      <ArrowRight className="w-4 h-4" />
-                    </span>
-                  </div>
-                </button>
+                  )}
+                </div>
               );
             })}
           </div>
