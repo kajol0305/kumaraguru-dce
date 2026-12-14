@@ -4,15 +4,16 @@ export default {
   theme: {
     extend: {
       fontFamily: {
-        sans: ['Inter', 'system-ui', 'sans-serif'],
-        serif: ['Playfair Display', 'Georgia', 'serif'],
-        mono: ['JetBrains Mono', 'monospace'],
+        sans: ['"DM Sans"', '"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+        display: ['"Plus Jakarta Sans"', '"DM Sans"', 'system-ui', 'sans-serif'],
+        mono: ['"Plus Jakarta Sans"', '"DM Sans"', 'system-ui', 'sans-serif'],
       },
       colors: {
         dce: {
           red: '#cc332e',
+          navy: '#17365d',
           white: '#ffffff',
-          dark: '#252525',
+          dark: '#1e293b',
         },
       },
     },

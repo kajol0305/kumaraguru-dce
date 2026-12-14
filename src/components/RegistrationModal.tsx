@@ -239,15 +239,15 @@ export const RegistrationModal: React.FC<RegistrationModalProps> = ({
       aria-modal="true"
       aria-labelledby="dce-modal-title"
     >
-      <div className="relative w-full max-w-3xl rounded-3xl bg-[#ffffff] text-[#252525] shadow-2xl border border-[#252525]/15 overflow-hidden max-h-[92vh] flex flex-col">
+      <div className="relative w-full max-w-3xl rounded-2xl bg-white text-slate-900 shadow-2xl border border-slate-200 overflow-hidden max-h-[92vh] flex flex-col">
         <DceAccentStripe heightClass="h-1.5" />
 
-        <div className="px-6 py-4 bg-[#252525] text-[#ffffff] flex items-center justify-between gap-4">
+        <div className="px-6 py-4 bg-[#17365d] text-white flex items-center justify-between gap-4">
           <div>
-            <span className="text-[10px] font-extrabold uppercase tracking-widest text-[#cc332e]">
+            <span className="text-[11px] font-semibold uppercase tracking-wider text-sky-300">
               Defence Career Expo 2027 · {EVENT_DATES}
             </span>
-            <h3 id="dce-modal-title" className="text-xl font-black text-[#ffffff]">
+            <h3 id="dce-modal-title" className="text-xl font-bold text-white">
               DCE Registration Desk
             </h3>
           </div>
@@ -255,7 +255,7 @@ export const RegistrationModal: React.FC<RegistrationModalProps> = ({
             type="button"
             onClick={onClose}
             aria-label="Close modal"
-            className="p-2 rounded-full text-white/70 hover:text-white hover:bg-white/10 transition-colors"
+            className="p-2 rounded-full text-slate-300 hover:text-white hover:bg-white/10 transition-colors"
           >
             <X className="w-5 h-5" />
           </button>
@@ -264,7 +264,7 @@ export const RegistrationModal: React.FC<RegistrationModalProps> = ({
         <div className="p-6 overflow-y-auto space-y-5">
           {/* Event / Competition Selection */}
           <div>
-            <div className="text-[11px] font-extrabold uppercase tracking-wider text-[#252525]/60 mb-2">
+            <div className="text-xs font-semibold uppercase tracking-wider text-slate-500 mb-2">
               Select Competition / Event
             </div>
             <div className="flex flex-wrap gap-2">
@@ -274,10 +274,10 @@ export const RegistrationModal: React.FC<RegistrationModalProps> = ({
                     key={key}
                     type="button"
                     onClick={() => handleTrackChange(key)}
-                    className={`px-3.5 py-2 rounded-full text-xs font-extrabold transition-colors border ${
+                    className={`px-3.5 py-2 rounded-lg text-xs font-semibold transition-colors border ${
                       track === key
-                        ? 'bg-[#cc332e] text-[#ffffff] border-[#cc332e]'
-                        : 'bg-[#ffffff] text-[#252525] border-[#252525]/20 hover:border-[#cc332e]'
+                        ? 'bg-[#17365d] text-white border-[#17365d]'
+                        : 'bg-white text-slate-700 border-slate-200 hover:border-[#1d63b8] hover:text-[#1d63b8]'
                     }`}
                   >
                     {TRACK_LABELS[key]}
@@ -288,20 +288,20 @@ export const RegistrationModal: React.FC<RegistrationModalProps> = ({
           </div>
 
           {isSessionsSoon ? (
-            <div className="rounded-2xl bg-[#252525] text-[#ffffff] p-7 text-center space-y-4 border-2 border-[#cc332e]">
-              <Clock className="w-11 h-11 text-[#cc332e] mx-auto" />
-              <div className="inline-block px-3 py-1 rounded-full bg-[#cc332e] text-[#ffffff] text-[11px] font-extrabold uppercase tracking-widest">
+            <div className="rounded-2xl bg-[#17365d] text-white p-7 text-center space-y-4 border border-slate-200">
+              <Clock className="w-11 h-11 text-sky-300 mx-auto" />
+              <div className="inline-block px-3 py-1 rounded-md bg-white/15 text-white text-xs font-semibold">
                 Officer Conclave
               </div>
-              <h4 className="text-2xl font-black">Will update soon</h4>
-              <p className="text-sm text-white/80 max-w-md mx-auto leading-relaxed">
+              <h4 className="text-2xl font-bold">Will update soon</h4>
+              <p className="text-sm text-slate-200 max-w-md mx-auto leading-relaxed">
                 Officer Conclave registration and schedules for <strong>{EVENT_DATES}</strong> will be updated soon (Free for NCC Cadets · ₹250 for Common Person). Competition registrations are open now:
               </p>
               <div className="flex flex-wrap justify-center gap-2 pt-1">
                 <button
                   type="button"
                   onClick={() => handleTrackChange('warfare-drill')}
-                  className="px-4 py-2 rounded-full bg-[#cc332e] hover:bg-[#b52b27] text-[#ffffff] text-xs font-extrabold transition-colors"
+                  className="px-4 py-2 rounded-lg bg-[#cc332e] hover:bg-[#b52b27] text-white text-xs font-semibold transition-colors"
                 >
                   Warfare: Drill (₹450)
                 </button>
@@ -716,7 +716,7 @@ export const RegistrationModal: React.FC<RegistrationModalProps> = ({
                     <button
                       type="submit"
                       disabled={submitting}
-                      className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#cc332e] hover:bg-[#b52b27] disabled:opacity-60 text-[#ffffff] text-xs font-extrabold transition-colors"
+                      className="inline-flex items-center gap-2 px-6 py-3 rounded-lg bg-[#17365d] hover:bg-[#1d63b8] disabled:opacity-60 text-white text-xs font-semibold transition-colors"
                     >
                       {submitting ? (
                         <>

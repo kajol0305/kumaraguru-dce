@@ -5,97 +5,39 @@
 @layer base {
   html {
     scroll-behavior: smooth;
-    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    font-family: 'DM Sans', 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: 'Plus Jakarta Sans', 'DM Sans', system-ui, -apple-system, sans-serif;
+    letter-spacing: -0.02em;
   }
 
   body {
     background-color: #ffffff;
-    color: #252525;
+    color: #0f172a;
     overflow-x: hidden;
   }
 }
 
-.dce-grid-light {
-  background-image:
-    linear-gradient(to right, rgba(37, 37, 37, 0.05) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(37, 37, 37, 0.05) 1px, transparent 1px);
-  background-size: 36px 36px;
+.reveal-up {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1), transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.dce-grid-dark {
-  background-image:
-    linear-gradient(to right, rgba(255, 255, 255, 0.055) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(255, 255, 255, 0.055) 1px, transparent 1px);
-  background-size: 36px 36px;
-}
-
-.dce-hazard-stripe {
-  background-image: repeating-linear-gradient(
-    -45deg,
-    #cc332e,
-    #cc332e 10px,
-    #252525 10px,
-    #252525 20px
-  );
-  background-size: 28px 28px;
-  animation: stripeShift 1.8s linear infinite;
-}
-
-.dce-chamfer {
-  clip-path: polygon(
-    0 0,
-    calc(100% - 18px) 0,
-    100% 18px,
-    100% 100%,
-    18px 100%,
-    0 calc(100% - 18px)
-  );
-}
-
-/* Kinetic Keyframes */
-@keyframes stripeShift {
-  0% {
-    background-position: 0 0;
-  }
-  100% {
-    background-position: 28px 0;
-  }
-}
-
-@keyframes marqueeLoop {
-  0% {
-    transform: translateX(0%);
-  }
-  100% {
-    transform: translateX(-50%);
-  }
-}
-
-@keyframes floatSlow {
-  0%,
-  100% {
-    transform: translateY(0px) rotate(0deg);
-  }
-  50% {
-    transform: translateY(-10px) rotate(1.5deg);
-  }
-}
-
-@keyframes heroPopIn {
-  0% {
-    opacity: 0;
-    transform: translateY(26px) scale(0.97);
-  }
-  100% {
-    opacity: 1;
-    transform: translateY(0) scale(1);
-  }
+.reveal-up.is-visible {
+  opacity: 1;
+  transform: translateY(0);
 }
 
 @keyframes pageEnter {
   0% {
     opacity: 0;
-    transform: translateY(16px);
+    transform: translateY(10px);
   }
   100% {
     opacity: 1;
@@ -103,101 +45,6 @@
   }
 }
 
-@keyframes radarPulse {
-  0% {
-    transform: scale(0.95);
-    opacity: 0.7;
-  }
-  70% {
-    transform: scale(1.28);
-    opacity: 0;
-  }
-  100% {
-    transform: scale(1.28);
-    opacity: 0;
-  }
-}
-
-@keyframes shineSweep {
-  0% {
-    transform: translateX(-140%) skewX(-20deg);
-  }
-  100% {
-    transform: translateX(240%) skewX(-20deg);
-  }
-}
-
-.animate-marquee {
-  display: flex;
-  width: max-content;
-  animation: marqueeLoop 24s linear infinite;
-}
-
-.marquee-wrapper:hover .animate-marquee {
-  animation-play-state: paused;
-}
-
-.animate-float-slow {
-  animation: floatSlow 4.5s ease-in-out infinite;
-}
-
-.animate-hero-1 {
-  animation: heroPopIn 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
-}
-
-.animate-hero-2 {
-  animation: heroPopIn 0.65s cubic-bezier(0.22, 1, 0.36, 1) 0.12s both;
-}
-
-.animate-hero-3 {
-  animation: heroPopIn 0.65s cubic-bezier(0.22, 1, 0.36, 1) 0.24s both;
-}
-
-.animate-hero-4 {
-  animation: heroPopIn 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.34s both;
-}
-
 .animate-page-enter {
-  animation: pageEnter 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
-}
-
-.animate-radar {
-  animation: radarPulse 2.4s cubic-bezier(0, 0, 0.2, 1) infinite;
-}
-
-.btn-shine {
-  position: relative;
-  overflow: hidden;
-}
-
-.btn-shine::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  width: 45%;
-  background: linear-gradient(
-    90deg,
-    transparent,
-    rgba(255, 255, 255, 0.35),
-    transparent
-  );
-  transform: translateX(-140%) skewX(-20deg);
-}
-
-.btn-shine:hover::after {
-  animation: shineSweep 0.75s ease-out;
-}
-
-/* Scroll Reveal */
-.reveal-up {
-  opacity: 0;
-  transform: translateY(28px) scale(0.98);
-  transition:
-    opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1),
-    transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.reveal-up.is-visible {
-  opacity: 1;
-  transform: translateY(0) scale(1);
+  animation: pageEnter 0.35s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
