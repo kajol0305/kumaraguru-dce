@@ -11,7 +11,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, onOpenOrganizer }) =
   return (
     <footer className="bg-[#252525] text-[#ffffff] border-t border-white/10">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 text-center space-y-6">
-        <div className="text-sm font-extrabold uppercase tracking-[0.2em] text-[#ff6b66]">
+        <div className="text-xs font-bold uppercase tracking-[0.22em] text-[#cc332e]">
           Vanguard · Towards a Stronger Strategic Horizon
         </div>
 
@@ -35,14 +35,14 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, onOpenOrganizer }) =
           </div>
         </div>
 
-        <p className="text-base sm:text-lg text-white/80 max-w-2xl mx-auto">
+        <p className="text-sm text-white/75 max-w-2xl mx-auto">
           Defence Career Expo 2027 (Kumaraguru DCE) · {EVENT_DATES} · Ramanandha Adigalar Auditorium · NCC of Kumaraguru Institutions ·{' '}
           <a href="mailto:ncc@kct.ac.in" className="text-[#ffffff] underline decoration-[#cc332e]">
             ncc@kct.ac.in
           </a>
         </p>
 
-        <div className="flex flex-wrap items-center justify-center gap-6 text-sm font-bold text-white/85">
+        <div className="flex flex-wrap items-center justify-center gap-5 text-xs font-bold text-white/80">
           <button type="button" onClick={() => onNavigate('/')} className="hover:text-[#cc332e] transition-colors">
             DCE Overview
           </button>

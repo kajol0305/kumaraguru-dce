@@ -4,9 +4,9 @@ export default {
   theme: {
     extend: {
       fontFamily: {
-        sans: ['"Outfit"', 'system-ui', 'sans-serif'],
-        display: ['"Barlow Condensed"', '"Outfit"', 'system-ui', 'sans-serif'],
-        mono: ['"Outfit"', 'system-ui', 'sans-serif'],
+        sans: ['"DM Sans"', '"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+        display: ['"Plus Jakarta Sans"', '"DM Sans"', 'system-ui', 'sans-serif'],
+        mono: ['"Plus Jakarta Sans"', '"DM Sans"', 'system-ui', 'sans-serif'],
       },
       colors: {
         dce: {

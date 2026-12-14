@@ -62,7 +62,7 @@ export const EventDetailPage: React.FC<EventDetailPageProps> = ({
   return (
     <div key={spec.route} className="animate-page-enter bg-[#ffffff] text-[#252525] min-h-screen">
       {/* Header Banner */}
-      <section className="relative pt-24 pb-14 bg-gradient-to-b from-[#161616] via-[#252525] to-[#1a0d0d] text-[#ffffff] dce-grid-dark overflow-hidden">
+      <section className="relative pt-24 pb-14 bg-[#252525] text-[#ffffff] dce-grid-dark overflow-hidden">
         <div
           className="pointer-events-none absolute -top-24 right-0 w-96 h-96 rounded-full bg-[#cc332e]/25 blur-3xl animate-pulse"
           aria-hidden="true"
@@ -72,32 +72,36 @@ export const EventDetailPage: React.FC<EventDetailPageProps> = ({
             <button
               type="button"
               onClick={() => onNavigate('/')}
-              className="group inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/10 hover:bg-[#cc332e] border border-white/20 text-sm font-bold text-[#ffffff] transition-all duration-200 hover:-translate-x-0.5"
+              className="group inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/10 hover:bg-[#cc332e] border border-white/20 text-xs font-bold text-[#ffffff] transition-all duration-200 hover:-translate-x-0.5"
             >
-              <ArrowLeft className="w-4 h-4 transition-transform group-hover:-translate-x-0.5" />
+              <ArrowLeft className="w-3.5 h-3.5 transition-transform group-hover:-translate-x-0.5" />
               <span>Back to DCE Overview</span>
             </button>
 
-            <span className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-[#cc332e] text-[#ffffff] text-sm font-bold uppercase tracking-wider shadow-md">
+            <span className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-[#cc332e] text-[#ffffff] font-mono text-xs font-extrabold uppercase tracking-wider shadow-[3px_3px_0px_#ffffff]">
               {spec.category === 'Competition' ? (
-                <Trophy className="w-4 h-4" />
+                <Trophy className="w-3.5 h-3.5" />
               ) : (
-                <Crosshair className="w-4 h-4" />
+                <Crosshair className="w-3.5 h-3.5" />
               )}
-              <span>{spec.comingSoon ? 'Will update soon' : spec.category}</span>
+              <span>
+                {spec.comingSoon
+                  ? 'STATUS · WILL UPDATE SOON'
+                  : `DOSSIER · ${spec.category.toUpperCase()}`}
+              </span>
             </span>
           </div>
 
           <div className="max-w-4xl space-y-4">
-            <div className="animate-hero-1 text-sm font-extrabold uppercase tracking-[0.18em] text-[#ff6b66]">
+            <div className="animate-hero-1 font-mono text-xs font-bold uppercase tracking-[0.2em] text-[#cc332e]">
               {isWarfareHub ? `Competition Arena · ${EVENT_DATES}` : spec.subtitle}
             </div>
-            <h1 className="animate-hero-2 text-5xl sm:text-7xl lg:text-[5.25rem] font-extrabold uppercase tracking-tight text-[#ffffff] leading-[0.95]">
+            <h1 className="animate-hero-2 text-3xl sm:text-5xl lg:text-6xl font-black tracking-tight text-[#ffffff] leading-[1.02]">
               {isWarfareHub ? 'Warfare — Drill & OT' : spec.title}
             </h1>
-            <p className="animate-hero-3 text-base sm:text-xl text-white/90 leading-relaxed border-l-4 border-[#cc332e] pl-4">
+            <p className="animate-hero-3 text-base sm:text-lg text-white/80 leading-relaxed border-l-4 border-[#cc332e] pl-4">
               {isWarfareHub
-                ? 'Warfare unites Contingent Drill and Obstacle Training (OT) under one competition field. Choose an event below to view full rules or register.'
+                ? 'Warfare unites Contingent Drill and Obstacle Training (OT) under one competition field. Choose your event below to view full rules or register.'
                 : spec.overviewDesc}
             </p>
 
@@ -106,7 +110,7 @@ export const EventDetailPage: React.FC<EventDetailPageProps> = ({
                 <button
                   type="button"
                   onClick={() => onOpenModal('warfare-drill')}
-                  className="btn-shine group inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-[#cc332e] hover:bg-[#b52b27] text-[#ffffff] text-base font-extrabold shadow-lg transition-all"
+                  className="btn-shine group inline-flex items-center gap-2 px-6 py-3.5 rounded-full bg-[#cc332e] hover:bg-[#b52b27] text-[#ffffff] text-sm font-extrabold shadow-[5px_5px_0px_#ffffff] hover:shadow-[2px_2px_0px_#ffffff] hover:translate-x-[3px] hover:translate-y-[3px] transition-all duration-200"
                 >
                   <span>Register Warfare: Drill (₹450)</span>
                   <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
@@ -114,7 +118,7 @@ export const EventDetailPage: React.FC<EventDetailPageProps> = ({
                 <button
                   type="button"
                   onClick={() => onOpenModal('warfare-ot')}
-                  className="inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-[#ffffff] hover:bg-white/90 text-[#252525] text-base font-extrabold border-2 border-[#cc332e] shadow-lg transition-all"
+                  className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full bg-[#ffffff] hover:bg-white/90 text-[#252525] text-sm font-extrabold border-2 border-[#ffffff] shadow-[5px_5px_0px_#cc332e] hover:shadow-[2px_2px_0px_#cc332e] hover:translate-x-[3px] hover:translate-y-[3px] transition-all duration-200"
                 >
                   <span>Register Warfare: OT (₹200)</span>
                   <ArrowRight className="w-4 h-4" />
@@ -122,12 +126,12 @@ export const EventDetailPage: React.FC<EventDetailPageProps> = ({
               </div>
             ) : spec.comingSoon ? (
               <div className="animate-hero-4 pt-2 flex flex-wrap items-center gap-3">
-                <span className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full bg-[#cc332e] text-[#ffffff] text-base font-extrabold shadow-lg">
-                  <Clock className="w-4 h-4" />
+                <span className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full bg-[#cc332e] text-[#ffffff] text-sm font-extrabold shadow-[4px_4px_0px_#ffffff]">
+                  <Clock className="w-4 h-4 animate-spin" style={{ animationDuration: '6s' }} />
                   <span>Will update soon</span>
                 </span>
-                <span className="inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-white/10 border border-white/20 text-sm font-bold text-[#ffffff]">
-                  <Calendar className="w-4 h-4 text-[#ff6b66]" />
+                <span className="inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-white/10 border border-white/15 font-mono text-xs font-bold text-[#ffffff]">
+                  <Calendar className="w-3.5 h-3.5 text-[#cc332e]" />
                   <span>{EVENT_DATES}</span>
                 </span>
               </div>
@@ -136,13 +140,13 @@ export const EventDetailPage: React.FC<EventDetailPageProps> = ({
                 <button
                   type="button"
                   onClick={() => onOpenModal(spec.registerTrack)}
-                  className="btn-shine group inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-[#cc332e] hover:bg-[#b52b27] text-[#ffffff] text-base font-extrabold shadow-lg transition-all"
+                  className="btn-shine group inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-[#cc332e] hover:bg-[#b52b27] text-[#ffffff] text-sm font-extrabold shadow-[5px_5px_0px_#ffffff] hover:shadow-[2px_2px_0px_#ffffff] hover:translate-x-[3px] hover:translate-y-[3px] transition-all duration-200"
                 >
                   <span>Register for {spec.title}</span>
                   <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
                 </button>
-                <span className="px-5 py-3 rounded-full bg-white/10 border border-white/20 text-sm font-bold text-[#ffffff]">
-                  Fee: {spec.feeSummary}
+                <span className="px-4 py-2.5 rounded-full bg-white/10 border border-white/20 font-mono text-xs font-bold text-[#ffffff]">
+                  FEE: {spec.feeSummary}
                 </span>
               </div>
             )}
@@ -160,53 +164,49 @@ export const EventDetailPage: React.FC<EventDetailPageProps> = ({
               {[drillSpec, otSpec].map((sub) => (
                 <div
                   key={sub.id}
-                  className="reveal-up rounded-tl-[2.5rem] rounded-br-[2.5rem] rounded-tr-xl rounded-bl-xl border-2 border-[#cc332e]/80 bg-[#ffffff] p-7 sm:p-9 shadow-[0_14px_35px_rgba(204,51,46,0.14)] flex flex-col justify-between space-y-6"
+                  className="reveal-up rounded-3xl border-2 border-[#252525] bg-[#ffffff] p-7 sm:p-8 shadow-[8px_8px_0px_#cc332e] flex flex-col justify-between space-y-6"
                 >
                   <div className="space-y-4">
                     <div className="flex items-center justify-between gap-3">
-                      <span className="px-4 py-1 rounded-full bg-[#cc332e] text-[#ffffff] text-sm font-extrabold uppercase tracking-wider">
+                      <span className="px-3 py-1 rounded-full bg-[#cc332e] text-[#ffffff] font-mono text-xs font-extrabold uppercase tracking-wider">
                         Under Warfare
                       </span>
-                      <span className="px-4 py-1 rounded-full bg-[#252525] text-[#ffffff] text-sm font-extrabold">
+                      <span className="px-3.5 py-1 rounded-full bg-[#252525] text-[#ffffff] font-mono text-xs font-black">
                         {sub.feeSummary}
                       </span>
                     </div>
 
                     <div>
-                      <h2 className="text-3xl sm:text-4xl font-extrabold uppercase text-[#252525]">
-                        {sub.title}
-                      </h2>
-                      <p className="mt-2 text-base sm:text-lg text-[#252525]/85 leading-relaxed">
-                        {sub.overviewDesc}
-                      </p>
+                      <h2 className="text-2xl sm:text-3xl font-black text-[#252525]">{sub.title}</h2>
+                      <p className="mt-2 text-sm text-[#252525]/80 leading-relaxed">{sub.overviewDesc}</p>
                     </div>
 
-                    <div className="space-y-3 pt-2">
+                    <div className="space-y-2.5 pt-2">
                       {sub.highlights.map((hl) => (
-                        <div key={hl} className="flex items-start gap-2.5 text-base text-[#252525]/90 font-medium">
-                          <CheckCircle2 className="w-5 h-5 text-[#cc332e] shrink-0 mt-0.5" />
+                        <div key={hl} className="flex items-start gap-2.5 text-sm text-[#252525]/90">
+                          <CheckCircle2 className="w-4 h-4 text-[#cc332e] shrink-0 mt-0.5" />
                           <span>{hl}</span>
                         </div>
                       ))}
                     </div>
                   </div>
 
-                  <div className="pt-5 border-t border-dashed border-[#252525]/20 flex flex-wrap items-center justify-between gap-3">
+                  <div className="pt-4 border-t border-[#252525]/15 flex flex-wrap items-center justify-between gap-3">
                     <button
                       type="button"
                       onClick={() => onNavigate(sub.route)}
-                      className="text-sm sm:text-base font-extrabold text-[#252525] hover:text-[#cc332e] inline-flex items-center gap-1.5"
+                      className="text-xs font-extrabold text-[#252525] hover:text-[#cc332e] inline-flex items-center gap-1.5"
                     >
                       <span>View Full Rules &amp; Details</span>
-                      <ArrowRight className="w-4 h-4" />
+                      <ArrowRight className="w-3.5 h-3.5" />
                     </button>
                     <button
                       type="button"
                       onClick={() => onOpenModal(sub.registerTrack)}
-                      className="btn-shine inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#cc332e] hover:bg-[#b52b27] text-[#ffffff] text-sm font-extrabold"
+                      className="btn-shine inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#cc332e] hover:bg-[#b52b27] text-[#ffffff] text-xs font-extrabold"
                     >
                       <span>Register ({sub.feeSummary})</span>
-                      <ArrowRight className="w-4 h-4" />
+                      <ArrowRight className="w-3.5 h-3.5" />
                     </button>
                   </div>
                 </div>
@@ -218,37 +218,37 @@ export const EventDetailPage: React.FC<EventDetailPageProps> = ({
             {/* Left 8 cols */}
             <div className="lg:col-span-8 space-y-8">
               {spec.comingSoon && (
-                <div className="reveal-up rounded-tl-[2.5rem] rounded-br-[2.5rem] rounded-tr-xl rounded-bl-xl bg-[#252525] text-[#ffffff] p-8 sm:p-10 space-y-4 border-2 border-[#cc332e] shadow-xl">
-                  <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#cc332e] text-[#ffffff] text-sm font-bold uppercase tracking-widest">
-                    <Clock className="w-4 h-4" />
+                <div className="reveal-up rounded-3xl bg-[#252525] text-[#ffffff] p-8 sm:p-10 space-y-4 border-2 border-[#252525] shadow-[8px_8px_0px_#cc332e]">
+                  <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#cc332e] text-[#ffffff] font-mono text-xs font-extrabold uppercase tracking-widest">
+                    <Clock className="w-3.5 h-3.5" />
                     <span>Officer Conclave Status</span>
                   </div>
-                  <h2 className="text-3xl sm:text-4xl font-extrabold uppercase text-[#ffffff]">
+                  <h2 className="text-2xl sm:text-3xl font-black text-[#ffffff]">
                     Will update soon
                   </h2>
-                  <p className="text-base sm:text-lg text-white/85 leading-relaxed max-w-2xl">
+                  <p className="text-sm sm:text-base text-white/80 leading-relaxed max-w-2xl">
                     The Officer Conclave speaker lineup, event timings for{' '}
                     <strong className="text-[#ffffff]">{EVENT_DATES}</strong>, and conclave registration will be updated soon. Meanwhile, competition registrations for Warfare (Drill &amp; OT) and TriQuest are active.
                   </p>
-                  <div className="pt-2 flex flex-wrap gap-3">
+                  <div className="pt-2 flex flex-wrap gap-2.5">
                     <button
                       type="button"
                       onClick={() => onNavigate('/competitions/warfare-drill')}
-                      className="btn-shine px-6 py-3 rounded-full bg-[#cc332e] hover:bg-[#b52b27] text-[#ffffff] text-sm font-extrabold transition-colors"
+                      className="btn-shine px-5 py-2.5 rounded-full bg-[#cc332e] hover:bg-[#b52b27] text-[#ffffff] text-xs font-extrabold transition-colors"
                     >
                       Warfare Drill (₹450)
                     </button>
                     <button
                       type="button"
                       onClick={() => onNavigate('/competitions/warfare-ot')}
-                      className="px-6 py-3 rounded-full bg-white/10 hover:bg-white/20 text-[#ffffff] text-sm font-extrabold transition-colors"
+                      className="px-5 py-2.5 rounded-full bg-white/10 hover:bg-white/20 text-[#ffffff] text-xs font-extrabold transition-colors"
                     >
                       Warfare OT (₹200)
                     </button>
                     <button
                       type="button"
                       onClick={() => onNavigate('/competitions/triquest')}
-                      className="px-6 py-3 rounded-full bg-white/10 hover:bg-white/20 text-[#ffffff] text-sm font-extrabold transition-colors"
+                      className="px-5 py-2.5 rounded-full bg-white/10 hover:bg-white/20 text-[#ffffff] text-xs font-extrabold transition-colors"
                     >
                       TriQuest (₹500)
                     </button>
@@ -256,41 +256,37 @@ export const EventDetailPage: React.FC<EventDetailPageProps> = ({
                 </div>
               )}
 
-              <div className="reveal-up rounded-tl-[2.5rem] rounded-br-[2.5rem] rounded-tr-xl rounded-bl-xl border-2 border-[#252525]/15 p-7 sm:p-8 bg-[#ffffff] space-y-5 shadow-md">
-                <div className="text-sm font-extrabold uppercase tracking-widest text-[#cc332e]">
-                  Overview
+              <div className="reveal-up rounded-3xl border-2 border-[#252525] p-6 sm:p-8 bg-[#ffffff] space-y-4 shadow-[6px_6px_0px_#252525]">
+                <div className="font-mono text-[11px] font-extrabold uppercase tracking-widest text-[#cc332e]">
+                  01 · BRIEFING HIGHLIGHTS
                 </div>
-                <h2 className="text-2xl sm:text-3xl font-extrabold uppercase text-[#252525]">
-                  Key Highlights
-                </h2>
-                <div className="grid sm:grid-cols-2 gap-4">
+                <h2 className="text-xl font-black text-[#252525]">Key Highlights</h2>
+                <div className="grid sm:grid-cols-2 gap-3">
                   {spec.highlights.map((hl) => (
                     <div
                       key={hl}
-                      className="rounded-r-2xl rounded-l-lg bg-[#252525]/[0.03] border border-[#252525]/15 border-l-4 border-l-[#cc332e] p-4 flex items-start gap-3 transition-all hover:translate-x-0.5"
+                      className="rounded-2xl bg-[#252525]/[0.03] border border-[#252525]/15 hover:border-[#cc332e] p-4 flex items-start gap-2.5 transition-all hover:-translate-y-0.5"
                     >
-                      <CheckCircle2 className="w-5 h-5 text-[#cc332e] shrink-0 mt-0.5" />
-                      <span className="text-base font-medium text-[#252525]/90">{hl}</span>
+                      <CheckCircle2 className="w-4 h-4 text-[#cc332e] shrink-0 mt-0.5" />
+                      <span className="text-sm font-medium text-[#252525]/90">{hl}</span>
                     </div>
                   ))}
                 </div>
               </div>
 
-              {spec.details.map((block) => (
+              {spec.details.map((block, idx) => (
                 <div
                   key={block.heading}
-                  className="reveal-up rounded-tr-[2.5rem] rounded-bl-[2.5rem] rounded-tl-xl rounded-br-xl border-2 border-[#252525]/15 p-7 sm:p-8 bg-[#ffffff] space-y-4 shadow-md"
+                  className="reveal-up rounded-3xl border-2 border-[#252525] p-6 sm:p-8 bg-[#ffffff] space-y-4 shadow-[6px_6px_0px_#252525]"
                 >
-                  <div className="text-sm font-extrabold uppercase tracking-widest text-[#cc332e]">
-                    Guidelines &amp; Structure
+                  <div className="font-mono text-[11px] font-extrabold uppercase tracking-widest text-[#cc332e]">
+                    0{idx + 2} · MISSION PROTOCOL
                   </div>
-                  <h2 className="text-2xl sm:text-3xl font-extrabold uppercase text-[#252525]">
-                    {block.heading}
-                  </h2>
-                  <ul className="space-y-3.5">
+                  <h2 className="text-xl font-black text-[#252525]">{block.heading}</h2>
+                  <ul className="space-y-3">
                     {block.points.map((pt) => (
-                      <li key={pt} className="flex items-start gap-3 text-base sm:text-lg text-[#252525]/85 font-medium">
-                        <span className="w-2.5 h-2.5 rounded-full bg-[#cc332e] shrink-0 mt-2.5" />
+                      <li key={pt} className="flex items-start gap-3 text-sm sm:text-base text-[#252525]/85">
+                        <span className="w-2.5 h-2.5 rounded-full bg-[#cc332e] shrink-0 mt-2" />
                         <span>{pt}</span>
                       </li>
                     ))}
@@ -301,41 +297,39 @@ export const EventDetailPage: React.FC<EventDetailPageProps> = ({
 
             {/* Right 4 cols */}
             <aside className="lg:col-span-4 space-y-6 lg:sticky lg:top-24">
-              <div className="reveal-up rounded-tl-[2.25rem] rounded-br-[2.25rem] rounded-tr-xl rounded-bl-xl bg-[#252525] text-[#ffffff] p-6 sm:p-7 space-y-5 border-2 border-[#cc332e] shadow-xl">
+              <div className="reveal-up rounded-3xl bg-[#252525] text-[#ffffff] p-6 sm:p-7 space-y-5 border-2 border-[#252525] shadow-[8px_8px_0px_#cc332e]">
                 <div>
-                  <div className="text-xs sm:text-sm font-extrabold uppercase tracking-widest text-[#ff6b66]">
-                    Fees &amp; Eligibility
+                  <div className="font-mono text-[11px] font-extrabold uppercase tracking-widest text-[#cc332e]">
+                    COMMAND DESK · FEES
                   </div>
-                  <h3 className="text-2xl font-extrabold mt-1">Registration Details</h3>
+                  <h3 className="text-xl font-black mt-1">Registration &amp; Eligibility</h3>
                 </div>
 
                 <div className="space-y-3">
                   {spec.feeBreakdown.map((fb) => (
                     <div
                       key={fb.label}
-                      className="rounded-r-2xl rounded-l-lg bg-white/5 border border-white/15 border-l-4 border-l-[#cc332e] p-4 space-y-1.5"
+                      className="rounded-2xl bg-white/5 border border-white/15 p-4 space-y-1"
                     >
                       <div className="flex items-center justify-between gap-2">
-                        <span className="text-sm font-bold text-white/90">{fb.label}</span>
-                        <span className="font-display text-2xl font-extrabold tracking-wide text-[#ff5752]">
-                          {fb.fee}
-                        </span>
+                        <span className="text-xs font-bold text-white/80">{fb.label}</span>
+                        <span className="font-mono text-base font-black text-[#cc332e]">{fb.fee}</span>
                       </div>
-                      <p className="text-sm text-white/75 leading-relaxed">{fb.note}</p>
+                      <p className="text-xs text-white/65 leading-relaxed">{fb.note}</p>
                     </div>
                   ))}
                 </div>
 
-                <div className="rounded-2xl bg-[#cc332e]/20 border border-[#cc332e]/50 p-4 flex items-start gap-2.5 text-sm text-white/95">
-                  <ShieldCheck className="w-5 h-5 text-[#ff6b66] shrink-0 mt-0.5" />
+                <div className="rounded-2xl bg-[#cc332e]/15 border border-[#cc332e]/40 p-3.5 flex items-start gap-2.5 text-xs text-white/90">
+                  <ShieldCheck className="w-4 h-4 text-[#cc332e] shrink-0 mt-0.5" />
                   <span>
                     NCC Cadets must provide their <strong>Regiment Number</strong> in the registration form.
                   </span>
                 </div>
 
                 {spec.category === 'Competition' && (
-                  <div className="rounded-2xl bg-white/5 border border-white/15 p-4 flex items-start gap-2.5 text-sm text-white/90">
-                    <CreditCard className="w-5 h-5 text-[#ff6b66] shrink-0 mt-0.5" />
+                  <div className="rounded-2xl bg-white/5 border border-white/15 p-3.5 flex items-start gap-2.5 text-xs text-white/85">
+                    <CreditCard className="w-4 h-4 text-[#cc332e] shrink-0 mt-0.5" />
                     {paymentUrl ? (
                       <a
                         href={paymentUrl}
@@ -344,7 +338,7 @@ export const EventDetailPage: React.FC<EventDetailPageProps> = ({
                         className="inline-flex items-center gap-1 font-bold text-[#ffffff] underline decoration-[#cc332e]"
                       >
                         <span>Proceed to Payment Link</span>
-                        <ExternalLink className="w-3.5 h-3.5" />
+                        <ExternalLink className="w-3 h-3" />
                       </a>
                     ) : (
                       <span>
@@ -355,41 +349,41 @@ export const EventDetailPage: React.FC<EventDetailPageProps> = ({
                 )}
 
                 {spec.comingSoon ? (
-                  <div className="w-full text-center px-6 py-3.5 rounded-full bg-white/10 border border-white/20 text-[#ffffff] text-sm font-bold uppercase tracking-wider">
+                  <div className="w-full text-center px-6 py-3.5 rounded-full bg-white/10 border border-white/20 text-[#ffffff] font-mono text-xs font-extrabold uppercase tracking-wider">
                     Will update soon
                   </div>
                 ) : (
                   <button
                     type="button"
                     onClick={() => onOpenModal(spec.registerTrack)}
-                    className="btn-shine group w-full inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full bg-[#cc332e] hover:bg-[#b52b27] text-[#ffffff] text-base font-extrabold shadow-lg transition-all duration-200"
+                    className="btn-shine group w-full inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full bg-[#cc332e] hover:bg-[#b52b27] text-[#ffffff] text-sm font-extrabold shadow-[4px_4px_0px_#ffffff] hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-[2px_2px_0px_#ffffff] transition-all duration-200"
                   >
                     <span>Register Now</span>
-                    <ArrowRight className="w-5 h-5 transition-transform group-hover:translate-x-1" />
+                    <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
                   </button>
                 )}
               </div>
 
               {/* Other Events & Competitions */}
-              <div className="reveal-up rounded-tr-[2rem] rounded-bl-[2rem] rounded-tl-xl rounded-br-xl border-2 border-[#252525]/15 p-6 bg-[#ffffff] space-y-3 shadow-md">
-                <div className="text-xs sm:text-sm font-extrabold uppercase tracking-widest text-[#252525]/65">
-                  Other Events
+              <div className="reveal-up rounded-3xl border-2 border-[#252525] p-6 bg-[#ffffff] space-y-3 shadow-[6px_6px_0px_#252525]">
+                <div className="font-mono text-xs font-extrabold uppercase tracking-widest text-[#252525]/60">
+                  OTHER EVENTS
                 </div>
-                <div className="space-y-2.5">
+                <div className="space-y-2">
                   {otherPages.map((other) => (
                     <button
                       key={other.id}
                       type="button"
                       onClick={() => onNavigate(other.route)}
-                      className="w-full text-left px-4 py-3.5 rounded-r-2xl rounded-l-lg border border-[#252525]/15 border-l-4 border-l-[#cc332e] hover:bg-[#252525]/[0.03] flex items-center justify-between gap-2 transition-all duration-200 group"
+                      className="w-full text-left px-4 py-3 rounded-2xl border border-[#252525]/15 hover:border-[#cc332e] hover:translate-x-1 flex items-center justify-between gap-2 transition-all duration-200 group"
                     >
                       <div>
-                        <div className="text-sm sm:text-base font-bold text-[#252525] group-hover:text-[#cc332e]">
+                        <div className="text-xs font-bold text-[#252525] group-hover:text-[#cc332e]">
                           {other.title}
                         </div>
-                        <div className="text-xs sm:text-sm text-[#252525]/65">{other.feeSummary}</div>
+                        <div className="font-mono text-[11px] text-[#252525]/60">{other.feeSummary}</div>
                       </div>
-                      <ArrowRight className="w-4 h-4 text-[#cc332e] shrink-0 transition-transform group-hover:translate-x-0.5" />
+                      <ArrowRight className="w-3.5 h-3.5 text-[#cc332e] shrink-0 transition-transform group-hover:translate-x-0.5" />
                     </button>
                   ))}
                 </div>
