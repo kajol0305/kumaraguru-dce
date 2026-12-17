@@ -2,20 +2,31 @@ import { useCallback, useEffect, useState } from 'react';
 import { DceRoute, EVENT_PAGES } from './data/dceData';
 import { Navbar } from './components/Navbar';
 import { DceOverviewPage } from './components/DceOverviewPage';
+import { CompetitionsHubPage } from './components/CompetitionsHubPage';
 import { EventDetailPage } from './components/EventDetailPage';
+import { SponsorsPage } from './components/SponsorsPage';
+import { ExhibitorsPage } from './components/ExhibitorsPage';
+import { GalleryPage } from './components/GalleryPage';
+import { ProfileDashboardPage } from './components/ProfileDashboardPage';
+import { RegistrationsExcelPage } from './components/RegistrationsExcelPage';
 import { Footer } from './components/Footer';
 import { RegistrationModal } from './components/RegistrationModal';
-import { OrganizerPortal } from './components/OrganizerPortal';
 import { RegistrationTrack } from './types/registration';
 
 function parseRoute(pathname: string): DceRoute {
   const clean = pathname.replace(/\/+$/, '') || '/';
+  if (clean === '/competitions') return '/competitions';
   if (clean === '/events/sessions') return '/events/sessions';
   if (clean === '/competitions/warfare') return '/competitions/warfare';
   if (clean === '/competitions/warfare-drill') return '/competitions/warfare-drill';
   if (clean === '/competitions/warfare-ot') return '/competitions/warfare-ot';
+  if (clean === '/competitions/warfare-fitness') return '/competitions/warfare-fitness';
   if (clean === '/competitions/triquest') return '/competitions/triquest';
-  if (clean === '/events/exhibits') return '/events/exhibits';
+  if (clean === '/sponsors') return '/sponsors';
+  if (clean === '/exhibitors') return '/exhibitors';
+  if (clean === '/gallery') return '/gallery';
+  if (clean === '/profile') return '/profile';
+  if (clean === '/registrations-excel') return '/registrations-excel';
   return '/';
 }
 
@@ -23,14 +34,22 @@ export function App() {
   const [route, setRoute] = useState<DceRoute>(() => parseRoute(window.location.pathname));
   const [modalOpen, setModalOpen] = useState(false);
   const [modalTrack, setModalTrack] = useState<RegistrationTrack>('triquest');
-  const [organizerOpen, setOrganizerOpen] = useState(false);
+  const [modalSponsorPreset, setModalSponsorPreset] = useState<string | undefined>(undefined);
 
-  const navigate = useCallback((nextRoute: DceRoute) => {
+  const navigate = useCallback((nextRoute: DceRoute, hash?: string) => {
     setRoute(nextRoute);
-    if (window.location.pathname !== nextRoute) {
-      window.history.pushState({}, '', nextRoute);
+    const targetUrl = hash ? `${nextRoute}#${hash}` : nextRoute;
+    if (window.location.pathname + window.location.hash !== targetUrl) {
+      window.history.pushState({}, '', targetUrl);
     }
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    if (hash) {
+      setTimeout(() => {
+        const el = document.getElementById(hash);
+        if (el) el.scrollIntoView({ behavior: 'smooth' });
+      }, 60);
+    } else {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
   }, []);
 
   useEffect(() => {
@@ -42,30 +61,48 @@ export function App() {
     return () => window.removeEventListener('popstate', onPopState);
   }, []);
 
-  const handleOpenModal = (track: RegistrationTrack = 'triquest') => {
+  const handleOpenModal = (track: RegistrationTrack = 'triquest', sponsorPreset?: string) => {
     setModalTrack(track);
+    setModalSponsorPreset(sponsorPreset);
     setModalOpen(true);
   };
 
   const activeEventSpec = EVENT_PAGES.find((p) => p.route === route);
+  const showFooter = route !== '/' && route !== '/registrations-excel';
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#ffffff] text-[#252525]">
+    <div className="min-h-screen flex flex-col bg-[#141414] text-[#ffffff]">
       <Navbar
         currentRoute={route}
         onNavigate={navigate}
         onOpenModal={handleOpenModal}
-        onOpenOrganizer={() => setOrganizerOpen(true)}
       />
 
       <main className="flex-1">
-        {route === '/competitions/warfare' ? (
-          <EventDetailPage
-            spec={EVENT_PAGES.find((p) => p.route === '/competitions/warfare-drill')!}
-            isWarfareHub
+        {route === '/competitions' || route === '/competitions/warfare' ? (
+          <CompetitionsHubPage
             onNavigate={navigate}
             onOpenModal={handleOpenModal}
           />
+        ) : route === '/sponsors' ? (
+          <SponsorsPage
+            onNavigate={navigate}
+            onOpenModal={handleOpenModal}
+          />
+        ) : route === '/exhibitors' ? (
+          <ExhibitorsPage
+            onNavigate={navigate}
+            onOpenModal={handleOpenModal}
+          />
+        ) : route === '/gallery' ? (
+          <GalleryPage onNavigate={navigate} />
+        ) : route === '/profile' ? (
+          <ProfileDashboardPage
+            onNavigate={navigate}
+            onOpenModal={handleOpenModal}
+          />
+        ) : route === '/registrations-excel' ? (
+          <RegistrationsExcelPage onNavigate={navigate} />
         ) : activeEventSpec ? (
           <EventDetailPage
             spec={activeEventSpec}
@@ -79,17 +116,14 @@ export function App() {
         )}
       </main>
 
-      <Footer onNavigate={navigate} onOpenOrganizer={() => setOrganizerOpen(true)} />
+      {showFooter && <Footer onNavigate={navigate} />}
 
       <RegistrationModal
         isOpen={modalOpen}
         initialTrack={modalTrack}
+        initialSponsorCategory={modalSponsorPreset}
         onClose={() => setModalOpen(false)}
-      />
-
-      <OrganizerPortal
-        isOpen={organizerOpen}
-        onClose={() => setOrganizerOpen(false)}
+        onOpenProfile={() => navigate('/profile')}
       />
     </div>
   );

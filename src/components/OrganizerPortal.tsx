@@ -513,6 +513,7 @@ export const OrganizerPortal: React.FC<OrganizerPortalProps> = ({ isOpen, onClos
                     <option value="all">All Events</option>
                     <option value="warfare-drill">Warfare · Drill</option>
                     <option value="warfare-ot">Warfare · OT</option>
+                    <option value="warfare-fitness">Warfare · Fitness Challenge</option>
                     <option value="triquest">TriQuest</option>
                     <option value="visitor">Officer Conclave &amp; Expo Pass</option>
                     <option value="sponsor">Partner / Stall</option>

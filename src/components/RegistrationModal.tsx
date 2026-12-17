@@ -1,5 +1,13 @@
 import React, { useEffect, useState } from 'react';
-import { addDoc, collection, serverTimestamp } from 'firebase/firestore';
+import { onAuthStateChanged, signInWithPopup, User } from 'firebase/auth';
+import {
+  addDoc,
+  collection,
+  doc,
+  getDoc,
+  serverTimestamp,
+  setDoc,
+} from 'firebase/firestore';
 import {
   AlertCircle,
   ArrowRight,
@@ -8,35 +16,47 @@ import {
   CreditCard,
   ExternalLink,
   Loader2,
+  Lock,
   ShieldCheck,
+  User as UserIcon,
   X,
 } from 'lucide-react';
 import {
   calculateRegistrationFee,
   EVENT_DATES,
   formatFee,
+  getRanksForWing,
+  NCC_WINGS,
+  normalizeNccWing,
+  normalizeRankForWing,
   PAYMENT_LINKS,
 } from '../data/dceData';
-import { db } from '../lib/firebase';
-import { ParticipantType, RegistrationTrack } from '../types/registration';
+import { auth, db, googleProvider } from '../lib/firebase';
+import {
+  ParticipantType,
+  RegistrationRecord,
+  RegistrationTrack,
+  UserProfile,
+} from '../types/registration';
 import { DceAccentStripe } from './BrandMarks';
+import { buildRegistrationQrPayload, QrPassCard } from './QrPassCard';
 
 interface RegistrationModalProps {
   isOpen: boolean;
   initialTrack: RegistrationTrack;
+  initialSponsorCategory?: string;
   onClose: () => void;
+  onOpenProfile?: () => void;
 }
 
-const TRACK_LABELS: Record<Exclude<RegistrationTrack, 'warfare-fitness'>, string> = {
+const TRACK_LABELS: Record<RegistrationTrack, string> = {
   'warfare-drill': 'Warfare: Drill (₹450)',
   'warfare-ot': 'Warfare: OT (₹200)',
-  triquest: 'TriQuest (₹500)',
-  visitor: 'Officer Conclave (Will update soon)',
-  sponsor: 'Exhibition Stall / Partner',
+  'warfare-fitness': 'Warfare: Fitness Challenge (₹250)',
+  triquest: 'TriQuest · Max 50 Entries (₹500)',
+  visitor: 'Defence Conclave (Will update soon)',
+  sponsor: 'Sponsor / Stall Exhibitor',
 };
-
-const NCC_RANKS = ['CDT', 'LCPL', 'CPL', 'SGT', 'CQMS', 'CSM', 'JUO', 'SUO'];
-const NCC_WINGS = ['Army Wing', 'Navy Wing', 'Air Wing'];
 
 function generateReferenceId(track: RegistrationTrack): string {
   const prefixes: Record<RegistrationTrack, string> = {
@@ -54,12 +74,14 @@ function generateReferenceId(track: RegistrationTrack): string {
 export const RegistrationModal: React.FC<RegistrationModalProps> = ({
   isOpen,
   initialTrack,
+  initialSponsorCategory,
   onClose,
+  onOpenProfile,
 }) => {
-  const normalizedInitial =
-    initialTrack === 'warfare-fitness' ? 'warfare-ot' : initialTrack;
+  const [authUser, setAuthUser] = useState<User | null>(auth.currentUser);
+  const [signingIn, setSigningIn] = useState(false);
 
-  const [track, setTrack] = useState<RegistrationTrack>(normalizedInitial);
+  const [track, setTrack] = useState<RegistrationTrack>(initialTrack);
   const [participantType, setParticipantType] = useState<ParticipantType>('ncc-cadet');
   const [regimentNumber, setRegimentNumber] = useState('');
   const [fullName, setFullName] = useState('');
@@ -70,9 +92,11 @@ export const RegistrationModal: React.FC<RegistrationModalProps> = ({
   const [organization, setOrganization] = useState('');
   const [departmentYear, setDepartmentYear] = useState('');
   const [nccWing, setNccWing] = useState('Army Wing');
-  const [nccRank, setNccRank] = useState('CDT');
+  const [nccRank, setNccRank] = useState('Cadet');
   const [contingentSize, setContingentSize] = useState('');
-  const [sponsorCategory, setSponsorCategory] = useState('SSB Coaching Institution');
+  const [sponsorCategory, setSponsorCategory] = useState(
+    initialSponsorCategory || 'Title Sponsor'
+  );
   const [notes, setNotes] = useState('');
   const [declarationAccepted, setDeclarationAccepted] = useState(false);
   const [submitting, setSubmitting] = useState(false);
@@ -83,22 +107,64 @@ export const RegistrationModal: React.FC<RegistrationModalProps> = ({
     track: RegistrationTrack;
     feeLabel: string;
     regimentNumber: string;
+    organization: string;
+    qrPayload: string;
   } | null>(null);
 
   useEffect(() => {
-    const nextTrack = initialTrack === 'warfare-fitness' ? 'warfare-ot' : initialTrack;
-    setTrack(nextTrack);
-    if (nextTrack === 'warfare-drill' || nextTrack === 'warfare-ot') {
+    const unsub = onAuthStateChanged(auth, (u) => {
+      setAuthUser(u);
+    });
+    return () => unsub();
+  }, []);
+
+  useEffect(() => {
+    setTrack(initialTrack);
+    if (
+      initialTrack === 'warfare-drill' ||
+      initialTrack === 'warfare-ot' ||
+      initialTrack === 'warfare-fitness'
+    ) {
       setParticipantType('ncc-cadet');
+    }
+    if (initialSponsorCategory) {
+      setSponsorCategory(initialSponsorCategory);
+    } else {
+      setSponsorCategory('Title Sponsor');
     }
     setSavedRef(null);
     setErrorMsg(null);
     setDeclarationAccepted(false);
-  }, [initialTrack, isOpen]);
+  }, [initialTrack, initialSponsorCategory, isOpen]);
+
+  // Prefill Google name/email and saved profile fields when signed in
+  useEffect(() => {
+    if (!authUser || !isOpen) return;
+    if (!fullName && authUser.displayName) setFullName(authUser.displayName);
+    if (!email && authUser.email) setEmail(authUser.email);
+
+    getDoc(doc(db, 'profiles', authUser.uid))
+      .then((snap) => {
+        if (snap.exists()) {
+          const p = snap.data() as Partial<UserProfile>;
+          if (p.phone && !phone) setPhone(p.phone);
+          if (p.organization && !organization) setOrganization(p.organization);
+          if (p.departmentYear && !departmentYear) setDepartmentYear(p.departmentYear);
+          if (p.regimentNumber && !regimentNumber) setRegimentNumber(p.regimentNumber);
+          const normWing = normalizeNccWing(p.nccWing);
+          setNccWing(normWing);
+          setNccRank(normalizeRankForWing(normWing, p.nccRank));
+        }
+      })
+      .catch(() => {
+        // Ignore profile prefill lookup errors
+      });
+  }, [authUser, isOpen]);
 
   if (!isOpen) return null;
 
-  const isWarfare = track === 'warfare-drill' || track === 'warfare-ot';
+  const isWarfare =
+    track === 'warfare-drill' || track === 'warfare-ot' || track === 'warfare-fitness';
   const isSponsor = track === 'sponsor';
   const isSessionsSoon = track === 'visitor';
   const isCompetition = isWarfare || track === 'triquest';
@@ -110,21 +176,38 @@ export const RegistrationModal: React.FC<RegistrationModalProps> = ({
 
   const handleTrackChange = (next: RegistrationTrack) => {
     setTrack(next);
-    if (next === 'warfare-drill' || next === 'warfare-ot') {
+    if (
+      next === 'warfare-drill' ||
+      next === 'warfare-ot' ||
+      next === 'warfare-fitness'
+    ) {
       setParticipantType('ncc-cadet');
     }
     setSavedRef(null);
     setErrorMsg(null);
   };
 
+  const handleGoogleSignIn = async () => {
+    setSigningIn(true);
+    setErrorMsg(null);
+    try {
+      await signInWithPopup(auth, googleProvider);
+    } catch (err) {
+      setErrorMsg(err instanceof Error ? err.message : 'Google Sign-In failed.');
+    } finally {
+      setSigningIn(false);
+    }
+  };
+
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (isSessionsSoon) return;
+    if (isSessionsSoon || !authUser) return;
     setSubmitting(true);
     setErrorMsg(null);
 
     const referenceId = generateReferenceId(track);
     const trimmedName = fullName.trim();
+    const trimmedOrg = organization.trim();
     const trimmedRegiment = isSponsor
       ? ''
       : isNccCadet
@@ -143,62 +226,78 @@ export const RegistrationModal: React.FC<RegistrationModalProps> = ({
         ? 'Not Applicable'
         : 'Payment Link Pending';
     const nowIso = new Date().toISOString();
-
-    const basePayload = {
+    const qrPayload = buildRegistrationQrPayload({
       referenceId,
       track,
       fullName: trimmedName,
+      regimentNumber: trimmedRegiment,
+      organization: trimmedOrg,
+    });
+
+    const fullPayload = {
+      referenceId,
+      uid: authUser.uid,
+      qrPayload,
+      track,
+      participantType: effectiveParticipantType,
+      regimentNumber: trimmedRegiment,
+      feeAmount,
+      fullName: trimmedName,
       email: email.trim(),
       phone: phone.trim(),
-      organization: organization.trim(),
+      alternatePhone: trimmedAltPhone,
+      gender: trimmedGender,
+      organization: trimmedOrg,
+      departmentYear: trimmedDept,
+      nccWing: trimmedWing,
+      nccRank: trimmedRank,
+      contingentSize: trimmedContingent,
       sponsorCategory: isSponsor ? sponsorCategory : '',
-      status: 'Pending',
+      paymentStatus,
+      notes: trimmedNotes,
+      status: 'Pending' as const,
       createdAt: serverTimestamp(),
       createdAtIso: nowIso,
     };
 
     try {
+      const docRef = await addDoc(collection(db, 'registrations'), fullPayload);
+
+      // Update user profile in Firestore so Profile Dashboard stays synced
+      const profilePayload: UserProfile = {
+        uid: authUser.uid,
+        displayName: (trimmedName || authUser.displayName || '').slice(0, 120),
+        email: (email.trim() || authUser.email || '').slice(0, 160),
+        photoURL: (authUser.photoURL || '').slice(0, 500),
+        phone: phone.trim().slice(0, 30),
+        organization: trimmedOrg.slice(0, 160),
+        departmentYear: trimmedDept.slice(0, 100),
+        participantType: effectiveParticipantType,
+        regimentNumber: trimmedRegiment.slice(0, 60),
+        nccWing: (trimmedWing || nccWing).slice(0, 40),
+        nccRank: (trimmedRank || nccRank).slice(0, 40),
+        updatedAtIso: nowIso,
+      };
+      await setDoc(doc(db, 'profiles', authUser.uid), profilePayload, { merge: true }).catch(
+        () => undefined
+      );
+
+      // Cache locally per UID for fast offline/backup pass rendering
+      const localRecord: RegistrationRecord = {
+        ...fullPayload,
+        id: docRef.id,
+        createdAt: nowIso,
+      };
       try {
-        await addDoc(collection(db, 'registrations'), {
-          ...basePayload,
-          participantType: effectiveParticipantType,
-          regimentNumber: trimmedRegiment,
-          feeAmount,
-          alternatePhone: trimmedAltPhone,
-          gender: trimmedGender,
-          departmentYear: trimmedDept,
-          nccWing: trimmedWing,
-          nccRank: trimmedRank,
-          contingentSize: trimmedContingent,
-          paymentStatus,
-          notes: trimmedNotes,
-        });
-      } catch (primaryErr) {
-        const msg = primaryErr instanceof Error ? primaryErr.message.toLowerCase() : '';
-        if (msg.includes('permission') || msg.includes('insufficient')) {
-          const metaParts = isSponsor
-            ? []
-            : [
-                `Participant: ${isNccCadet ? 'NCC Cadet' : 'Common Person'}`,
-                `Regiment No: ${trimmedRegiment || 'N/A'}`,
-                `Fee: ${feeLabel}`,
-                `AltPhone: ${trimmedAltPhone || '-'}`,
-                `Gender: ${trimmedGender || '-'}`,
-                `Dept: ${trimmedDept || '-'}`,
-                `Wing: ${trimmedWing || '-'}`,
-                `Rank: ${trimmedRank || '-'}`,
-                `Contingent: ${trimmedContingent || '-'}`,
-                `Payment: ${paymentStatus}`,
-              ];
-          const metaPrefix = metaParts.length ? `[${metaParts.join(' | ')}]` : '';
-          const combinedNotes = [metaPrefix, trimmedNotes].filter(Boolean).join(' ').slice(0, 1000);
-          await addDoc(collection(db, 'registrations'), {
-            ...basePayload,
-            notes: combinedNotes,
-          });
-        } else {
-          throw primaryErr;
-        }
+        const existingRaw = localStorage.getItem(`dce_regs_${authUser.uid}`);
+        const existing = existingRaw ? (JSON.parse(existingRaw) as RegistrationRecord[]) : [];
+        localStorage.setItem(
+          `dce_regs_${authUser.uid}`,
+          JSON.stringify([localRecord, ...existing])
+        );
+        localStorage.setItem(`dce_profile_${authUser.uid}`, JSON.stringify(profilePayload));
+      } catch {
+        // ignore storage quota issues
       }
 
       setSavedRef({
@@ -207,14 +306,9 @@ export const RegistrationModal: React.FC<RegistrationModalProps> = ({
         track,
         feeLabel,
         regimentNumber: trimmedRegiment,
+        organization: trimmedOrg,
+        qrPayload,
       });
-      setFullName('');
-      setEmail('');
-      setPhone('');
-      setAlternatePhone('');
-      setOrganization('');
-      setDepartmentYear('');
-      setRegimentNumber('');
       setContingentSize('');
       setNotes('');
       setDeclarationAccepted(false);
@@ -229,12 +323,11 @@ export const RegistrationModal: React.FC<RegistrationModalProps> = ({
     }
   };
 
-  const trackLabel =
-    TRACK_LABELS[track as Exclude<RegistrationTrack, 'warfare-fitness'>] || track;
+  const trackLabel = TRACK_LABELS[track] || track;
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#252525]/80 backdrop-blur-sm"
+      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#252525]/85 backdrop-blur-sm"
       role="dialog"
       aria-modal="true"
       aria-labelledby="dce-modal-title"
@@ -248,7 +341,7 @@ export const RegistrationModal: React.FC<RegistrationModalProps> = ({
               Defence Career Expo 2027 · {EVENT_DATES}
             </span>
             <h3 id="dce-modal-title" className="text-xl font-black text-[#ffffff]">
-              DCE Registration Desk
+              DCE Registration &amp; Digital Pass
             </h3>
           </div>
           <button
@@ -262,478 +355,578 @@ export const RegistrationModal: React.FC<RegistrationModalProps> = ({
         </div>
 
         <div className="p-6 overflow-y-auto space-y-5">
-          {/* Event / Competition Selection */}
-          <div>
-            <div className="text-[11px] font-extrabold uppercase tracking-wider text-[#252525]/60 mb-2">
-              Select Competition / Event
-            </div>
-            <div className="flex flex-wrap gap-2">
-              {(Object.keys(TRACK_LABELS) as Exclude<RegistrationTrack, 'warfare-fitness'>[]).map(
-                (key) => (
-                  <button
-                    key={key}
-                    type="button"
-                    onClick={() => handleTrackChange(key)}
-                    className={`px-3.5 py-2 rounded-full text-xs font-extrabold transition-colors border ${
-                      track === key
-                        ? 'bg-[#cc332e] text-[#ffffff] border-[#cc332e]'
-                        : 'bg-[#ffffff] text-[#252525] border-[#252525]/20 hover:border-[#cc332e]'
-                    }`}
-                  >
-                    {TRACK_LABELS[key]}
-                  </button>
-                )
-              )}
-            </div>
-          </div>
+          {/* Mandatory Google Sign-In Gate First */}
+          {!authUser ? (
+            <div className="rounded-2xl bg-[#161616] text-[#ffffff] p-8 text-center space-y-4 border-2 border-[#cc332e]/50">
+              <div className="w-12 h-12 rounded-2xl bg-[#cc332e]/20 text-[#cc332e] flex items-center justify-center mx-auto">
+                <Lock className="w-6 h-6" />
+              </div>
+              <div className="space-y-1.5">
+                <div className="text-[11px] font-extrabold uppercase tracking-widest text-[#cc332e]">
+                  Step 1 Required
+                </div>
+                <h4 className="text-2xl font-black">Sign In With Google First</h4>
+                <p className="text-xs sm:text-sm text-white/75 max-w-md mx-auto leading-relaxed">
+                  Sign in with your Google account to unlock registration. Once registered, your unique <strong>Entry QR Code Pass</strong> is generated and saved permanently to your Profile Dashboard.
+                </p>
+              </div>
 
-          {isSessionsSoon ? (
-            <div className="rounded-2xl bg-[#252525] text-[#ffffff] p-7 text-center space-y-4 border-2 border-[#cc332e]">
-              <Clock className="w-11 h-11 text-[#cc332e] mx-auto" />
-              <div className="inline-block px-3 py-1 rounded-full bg-[#cc332e] text-[#ffffff] text-[11px] font-extrabold uppercase tracking-widest">
-                Officer Conclave
-              </div>
-              <h4 className="text-2xl font-black">Will update soon</h4>
-              <p className="text-sm text-white/80 max-w-md mx-auto leading-relaxed">
-                Officer Conclave registration and schedules for <strong>{EVENT_DATES}</strong> will be updated soon (Free for NCC Cadets · ₹250 for Common Person). Competition registrations are open now:
-              </p>
-              <div className="flex flex-wrap justify-center gap-2 pt-1">
-                <button
-                  type="button"
-                  onClick={() => handleTrackChange('warfare-drill')}
-                  className="px-4 py-2 rounded-full bg-[#cc332e] hover:bg-[#b52b27] text-[#ffffff] text-xs font-extrabold transition-colors"
-                >
-                  Warfare: Drill (₹450)
-                </button>
-                <button
-                  type="button"
-                  onClick={() => handleTrackChange('warfare-ot')}
-                  className="px-4 py-2 rounded-full bg-white/10 hover:bg-white/20 text-[#ffffff] text-xs font-extrabold transition-colors"
-                >
-                  Warfare: OT (₹200)
-                </button>
-                <button
-                  type="button"
-                  onClick={() => handleTrackChange('triquest')}
-                  className="px-4 py-2 rounded-full bg-white/10 hover:bg-white/20 text-[#ffffff] text-xs font-extrabold transition-colors"
-                >
-                  TriQuest (₹500)
-                </button>
-              </div>
+              {errorMsg && (
+                <div className="rounded-xl bg-[#cc332e]/20 border border-[#cc332e] p-3 text-xs text-[#ffffff]">
+                  {errorMsg}
+                </div>
+              )}
+
+              <button
+                type="button"
+                onClick={handleGoogleSignIn}
+                disabled={signingIn}
+                className="btn-shine inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full bg-[#cc332e] hover:bg-[#b52b27] text-[#ffffff] text-sm font-extrabold transition-colors shadow-xl"
+              >
+                {signingIn ? (
+                  <>
+                    <Loader2 className="w-4 h-4 animate-spin" />
+                    <span>Signing in with Google...</span>
+                  </>
+                ) : (
+                  <>
+                    <UserIcon className="w-4 h-4" />
+                    <span>Sign In With Google to Register</span>
+                    <ArrowRight className="w-4 h-4" />
+                  </>
+                )}
+              </button>
             </div>
           ) : (
             <>
-              {!isSponsor && !savedRef && (
-                <div className="rounded-2xl bg-[#252525] text-[#ffffff] p-4 space-y-3">
-                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                    <div>
-                      <div className="text-[10px] font-bold uppercase tracking-widest text-white/60">
-                        Participant Category
-                      </div>
-                      {isWarfare ? (
-                        <div className="text-xs font-bold text-white/90 mt-1 space-y-1">
-                          <div>NCC Cadets Only (Regiment Number, Unit, Wing &amp; Rank Required)</div>
-                          {track === 'warfare-drill' && (
-                            <div className="inline-block px-2.5 py-1 rounded-lg bg-[#cc332e]/25 border border-[#cc332e]/50 text-[#ffffff] text-[11px]">
-                              Note: Only 1 person (Contingent Commander) needs to register per contingent.
+              {/* Verified Google User Pill */}
+              <div className="rounded-2xl bg-[#252525]/[0.05] border border-[#252525]/15 px-4 py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs">
+                <div className="flex items-center gap-2.5 min-w-0">
+                  {authUser.photoURL ? (
+                    <img
+                      src={authUser.photoURL}
+                      alt={authUser.displayName || 'User'}
+                      referrerPolicy="no-referrer"
+                      className="w-7 h-7 rounded-full border border-[#cc332e]"
+                    />
+                  ) : (
+                    <UserIcon className="w-5 h-5 text-[#cc332e]" />
+                  )}
+                  <span className="font-bold truncate">
+                    Signed in as {authUser.displayName || authUser.email}
+                  </span>
+                  <span className="hidden sm:inline text-[#252525]/60 truncate">
+                    ({authUser.email})
+                  </span>
+                </div>
+                {onOpenProfile && (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      onClose();
+                      onOpenProfile();
+                    }}
+                    className="font-extrabold text-[#cc332e] hover:underline"
+                  >
+                    Open Profile &amp; QR Passes →
+                  </button>
+                )}
+              </div>
+
+              {/* Event / Competition Selection */}
+              <div>
+                <div className="text-[11px] font-extrabold uppercase tracking-wider text-[#252525]/60 mb-2">
+                  Select Competition / Event
+                </div>
+                <div className="flex flex-wrap gap-2">
+                  {(Object.keys(TRACK_LABELS) as RegistrationTrack[]).map((key) => (
+                    <button
+                      key={key}
+                      type="button"
+                      onClick={() => handleTrackChange(key)}
+                      className={`px-3.5 py-2 rounded-full text-xs font-extrabold transition-colors border ${
+                        track === key
+                          ? 'bg-[#cc332e] text-[#ffffff] border-[#cc332e]'
+                          : 'bg-[#ffffff] text-[#252525] border-[#252525]/20 hover:border-[#cc332e]'
+                      }`}
+                    >
+                      {TRACK_LABELS[key]}
+                    </button>
+                  ))}
+                </div>
+              </div>
+
+              {isSessionsSoon ? (
+                <div className="rounded-2xl bg-[#252525] text-[#ffffff] p-7 text-center space-y-4 border-2 border-[#cc332e]">
+                  <Clock className="w-11 h-11 text-[#cc332e] mx-auto" />
+                  <div className="inline-block px-3 py-1 rounded-full bg-[#cc332e] text-[#ffffff] text-[11px] font-extrabold uppercase tracking-widest">
+                    Defence Conclave
+                  </div>
+                  <h4 className="text-2xl font-black">Will update soon</h4>
+                  <p className="text-sm text-white/80 max-w-md mx-auto leading-relaxed">
+                    Defence Conclave registration and schedules for{' '}
+                    <strong>{EVENT_DATES}</strong> will be updated soon (<strong>₹250 for Civilians</strong> · <strong>No registration fee for School Students &amp; NCC Cadets</strong>). Competition registrations are open now:
+                  </p>
+                  <div className="flex flex-wrap justify-center gap-2 pt-1">
+                    <button
+                      type="button"
+                      onClick={() => handleTrackChange('warfare-drill')}
+                      className="px-4 py-2 rounded-full bg-[#cc332e] hover:bg-[#b52b27] text-[#ffffff] text-xs font-extrabold transition-colors"
+                    >
+                      Warfare: Drill (₹450)
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => handleTrackChange('warfare-ot')}
+                      className="px-4 py-2 rounded-full bg-white/10 hover:bg-white/20 text-[#ffffff] text-xs font-extrabold transition-colors"
+                    >
+                      Warfare: OT (₹200)
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => handleTrackChange('triquest')}
+                      className="px-4 py-2 rounded-full bg-white/10 hover:bg-white/20 text-[#ffffff] text-xs font-extrabold transition-colors"
+                    >
+                      TriQuest (₹500)
+                    </button>
+                  </div>
+                </div>
+              ) : (
+                <>
+                  {!isSponsor && !savedRef && (
+                    <div className="rounded-2xl bg-[#252525] text-[#ffffff] p-4 space-y-3">
+                      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                        <div>
+                          <div className="text-[10px] font-bold uppercase tracking-widest text-white/60">
+                            Participant Category
+                          </div>
+                          {isWarfare ? (
+                            <div className="text-xs font-bold text-white/90 mt-1 space-y-1">
+                              <div>
+                                NCC Cadets Only (Regiment Number, Unit, Wing &amp; Rank Required)
+                              </div>
+                              {track === 'warfare-drill' && (
+                                <div className="inline-block px-2.5 py-1 rounded-lg bg-[#cc332e]/25 border border-[#cc332e]/50 text-[#ffffff] text-[11px]">
+                                  Note: Only 1 person (Contingent Commander) needs to register per contingent.
+                                </div>
+                              )}
+                            </div>
+                          ) : (
+                            <div className="mt-1.5 inline-flex rounded-full bg-white/10 p-1 gap-1">
+                              <button
+                                type="button"
+                                onClick={() => setParticipantType('ncc-cadet')}
+                                className={`px-3.5 py-1 rounded-full text-xs font-bold transition-colors ${
+                                  isNccCadet
+                                    ? 'bg-[#cc332e] text-[#ffffff]'
+                                    : 'text-white/75 hover:text-white'
+                                }`}
+                              >
+                                NCC Cadet
+                              </button>
+                              <button
+                                type="button"
+                                onClick={() => setParticipantType('common')}
+                                className={`px-3.5 py-1 rounded-full text-xs font-bold transition-colors ${
+                                  !isNccCadet
+                                    ? 'bg-[#cc332e] text-[#ffffff]'
+                                    : 'text-white/75 hover:text-white'
+                                }`}
+                              >
+                                Common Person
+                              </button>
                             </div>
                           )}
                         </div>
-                      ) : (
-                        <div className="mt-1.5 inline-flex rounded-full bg-white/10 p-1 gap-1">
-                          <button
-                            type="button"
-                            onClick={() => setParticipantType('ncc-cadet')}
-                            className={`px-3.5 py-1 rounded-full text-xs font-bold transition-colors ${
-                              isNccCadet
-                                ? 'bg-[#cc332e] text-[#ffffff]'
-                                : 'text-white/75 hover:text-white'
-                            }`}
-                          >
-                            NCC Cadet
-                          </button>
-                          <button
-                            type="button"
-                            onClick={() => setParticipantType('common')}
-                            className={`px-3.5 py-1 rounded-full text-xs font-bold transition-colors ${
-                              !isNccCadet
-                                ? 'bg-[#cc332e] text-[#ffffff]'
-                                : 'text-white/75 hover:text-white'
-                            }`}
-                          >
-                            Common Person
-                          </button>
+
+                        <div className="sm:text-right">
+                          <div className="text-[10px] font-bold uppercase tracking-widest text-white/60">
+                            Registration Fee
+                          </div>
+                          <div className="text-2xl font-black text-[#cc332e]">{feeLabel}</div>
                         </div>
-                      )}
-                    </div>
-
-                    <div className="sm:text-right">
-                      <div className="text-[10px] font-bold uppercase tracking-widest text-white/60">
-                        Registration Fee
                       </div>
-                      <div className="text-2xl font-black text-[#cc332e]">{feeLabel}</div>
-                    </div>
-                  </div>
 
-                  {/* Payment Link Notice */}
-                  <div className="pt-2.5 border-t border-white/10 flex items-start gap-2.5 text-xs text-white/80">
-                    <CreditCard className="w-4 h-4 text-[#cc332e] shrink-0 mt-0.5" />
-                    {paymentUrl ? (
-                      <div>
-                        <span className="font-bold text-[#ffffff]">Payment Link Ready: </span>
-                        <a
-                          href={paymentUrl}
-                          target="_blank"
-                          rel="noreferrer"
-                          className="inline-flex items-center gap-1 underline decoration-[#cc332e] text-[#ffffff] font-bold"
+                      <div className="pt-2.5 border-t border-white/10 flex items-start gap-2.5 text-xs text-white/80">
+                        <CreditCard className="w-4 h-4 text-[#cc332e] shrink-0 mt-0.5" />
+                        <span>
+                          <strong className="text-[#ffffff]">QR Pass &amp; Fee Payment:</strong> Submit this registration form first. Your unique Entry QR Pass and official payment button will appear immediately after registering.
+                        </span>
+                      </div>
+                    </div>
+                  )}
+
+                  {errorMsg && (
+                    <div className="rounded-2xl bg-[#cc332e]/10 border border-[#cc332e]/30 p-4 flex items-start gap-3 text-xs sm:text-sm text-[#cc332e] font-medium">
+                      <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" />
+                      <span>{errorMsg}</span>
+                    </div>
+                  )}
+
+                  {savedRef ? (
+                    <div className="space-y-4">
+                      <div className="rounded-2xl bg-[#252525]/[0.04] border border-[#252525]/15 p-4 flex items-center gap-3">
+                        <CheckCircle2 className="w-7 h-7 text-[#cc332e] shrink-0" />
+                        <div>
+                          <div className="text-sm font-black text-[#252525]">
+                            Registration Confirmed &amp; QR Saved to Profile Dashboard
+                          </div>
+                          <div className="text-xs text-[#252525]/70">
+                            Present this QR Pass at check-in. You can access it anytime from your Profile Dashboard.
+                          </div>
+                        </div>
+                      </div>
+
+                      <QrPassCard
+                        referenceId={savedRef.referenceId}
+                        fullName={savedRef.fullName}
+                        track={savedRef.track}
+                        trackLabel={TRACK_LABELS[savedRef.track] || savedRef.track}
+                        feeLabel={savedRef.feeLabel}
+                        regimentNumber={savedRef.regimentNumber}
+                        organization={savedRef.organization}
+                        qrPayload={savedRef.qrPayload}
+                      />
+
+                      <div className="flex flex-wrap items-center justify-center gap-3 pt-1">
+                        {PAYMENT_LINKS[savedRef.track] && (
+                          <a
+                            href={PAYMENT_LINKS[savedRef.track]}
+                            target="_blank"
+                            rel="noreferrer"
+                            className="inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-[#cc332e] hover:bg-[#b52b27] text-[#ffffff] text-xs font-extrabold transition-colors"
+                          >
+                            <CreditCard className="w-4 h-4" />
+                            <span>Proceed to Payment ({savedRef.feeLabel})</span>
+                            <ExternalLink className="w-3.5 h-3.5" />
+                          </a>
+                        )}
+                        {onOpenProfile && (
+                          <button
+                            type="button"
+                            onClick={() => {
+                              onClose();
+                              onOpenProfile();
+                            }}
+                            className="px-6 py-2.5 rounded-full bg-[#252525] hover:bg-[#cc332e] text-[#ffffff] text-xs font-bold transition-colors"
+                          >
+                            View in Profile Dashboard
+                          </button>
+                        )}
+                        <button
+                          type="button"
+                          onClick={onClose}
+                          className="px-5 py-2.5 rounded-full border border-[#252525]/25 text-xs font-bold text-[#252525]"
                         >
-                          <span>Pay {feeLabel} Now</span>
-                          <ExternalLink className="w-3 h-3" />
-                        </a>
+                          Done
+                        </button>
                       </div>
-                    ) : (
-                      <span>
-                        <strong className="text-[#ffffff]">Payment Link:</strong> Will be updated soon once received. Submit your registration details below now and the payment link will be shared with you.
-                      </span>
-                    )}
-                  </div>
-                </div>
-              )}
-
-              {errorMsg && (
-                <div className="rounded-2xl bg-[#cc332e]/10 border border-[#cc332e]/30 p-4 flex items-start gap-3 text-xs sm:text-sm text-[#cc332e] font-medium">
-                  <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" />
-                  <span>{errorMsg}</span>
-                </div>
-              )}
-
-              {savedRef ? (
-                <div className="rounded-2xl border-2 border-[#252525]/15 bg-[#252525]/[0.03] p-6 text-center space-y-3">
-                  <CheckCircle2 className="w-12 h-12 text-[#cc332e] mx-auto" />
-                  <div className="text-xs font-mono font-bold uppercase tracking-widest text-[#cc332e]">
-                    Reference ID · {savedRef.referenceId}
-                  </div>
-                  <h4 className="text-xl font-black text-[#252525]">
-                    {TRACK_LABELS[savedRef.track as Exclude<RegistrationTrack, 'warfare-fitness'>] ||
-                      savedRef.track}{' '}
-                    Submitted
-                  </h4>
-                  <p className="text-sm text-[#252525]/80 max-w-md mx-auto">
-                    Thank you, <strong className="text-[#252525]">{savedRef.fullName}</strong>.
-                    {savedRef.regimentNumber && savedRef.regimentNumber !== 'N/A' && (
-                      <>
-                        {' '}
-                        Regiment No: <strong className="font-mono">{savedRef.regimentNumber}</strong>.
-                      </>
-                    )}{' '}
-                    Fee: <strong>{savedRef.feeLabel}</strong> (payment link will be shared once live). Status:{' '}
-                    <strong>Pending</strong>.
-                  </p>
-                  <button
-                    type="button"
-                    onClick={onClose}
-                    className="mt-2 px-6 py-2.5 rounded-full bg-[#252525] hover:bg-[#cc332e] text-[#ffffff] text-xs font-bold transition-colors"
-                  >
-                    Done
-                  </button>
-                </div>
-              ) : (
-                <form onSubmit={handleSubmit} className="space-y-4">
-                  {/* Personal & Contact Details */}
-                  <div className="grid sm:grid-cols-2 gap-4">
-                    <div>
-                      <label className="block text-xs font-bold text-[#252525] mb-1">
-                        {isSponsor
-                          ? 'Contact Person Name *'
-                          : track === 'warfare-drill'
-                            ? 'Contingent Commander Full Name *'
-                            : 'Full Name *'}
-                      </label>
-                      <input
-                        type="text"
-                        required
-                        maxLength={120}
-                        value={fullName}
-                        onChange={(e) => setFullName(e.target.value)}
-                        placeholder="e.g. Karthik Subramanian"
-                        className="w-full px-3.5 py-2.5 rounded-xl border border-[#252525]/20 text-sm focus:outline-none focus:ring-2 focus:ring-[#cc332e]"
-                      />
                     </div>
-                    <div>
-                      <label className="block text-xs font-bold text-[#252525] mb-1">
-                        Email Address *
-                      </label>
-                      <input
-                        type="email"
-                        required
-                        maxLength={160}
-                        value={email}
-                        onChange={(e) => setEmail(e.target.value)}
-                        placeholder="you@institution.edu"
-                        className="w-full px-3.5 py-2.5 rounded-xl border border-[#252525]/20 text-sm focus:outline-none focus:ring-2 focus:ring-[#cc332e]"
-                      />
-                    </div>
-                  </div>
-
-                  <div className="grid sm:grid-cols-3 gap-4">
-                    <div>
-                      <label className="block text-xs font-bold text-[#252525] mb-1">
-                        Phone / WhatsApp *
-                      </label>
-                      <input
-                        type="tel"
-                        required
-                        minLength={6}
-                        maxLength={30}
-                        value={phone}
-                        onChange={(e) => setPhone(e.target.value)}
-                        placeholder="+91 98XXX XXXXX"
-                        className="w-full px-3.5 py-2.5 rounded-xl border border-[#252525]/20 text-sm focus:outline-none focus:ring-2 focus:ring-[#cc332e]"
-                      />
-                    </div>
-
-                    {!isSponsor && (
-                      <>
+                  ) : (
+                    <form onSubmit={handleSubmit} className="space-y-4">
+                      <div className="grid sm:grid-cols-2 gap-4">
                         <div>
                           <label className="block text-xs font-bold text-[#252525] mb-1">
-                            Alternate / Emergency Contact *
+                            {isSponsor
+                              ? 'Contact Person Name *'
+                              : track === 'warfare-drill'
+                                ? 'Contingent Commander Full Name *'
+                                : 'Full Name *'}
+                          </label>
+                          <input
+                            type="text"
+                            required
+                            maxLength={120}
+                            value={fullName}
+                            onChange={(e) => setFullName(e.target.value)}
+                            placeholder="e.g. Karthik Subramanian"
+                            className="w-full px-3.5 py-2.5 rounded-xl border border-[#252525]/20 text-sm focus:outline-none focus:ring-2 focus:ring-[#cc332e]"
+                          />
+                        </div>
+                        <div>
+                          <label className="block text-xs font-bold text-[#252525] mb-1">
+                            Email Address *
+                          </label>
+                          <input
+                            type="email"
+                            required
+                            maxLength={160}
+                            value={email}
+                            onChange={(e) => setEmail(e.target.value)}
+                            placeholder="you@institution.edu"
+                            className="w-full px-3.5 py-2.5 rounded-xl border border-[#252525]/20 text-sm focus:outline-none focus:ring-2 focus:ring-[#cc332e]"
+                          />
+                        </div>
+                      </div>
+
+                      <div className="grid sm:grid-cols-3 gap-4">
+                        <div>
+                          <label className="block text-xs font-bold text-[#252525] mb-1">
+                            Phone / WhatsApp *
                           </label>
                           <input
                             type="tel"
                             required
                             minLength={6}
                             maxLength={30}
-                            value={alternatePhone}
-                            onChange={(e) => setAlternatePhone(e.target.value)}
-                            placeholder="+91 97XXX XXXXX"
+                            value={phone}
+                            onChange={(e) => setPhone(e.target.value)}
+                            placeholder="+91 98XXX XXXXX"
                             className="w-full px-3.5 py-2.5 rounded-xl border border-[#252525]/20 text-sm focus:outline-none focus:ring-2 focus:ring-[#cc332e]"
                           />
                         </div>
+
+                        {!isSponsor && (
+                          <>
+                            <div>
+                              <label className="block text-xs font-bold text-[#252525] mb-1">
+                                Alternate / Emergency Contact *
+                              </label>
+                              <input
+                                type="tel"
+                                required
+                                minLength={6}
+                                maxLength={30}
+                                value={alternatePhone}
+                                onChange={(e) => setAlternatePhone(e.target.value)}
+                                placeholder="+91 97XXX XXXXX"
+                                className="w-full px-3.5 py-2.5 rounded-xl border border-[#252525]/20 text-sm focus:outline-none focus:ring-2 focus:ring-[#cc332e]"
+                              />
+                            </div>
+                            <div>
+                              <label className="block text-xs font-bold text-[#252525] mb-1">
+                                Gender *
+                              </label>
+                              <select
+                                required
+                                value={gender}
+                                onChange={(e) => setGender(e.target.value)}
+                                className="w-full px-3.5 py-2.5 rounded-xl border border-[#252525]/20 bg-[#ffffff] text-sm focus:outline-none focus:ring-2 focus:ring-[#cc332e]"
+                              >
+                                <option value="Male">Male</option>
+                                <option value="Female">Female</option>
+                                <option value="Other">Other</option>
+                              </select>
+                            </div>
+                          </>
+                        )}
+                      </div>
+
+                      <div className="grid sm:grid-cols-2 gap-4">
                         <div>
                           <label className="block text-xs font-bold text-[#252525] mb-1">
-                            Gender *
+                            {isSponsor
+                              ? 'Company / Organization Name *'
+                              : isWarfare || isNccCadet
+                                ? 'NCC Unit / Battalion & College *'
+                                : 'College / School / Institution *'}
+                          </label>
+                          <input
+                            type="text"
+                            required
+                            maxLength={160}
+                            value={organization}
+                            onChange={(e) => setOrganization(e.target.value)}
+                            placeholder={
+                              isSponsor
+                                ? 'e.g. SSB Coaching Academy / Defence Start-up'
+                                : isWarfare || isNccCadet
+                                  ? 'e.g. 4 TN BN NCC · KCT'
+                                  : 'e.g. Kumaraguru College of Technology'
+                            }
+                            className="w-full px-3.5 py-2.5 rounded-xl border border-[#252525]/20 text-sm focus:outline-none focus:ring-2 focus:ring-[#cc332e]"
+                          />
+                        </div>
+
+                        {!isSponsor && (
+                          <div>
+                            <label className="block text-xs font-bold text-[#252525] mb-1">
+                              Degree / Department &amp; Year of Study *
+                            </label>
+                            <input
+                              type="text"
+                              required
+                              maxLength={100}
+                              value={departmentYear}
+                              onChange={(e) => setDepartmentYear(e.target.value)}
+                              placeholder="e.g. B.E. Mechanical · 2nd Year"
+                              className="w-full px-3.5 py-2.5 rounded-xl border border-[#252525]/20 text-sm focus:outline-none focus:ring-2 focus:ring-[#cc332e]"
+                            />
+                          </div>
+                        )}
+                      </div>
+
+                      {!isSponsor && (
+                        <div className="grid sm:grid-cols-3 gap-4">
+                          <div className={isNccCadet ? '' : 'sm:col-span-3'}>
+                            <label className="block text-xs font-bold text-[#252525] mb-1">
+                              Regiment Number {isNccCadet ? '*' : '(For NCC Cadets Only — Optional)'}
+                            </label>
+                            <input
+                              type="text"
+                              required={isNccCadet}
+                              maxLength={60}
+                              value={regimentNumber}
+                              onChange={(e) => setRegimentNumber(e.target.value)}
+                              placeholder={
+                                isNccCadet
+                                  ? 'e.g. TN20SDA123456'
+                                  : 'Leave blank if Common Person'
+                              }
+                              className="w-full px-3.5 py-2.5 rounded-xl border border-[#252525]/20 text-sm font-mono focus:outline-none focus:ring-2 focus:ring-[#cc332e]"
+                            />
+                          </div>
+
+                          {isNccCadet && (
+                            <>
+                              <div>
+                                <label className="block text-xs font-bold text-[#252525] mb-1">
+                                  NCC Wing *
+                                </label>
+                                <select
+                                  required
+                                  value={nccWing}
+                                  onChange={(e) => {
+                                    const nextWing = normalizeNccWing(e.target.value);
+                                    setNccWing(nextWing);
+                                    setNccRank((prev) => normalizeRankForWing(nextWing, prev));
+                                  }}
+                                  className="w-full px-3.5 py-2.5 rounded-xl border border-[#252525]/20 bg-[#ffffff] text-sm focus:outline-none focus:ring-2 focus:ring-[#cc332e]"
+                                >
+                                  {NCC_WINGS.map((w) => (
+                                    <option key={w} value={w}>
+                                      {w}
+                                    </option>
+                                  ))}
+                                </select>
+                              </div>
+                              <div>
+                                <label className="block text-xs font-bold text-[#252525] mb-1">
+                                  NCC Rank *
+                                </label>
+                                <select
+                                  required
+                                  value={nccRank}
+                                  onChange={(e) => setNccRank(e.target.value)}
+                                  className="w-full px-3.5 py-2.5 rounded-xl border border-[#252525]/20 bg-[#ffffff] text-sm focus:outline-none focus:ring-2 focus:ring-[#cc332e]"
+                                >
+                                  {getRanksForWing(nccWing).map((r) => (
+                                    <option key={r} value={r}>
+                                      {r}
+                                    </option>
+                                  ))}
+                                </select>
+                              </div>
+                            </>
+                          )}
+                        </div>
+                      )}
+
+                      {track === 'warfare-drill' && (
+                        <div>
+                          <label className="block text-xs font-bold text-[#252525] mb-1">
+                            Contingent / Squad Size *
+                          </label>
+                          <input
+                            type="text"
+                            required
+                            maxLength={40}
+                            value={contingentSize}
+                            onChange={(e) => setContingentSize(e.target.value)}
+                            placeholder="e.g. 10 Cadets (9 Cadets + 1 Squad Commander)"
+                            className="w-full px-3.5 py-2.5 rounded-xl border border-[#252525]/20 text-sm focus:outline-none focus:ring-2 focus:ring-[#cc332e]"
+                          />
+                        </div>
+                      )}
+
+                      {isSponsor && (
+                        <div className="p-4 rounded-2xl bg-[#252525]/[0.04] border border-[#252525]/15">
+                          <label className="block text-xs font-bold text-[#252525] mb-1">
+                            Partner / Stall Category
                           </label>
                           <select
-                            required
-                            value={gender}
-                            onChange={(e) => setGender(e.target.value)}
-                            className="w-full px-3.5 py-2.5 rounded-xl border border-[#252525]/20 bg-[#ffffff] text-sm focus:outline-none focus:ring-2 focus:ring-[#cc332e]"
+                            value={sponsorCategory}
+                            onChange={(e) => setSponsorCategory(e.target.value)}
+                            className="w-full px-3 py-2.5 rounded-xl border border-[#252525]/20 bg-[#ffffff] text-sm focus:outline-none focus:ring-2 focus:ring-[#cc332e]"
                           >
-                            <option value="Male">Male</option>
-                            <option value="Female">Female</option>
-                            <option value="Other">Other</option>
+                            <option value="Title Sponsor">Title Sponsor</option>
+                            <option value="Diamond Sponsor (₹1,00,000)">Diamond Sponsor (₹1,00,000)</option>
+                            <option value="Gold Sponsor (₹70,000)">Gold Sponsor (₹70,000)</option>
+                            <option value="Silver Sponsor (₹35,000)">Silver Sponsor (₹35,000)</option>
+                            <option value="Takeaway Sponsorship">Takeaway Sponsorship</option>
+                            <option value="Stall Exhibitor — 1 Day Stall (₹8,000)">Stall Exhibitor — 1 Day Stall (₹8,000)</option>
+                            <option value="Stall Exhibitor — 2 Days Stall (₹12,000)">Stall Exhibitor — 2 Days Stall (₹12,000)</option>
+                            <option value="Stall Exhibitor — 3 Days Stall (₹15,000)">Stall Exhibitor — 3 Days Stall (₹15,000)</option>
+                            <option value="SSB Coaching Institution">SSB Coaching Institution</option>
+                            <option value="Defence Start-up">Defence Start-up</option>
                           </select>
                         </div>
-                      </>
-                    )}
-                  </div>
+                      )}
 
-                  {/* Institution & Department */}
-                  <div className="grid sm:grid-cols-2 gap-4">
-                    <div>
-                      <label className="block text-xs font-bold text-[#252525] mb-1">
-                        {isSponsor
-                          ? 'Company / Organization Name *'
-                          : isWarfare || isNccCadet
-                            ? 'NCC Unit / Battalion & College *'
-                            : 'College / School / Institution *'}
-                      </label>
-                      <input
-                        type="text"
-                        required
-                        maxLength={160}
-                        value={organization}
-                        onChange={(e) => setOrganization(e.target.value)}
-                        placeholder={
-                          isSponsor
-                            ? 'e.g. SSB Coaching Academy / Defence Start-up'
-                            : isWarfare || isNccCadet
-                              ? 'e.g. 4 TN BN NCC · KCT'
-                              : 'e.g. Kumaraguru College of Technology'
-                        }
-                        className="w-full px-3.5 py-2.5 rounded-xl border border-[#252525]/20 text-sm focus:outline-none focus:ring-2 focus:ring-[#cc332e]"
-                      />
-                    </div>
-
-                    {!isSponsor && (
                       <div>
                         <label className="block text-xs font-bold text-[#252525] mb-1">
-                          Degree / Department &amp; Year of Study *
+                          {track === 'warfare-drill'
+                            ? 'Contingent Members (Names & Regiment Numbers) *'
+                            : 'Additional Competition Details / Notes (Optional)'}
                         </label>
-                        <input
-                          type="text"
-                          required
-                          maxLength={100}
-                          value={departmentYear}
-                          onChange={(e) => setDepartmentYear(e.target.value)}
-                          placeholder="e.g. B.E. Mechanical · 2nd Year"
-                          className="w-full px-3.5 py-2.5 rounded-xl border border-[#252525]/20 text-sm focus:outline-none focus:ring-2 focus:ring-[#cc332e]"
-                        />
-                      </div>
-                    )}
-                  </div>
-
-                  {/* NCC Regiment Number, Wing & Rank */}
-                  {!isSponsor && (
-                    <div className="grid sm:grid-cols-3 gap-4">
-                      <div className={isNccCadet ? '' : 'sm:col-span-3'}>
-                        <label className="block text-xs font-bold text-[#252525] mb-1">
-                          Regiment Number {isNccCadet ? '*' : '(For NCC Cadets Only — Optional)'}
-                        </label>
-                        <input
-                          type="text"
-                          required={isNccCadet}
-                          maxLength={60}
-                          value={regimentNumber}
-                          onChange={(e) => setRegimentNumber(e.target.value)}
+                        <textarea
+                          rows={2}
+                          required={track === 'warfare-drill'}
+                          maxLength={700}
+                          value={notes}
+                          onChange={(e) => setNotes(e.target.value)}
                           placeholder={
-                            isNccCadet
-                              ? 'e.g. TN20SDA123456'
-                              : 'Leave blank if Common Person'
+                            track === 'warfare-drill'
+                              ? 'List squad cadet names & regiment numbers or unit notes'
+                              : 'Optional: achievements, SSB attempt history, or special notes'
                           }
-                          className="w-full px-3.5 py-2.5 rounded-xl border border-[#252525]/20 text-sm font-mono focus:outline-none focus:ring-2 focus:ring-[#cc332e]"
+                          className="w-full px-3.5 py-2 rounded-xl border border-[#252525]/20 text-sm focus:outline-none focus:ring-2 focus:ring-[#cc332e]"
                         />
                       </div>
 
-                      {isNccCadet && (
-                        <>
-                          <div>
-                            <label className="block text-xs font-bold text-[#252525] mb-1">
-                              NCC Wing *
-                            </label>
-                            <select
-                              required
-                              value={nccWing}
-                              onChange={(e) => setNccWing(e.target.value)}
-                              className="w-full px-3.5 py-2.5 rounded-xl border border-[#252525]/20 bg-[#ffffff] text-sm focus:outline-none focus:ring-2 focus:ring-[#cc332e]"
-                            >
-                              {NCC_WINGS.map((w) => (
-                                <option key={w} value={w}>
-                                  {w}
-                                </option>
-                              ))}
-                            </select>
-                          </div>
-                          <div>
-                            <label className="block text-xs font-bold text-[#252525] mb-1">
-                              NCC Rank *
-                            </label>
-                            <select
-                              required
-                              value={nccRank}
-                              onChange={(e) => setNccRank(e.target.value)}
-                              className="w-full px-3.5 py-2.5 rounded-xl border border-[#252525]/20 bg-[#ffffff] text-sm focus:outline-none focus:ring-2 focus:ring-[#cc332e]"
-                            >
-                              {NCC_RANKS.map((r) => (
-                                <option key={r} value={r}>
-                                  {r}
-                                </option>
-                              ))}
-                            </select>
-                          </div>
-                        </>
-                      )}
-                    </div>
-                  )}
-
-                  {/* Contingent Size for Warfare Drill */}
-                  {track === 'warfare-drill' && (
-                    <div>
-                      <label className="block text-xs font-bold text-[#252525] mb-1">
-                        Contingent / Squad Size *
-                      </label>
-                      <input
-                        type="text"
-                        required
-                        maxLength={40}
-                        value={contingentSize}
-                        onChange={(e) => setContingentSize(e.target.value)}
-                        placeholder="e.g. 12 Cadets (1 Commander + 11 Squad)"
-                        className="w-full px-3.5 py-2.5 rounded-xl border border-[#252525]/20 text-sm focus:outline-none focus:ring-2 focus:ring-[#cc332e]"
-                      />
-                    </div>
-                  )}
-
-                  {isSponsor && (
-                    <div className="p-4 rounded-2xl bg-[#252525]/[0.04] border border-[#252525]/15">
-                      <label className="block text-xs font-bold text-[#252525] mb-1">
-                        Partner / Stall Category
-                      </label>
-                      <select
-                        value={sponsorCategory}
-                        onChange={(e) => setSponsorCategory(e.target.value)}
-                        className="w-full px-3 py-2.5 rounded-xl border border-[#252525]/20 bg-[#ffffff] text-sm focus:outline-none focus:ring-2 focus:ring-[#cc332e]"
-                      >
-                        <option value="SSB Coaching Institution">SSB Coaching Institution</option>
-                        <option value="Defence Start-up">Defence Start-up</option>
-                        <option value="Service / Institutional Stall">Service / Institutional Stall</option>
-                        <option value="Industry Partner">Industry / Ecosystem Partner</option>
-                      </select>
-                    </div>
-                  )}
-
-                  <div>
-                    <label className="block text-xs font-bold text-[#252525] mb-1">
-                      {track === 'warfare-drill'
-                        ? 'Contingent Members (Names & Regiment Numbers) *'
-                        : 'Additional Competition Details / Notes (Optional)'}
-                    </label>
-                    <textarea
-                      rows={2}
-                      required={track === 'warfare-drill'}
-                      maxLength={700}
-                      value={notes}
-                      onChange={(e) => setNotes(e.target.value)}
-                      placeholder={
-                        track === 'warfare-drill'
-                          ? 'List squad cadet names & regiment numbers or unit notes'
-                          : 'Optional: achievements, SSB attempt history, or special notes'
-                      }
-                      className="w-full px-3.5 py-2 rounded-xl border border-[#252525]/20 text-sm focus:outline-none focus:ring-2 focus:ring-[#cc332e]"
-                    />
-                  </div>
-
-                  {isCompetition && (
-                    <label className="flex items-start gap-2.5 rounded-2xl border border-[#252525]/15 bg-[#252525]/[0.02] p-3.5 text-xs text-[#252525]/85 cursor-pointer">
-                      <input
-                        type="checkbox"
-                        required
-                        checked={declarationAccepted}
-                        onChange={(e) => setDeclarationAccepted(e.target.checked)}
-                        className="mt-0.5 accent-[#cc332e]"
-                      />
-                      <span>
-                        I confirm that all entered details (including Regiment Number &amp; Unit where applicable) are accurate, I am medically fit to participate in this competition, and I understand the payment link will be shared once updated.
-                      </span>
-                    </label>
-                  )}
-
-                  <div className="flex flex-wrap items-center justify-between gap-4 pt-2">
-                    <div className="inline-flex items-center gap-1.5 text-[11px] text-[#252525]/65">
-                      <ShieldCheck className="w-4 h-4 text-[#cc332e] shrink-0" />
-                      <span>Saved directly to Kumaraguru DCE Cloud Firestore</span>
-                    </div>
-                    <button
-                      type="submit"
-                      disabled={submitting}
-                      className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#cc332e] hover:bg-[#b52b27] disabled:opacity-60 text-[#ffffff] text-xs font-extrabold transition-colors"
-                    >
-                      {submitting ? (
-                        <>
-                          <Loader2 className="w-4 h-4 animate-spin" />
-                          <span>Submitting...</span>
-                        </>
-                      ) : (
-                        <>
+                      {isCompetition && (
+                        <label className="flex items-start gap-2.5 rounded-2xl border border-[#252525]/15 bg-[#252525]/[0.02] p-3.5 text-xs text-[#252525]/85 cursor-pointer">
+                          <input
+                            type="checkbox"
+                            required
+                            checked={declarationAccepted}
+                            onChange={(e) => setDeclarationAccepted(e.target.checked)}
+                            className="mt-0.5 accent-[#cc332e]"
+                          />
                           <span>
-                            Submit {trackLabel.split('(')[0].trim()} ({feeLabel})
+                            I confirm that all entered details (including Regiment Number &amp; Unit where applicable) are accurate, I have read the competition rules, and I am medically fit to participate.
                           </span>
-                          <ArrowRight className="w-4 h-4" />
-                        </>
+                        </label>
                       )}
-                    </button>
-                  </div>
-                </form>
+
+                      <div className="flex flex-wrap items-center justify-between gap-4 pt-2">
+                        <div className="inline-flex items-center gap-1.5 text-[11px] text-[#252525]/65">
+                          <ShieldCheck className="w-4 h-4 text-[#cc332e] shrink-0" />
+                          <span>Linked to your Google Profile &amp; Entry QR</span>
+                        </div>
+                        <button
+                          type="submit"
+                          disabled={submitting}
+                          className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#cc332e] hover:bg-[#b52b27] disabled:opacity-60 text-[#ffffff] text-xs font-extrabold transition-colors"
+                        >
+                          {submitting ? (
+                            <>
+                              <Loader2 className="w-4 h-4 animate-spin" />
+                              <span>Generating QR...</span>
+                            </>
+                          ) : (
+                            <>
+                              <span>
+                                Submit {trackLabel.split('(')[0].trim()} ({feeLabel})
+                              </span>
+                              <ArrowRight className="w-4 h-4" />
+                            </>
+                          )}
+                        </button>
+                      </div>
+                    </form>
+                  )}
+                </>
               )}
             </>
           )}

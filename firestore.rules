@@ -13,16 +13,44 @@ service cloud.firestore {
     // Document ID: Auto-generated document ID
     // Fields:
     //   - referenceId: string (required, immutable, 6..40 chars) - generated registration reference code
+    //   - uid: string (required, immutable, 1..128 chars, must equal request.auth.uid on create) - Firebase Auth UID of registrant
+    //   - qrPayload: string (required, immutable, 10..600 chars) - QR verification payload for pass/entry
     //   - track: string (required, immutable, enum: 'triquest' | 'warfare-ot' | 'warfare-drill' | 'warfare-fitness' | 'visitor' | 'sponsor')
+    //   - participantType: string (required, immutable, enum: 'ncc-cadet' | 'common')
+    //   - regimentNumber: string (required, immutable, 0..60 chars) - NCC regimental number (empty or N/A if not applicable)
+    //   - feeAmount: int (required, immutable, 0..100000) - registration fee in INR
     //   - fullName: string (required, immutable, 1..120 chars) - participant / team lead / contact name
     //   - email: string (required, immutable, 3..160 chars) - contact email address
     //   - phone: string (required, immutable, 6..30 chars) - contact phone number
+    //   - alternatePhone: string (required, immutable, 0..30 chars) - optional alternate phone number
+    //   - gender: string (required, immutable, 0..20 chars) - participant gender
     //   - organization: string (required, immutable, 1..160 chars) - college / NCC unit / company
+    //   - departmentYear: string (required, immutable, 0..100 chars) - department and year of study
+    //   - nccWing: string (required, immutable, 0..40 chars) - NCC wing
+    //   - nccRank: string (required, immutable, 0..40 chars) - NCC rank
+    //   - contingentSize: string (required, immutable, 0..60 chars) - contingent/squad size
     //   - sponsorCategory: string (required, immutable, 0..120 chars) - sponsor category (empty if N/A)
+    //   - paymentStatus: string (required, immutable, 0..60 chars) - payment workflow state label
     //   - notes: string (required, mutable by organizer, 0..1000 chars) - submission or review notes
     //   - status: string (required, 'Pending' on create, mutable by organizer in ['Pending', 'Approved', 'Waitlisted', 'Rejected'])
     //   - createdAt: timestamp (required, immutable, must equal request.time on create)
     //   - createdAtIso: string (required, immutable, 10..40 chars) - ISO 8601 submission timestamp string
+    //
+    // Collection: profiles/{uid}
+    // Document ID: Firebase Auth UID of user
+    // Fields:
+    //   - uid: string (required, immutable, must equal document uid, 1..128 chars)
+    //   - displayName: string (required, 0..120 chars)
+    //   - email: string (required, 3..160 chars)
+    //   - photoURL: string (required, 0..500 chars, empty or http(s) URL)
+    //   - phone: string (required, 0..30 chars)
+    //   - organization: string (required, 0..160 chars)
+    //   - departmentYear: string (required, 0..100 chars)
+    //   - participantType: string (required, enum: 'ncc-cadet' | 'common')
+    //   - regimentNumber: string (required, 0..60 chars)
+    //   - nccWing: string (required, 0..40 chars)
+    //   - nccRank: string (required, 0..40 chars)
+    //   - updatedAtIso: string (required, 10..40 chars)
     //
     // Collection: organizers/{uid}
     // Document ID: Firebase Auth UID of authorized organizer
@@ -44,13 +72,30 @@ service cloud.firestore {
       return isAuthenticated() && request.auth.uid == userId;
     }
 
+    // Check if user owns the document based on its uid field
+    function isDocOwner() {
+      return isAuthenticated() && resource.data.uid == request.auth.uid;
+    }
+
+    // Verify UID on create matches the authenticated user
+    function uidUnchanged() {
+      return !('uid' in request.resource.data) ||
+        request.resource.data.uid == request.auth.uid;
+    }
+
+    // Ensure uid field is not modified on update
+    function uidNotModified() {
+      return !('uid' in request.resource.data) ||
+        request.resource.data.uid == resource.data.uid;
+    }
+
     // Check if the authenticated user is an authorized Kumaraguru DCE organizer
     function isOrganizer() {
       return isAuthenticated() && (
         ('email_verified' in request.auth.token &&
          request.auth.token.email_verified == true &&
          'email' in request.auth.token &&
-         request.auth.token.email == 'karishmaanif@gmail.com') ||
+         request.auth.token.email in ['kct8087815@gmail.com', 'karishmaanif@gmail.com']) ||
         exists(/databases/$(database)/documents/organizers/$(request.auth.uid))
       );
     }
@@ -72,6 +117,12 @@ service cloud.firestore {
         value.size() <= maxLen;
     }
 
+    // Validate URL format (must start with https:// or http://)
+    function isValidUrl(url) {
+      return url is string &&
+        (url.matches("^https://.*") || url.matches("^http://.*"));
+    }
+
     // Validate that immutable fields have not changed on update
     function areImmutableFieldsUnchanged(fields) {
       return !request.resource.data.diff(resource.data).affectedKeys().hasAny(fields);
@@ -84,6 +135,8 @@ service cloud.firestore {
     function registrationFields() {
       return [
         'referenceId',
+        'uid',
+        'qrPayload',
         'track',
         'participantType',
         'regimentNumber',
@@ -111,6 +164,8 @@ service cloud.firestore {
       return hasOnlyAllowedFields(data, registrationFields()) &&
         hasRequiredFields(data, registrationFields()) &&
         validStringLength(data.referenceId, 6, 40) &&
+        validStringLength(data.uid, 1, 128) &&
+        validStringLength(data.qrPayload, 10, 600) &&
         data.track is string &&
         data.track in ['triquest', 'warfare-ot', 'warfare-drill', 'warfare-fitness', 'visitor', 'sponsor'] &&
         data.participantType is string &&
@@ -142,6 +197,8 @@ service cloud.firestore {
       return request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status', 'notes']) &&
         areImmutableFieldsUnchanged([
           'referenceId',
+          'uid',
+          'qrPayload',
           'track',
           'participantType',
           'regimentNumber',
@@ -163,18 +220,58 @@ service cloud.firestore {
         ]);
     }
 
+    function profileFields() {
+      return [
+        'uid',
+        'displayName',
+        'email',
+        'photoURL',
+        'phone',
+        'organization',
+        'departmentYear',
+        'participantType',
+        'regimentNumber',
+        'nccWing',
+        'nccRank',
+        'updatedAtIso'
+      ];
+    }
+
+    function isValidProfile(data, uid) {
+      return hasOnlyAllowedFields(data, profileFields()) &&
+        hasRequiredFields(data, profileFields()) &&
+        validStringLength(data.uid, 1, 128) &&
+        data.uid == uid &&
+        validStringLength(data.displayName, 0, 120) &&
+        validStringLength(data.email, 3, 160) &&
+        validStringLength(data.photoURL, 0, 500) &&
+        (data.photoURL.size() == 0 || isValidUrl(data.photoURL)) &&
+        validStringLength(data.phone, 0, 30) &&
+        validStringLength(data.organization, 0, 160) &&
+        validStringLength(data.departmentYear, 0, 100) &&
+        data.participantType is string &&
+        data.participantType in ['ncc-cadet', 'common'] &&
+        validStringLength(data.regimentNumber, 0, 60) &&
+        validStringLength(data.nccWing, 0, 40) &&
+        validStringLength(data.nccRank, 0, 40) &&
+        validStringLength(data.updatedAtIso, 10, 40);
+    }
+
     // ===============================================================
     // Collection Rules
     // ===============================================================
 
     match /registrations/{docId} {
-      // Only authorized organizers may get or list registrations (contains applicant PII)
-      allow read: if isOrganizer();
+      // Organizers may read all registrations; authenticated registrants may read only their own
+      allow read: if isOrganizer() || isDocOwner();
 
-      // Public visitors/students/cadets/sponsors may submit a new registration without signing in
-      allow create: if isValidRegistration(request.resource.data) &&
+      // Authenticated users may create a registration scoped to their own UID in Pending state
+      allow create: if isAuthenticated() &&
+        uidUnchanged() &&
+        request.resource.data.uid == request.auth.uid &&
         request.resource.data.status == 'Pending' &&
-        request.resource.data.createdAt == request.time;
+        request.resource.data.createdAt == request.time &&
+        isValidRegistration(request.resource.data);
 
       // Only authorized organizers may update status and/or notes while preserving all other fields
       allow update: if isOrganizer() &&
@@ -183,6 +280,22 @@ service cloud.firestore {
 
       // Only authorized organizers may delete a registration
       allow delete: if isOrganizer();
+    }
+
+    match /profiles/{uid} {
+      // Users may read their own profile; authorized organizers may read profiles for verification
+      allow read: if isOwner(uid) || isOrganizer();
+
+      // Users may create their own profile with strict schema and field bounds
+      allow create: if isOwner(uid) &&
+        uidUnchanged() &&
+        isValidProfile(request.resource.data, uid);
+
+      // Users may update their own profile with strict schema, immutable uid, and field bounds
+      allow update: if isOwner(uid) &&
+        uidNotModified() &&
+        areImmutableFieldsUnchanged(['uid']) &&
+        isValidProfile(request.resource.data, uid);
     }
 
     match /organizers/{uid} {

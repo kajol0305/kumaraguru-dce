@@ -13,6 +13,8 @@ export type RegistrationStatus = 'Pending' | 'Approved' | 'Waitlisted' | 'Reject
 export interface RegistrationRecord {
   id: string;
   referenceId: string;
+  uid?: string;
+  qrPayload?: string;
   track: RegistrationTrack;
   participantType: ParticipantType;
   regimentNumber: string;
@@ -32,4 +34,19 @@ export interface RegistrationRecord {
   paymentStatus: string;
   status: RegistrationStatus;
   createdAt: string;
+}
+
+export interface UserProfile {
+  uid: string;
+  displayName: string;
+  email: string;
+  photoURL: string;
+  phone: string;
+  organization: string;
+  departmentYear: string;
+  participantType: ParticipantType;
+  regimentNumber: string;
+  nccWing: string;
+  nccRank: string;
+  updatedAtIso: string;
 }
