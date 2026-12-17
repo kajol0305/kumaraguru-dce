@@ -74,7 +74,7 @@ export const SponsorsPage: React.FC<SponsorsPageProps> = ({
               Title Sponsor &amp; Sponsorship Packages
             </h1>
             <p className="text-sm sm:text-base text-white/80 leading-relaxed">
-              Partner with Kumaraguru DCE 2027 to reach <strong>5,000+ expected footfall</strong> (building on <strong>2,000+ footfall last year</strong>) alongside senior military officers from the Indian Army, Navy, Air Force, and Paramilitary Forces.
+              Partner with Kumaraguru DCE 2027 to reach <strong>5,000+ expected footfall</strong> (building on <strong>2,000+ footfall last year</strong>) alongside senior military officers from the Indian Army, Navy, Air Force, Coast Guard, and Paramilitary Forces.
             </p>
           </div>
 
@@ -259,7 +259,7 @@ export const SponsorsPage: React.FC<SponsorsPageProps> = ({
             <div className="pt-1 flex items-center gap-2 text-xs text-white/70">
               <Users className="w-4 h-4 text-[#cc332e]" />
               <span>
-                Senior Military Officers from Army, Navy, Air Force &amp; Paramilitary Forces attending across all 3 days.
+                Senior Military Officers from Army, Navy, Air Force, Coast Guard &amp; Paramilitary Forces attending across all 3 days.
               </span>
             </div>
           </div>

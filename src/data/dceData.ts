@@ -39,9 +39,9 @@ export const EXPO_IMPACT_STATS = [
     detail: 'College Students, NCC Cadets, Aspirants & School Students',
   },
   {
-    value: 'Tri-Service + Paramilitary',
+    value: 'Tri-Service · Coast Guard · Paramilitary',
     label: 'Senior Military Officers',
-    detail: 'Senior Officers from Indian Army, Navy, Air Force & Paramilitary Forces',
+    detail: 'Senior Officers from Indian Army, Navy, Air Force, Coast Guard & Paramilitary Forces',
   },
   {
     value: '3 Days',
@@ -57,7 +57,7 @@ export const SPONSOR_BENEFITS = [
   },
   {
     title: 'Senior Defence Presence',
-    desc: 'Share the platform with senior military officers from the Indian Army, Navy, and Air Force alongside paramilitary force officers.',
+    desc: 'Share the platform with senior military officers from the Indian Army, Navy, Air Force, Coast Guard alongside paramilitary force officers.',
   },
   {
     title: 'Prominent Brand Visibility',
@@ -177,7 +177,7 @@ export const STALL_BENEFITS = [
   'Dedicated stall space inside the Kumaraguru DCE Exhibition Zone',
   'Product displays & live hardware/tech demonstrations',
   'Direct interaction with 5,000+ expected students, NCC cadets & aspirants',
-  'Networking with senior officers (Army, Navy, Air Force & Paramilitary) and institutions',
+  'Networking with senior officers (Army, Navy, Air Force, Coast Guard & Paramilitary) and institutions',
   'Brand promotion & lead generation across all 3 expo days',
 ];
 

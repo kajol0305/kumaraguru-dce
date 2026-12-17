@@ -69,7 +69,7 @@ export const ExhibitorsPage: React.FC<ExhibitorsPageProps> = ({
               Stall Exhibitor Packages
             </h1>
             <p className="text-sm sm:text-base text-white/85 leading-relaxed">
-              Showcase your products, technology, coaching institute, or defence startup to <strong>5,000+ expected footfall</strong> (following <strong>2,000+ footfall last year</strong>) and visiting senior military officers from the Army, Navy, Air Force &amp; Paramilitary Forces ({EVENT_DATES}).
+              Showcase your products, technology, coaching institute, or defence startup to <strong>5,000+ expected footfall</strong> (following <strong>2,000+ footfall last year</strong>) and visiting senior military officers from the Army, Navy, Air Force, Coast Guard &amp; Paramilitary Forces ({EVENT_DATES}).
             </p>
           </div>
 
