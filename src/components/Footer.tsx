@@ -19,6 +19,14 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
           <div className="h-7 w-px bg-white/20" />
           <div className="px-3 py-1.5 rounded-xl bg-white/95">
             <img
+              src="/assets/ncc-ki-logo.png"
+              alt="NCC of Kumaraguru Institutions"
+              className="h-8 w-auto object-contain"
+            />
+          </div>
+          <div className="h-7 w-px bg-white/20" />
+          <div className="px-3 py-1.5 rounded-xl bg-white/95">
+            <img
               src="/assets/ki-logo.png"
               alt="Kumaraguru Institutions"
               className="h-6 w-auto object-contain"

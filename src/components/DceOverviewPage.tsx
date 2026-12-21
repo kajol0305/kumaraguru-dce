@@ -123,7 +123,7 @@ export const DceOverviewPage: React.FC<DceOverviewPageProps> = ({
             </div>
             <div className="relative h-full overflow-hidden">
               <img
-                src="/assets/DSC01496.jpg"
+                src="/assets/DSC01575.jpg"
                 alt=""
                 className="w-full h-full object-cover object-top"
               />
