@@ -68,7 +68,7 @@ export function App() {
   };
 
   const activeEventSpec = EVENT_PAGES.find((p) => p.route === route);
-  const showFooter = route !== '/' && route !== '/registrations-excel';
+  const showFooter = route !== '/registrations-excel';
 
   return (
     <div className="min-h-screen flex flex-col bg-[#141414] text-[#ffffff]">
