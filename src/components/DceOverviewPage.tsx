@@ -102,22 +102,22 @@ export const DceOverviewPage: React.FC<DceOverviewPageProps> = ({
   return (
     <div className="bg-[#1b1d1f] text-[#ffffff] overflow-x-clip">
       {/* SCROLL STAGE: Sticky Hero with Custom Tri-Service Officers & DCE 2027 Shield Artwork */}
-      <div ref={trackRef} className="relative h-[180vh] sm:h-[195vh]">
-        <section className="sticky top-0 h-screen w-full overflow-hidden flex flex-col items-center justify-center px-4 sm:px-6 lg:px-20 pt-16 pb-16 lg:pb-0 bg-[#1c1f21]">
+      <div ref={trackRef} className="relative h-[155vh] sm:h-[190vh]">
+        <section className="sticky top-0 h-[100dvh] w-full overflow-hidden flex flex-col items-center justify-center px-4 sm:px-6 lg:px-20 pt-16 pb-20 lg:pb-0 bg-[#1c1f21]">
           {/* Custom DCE 2027 Hero Artwork (Tri-Service Officers · Artillery · Radar · DCE Shield) */}
           <div
-            className="pointer-events-none absolute inset-0 flex items-end justify-center transition-transform duration-75"
+            className="pointer-events-none absolute inset-0 flex items-center md:items-end justify-center transition-transform duration-75"
             style={{
               transform: `scale(${1.05 - backdropReveal * 0.05})`,
-              filter: `brightness(${0.44 + backdropReveal * 0.56}) contrast(${1.06})`,
+              filter: `brightness(${0.48 + backdropReveal * 0.52}) contrast(${1.06})`,
             }}
             aria-hidden="true"
           >
-            <div className="relative w-full h-full flex items-end justify-center">
+            <div className="relative w-full h-full flex items-center md:items-end justify-center overflow-hidden">
               <img
                 src="/assets/hero-dce-2027.jpg"
                 alt="Defence Career Expo 2027 Tri-Service Officers"
-                className="w-full h-full object-contain object-bottom md:max-w-[1260px] mx-auto select-none"
+                className="w-[138%] max-w-none md:w-full md:max-w-[1260px] h-auto md:h-full object-contain object-center md:object-bottom mx-auto select-none [mask-image:linear-gradient(to_bottom,transparent_0%,black_14%,black_84%,transparent_91%)] md:[mask-image:none]"
               />
             </div>
           </div>
@@ -128,21 +128,21 @@ export const DceOverviewPage: React.FC<DceOverviewPageProps> = ({
             style={{
               background: `radial-gradient(circle at 50% 42%, rgba(18,20,22,${
                 0.52 - backdropReveal * 0.48
-              }) 0%, rgba(14,16,18,${0.8 - backdropReveal * 0.68}) 100%)`,
+              }) 0%, rgba(14,16,18,${0.82 - backdropReveal * 0.68}) 100%)`,
             }}
             aria-hidden="true"
           />
 
-          {/* White bottom transition once hero reveals fully, blending seamlessly with the shield bottom */}
+          {/* White bottom transition once hero reveals fully on desktop, blending cleanly with bottom band */}
           <div
-            className="pointer-events-none absolute inset-x-0 bottom-0 h-10 bg-gradient-to-t from-[#f4f5f7] to-transparent transition-opacity duration-150"
+            className="pointer-events-none hidden md:block absolute inset-x-0 bottom-0 h-10 bg-gradient-to-t from-[#f4f5f7] to-transparent transition-opacity duration-150"
             style={{ opacity: Math.max(0, (backdropReveal - 0.55) / 0.45) }}
             aria-hidden="true"
           />
 
-          {/* Foreground Hero Content — Blurs, scales & fades away on scroll */}
+          {/* Foreground Hero Content — Fits mobile viewport cleanly & blurs/fades on scroll */}
           <div
-            className="relative z-20 max-w-5xl w-full mx-auto text-center space-y-4 sm:space-y-5 will-change-transform pb-6 lg:pb-8"
+            className="relative z-20 max-w-5xl w-full mx-auto text-center space-y-3 sm:space-y-5 will-change-transform pb-2 sm:pb-6 lg:pb-8"
             style={{
               opacity: Math.max(0, 1 - textFade * 1.25),
               filter: `blur(${textFade * 14}px)`,
