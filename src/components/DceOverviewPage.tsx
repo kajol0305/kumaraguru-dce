@@ -7,11 +7,11 @@ import {
   Compass,
   Image as ImageIcon,
   MapPin,
-  Phone,
   Shield,
   Store,
   Trophy,
 } from 'lucide-react';
+import { ContactLeadCard } from './ContactLeadCard';
 import {
   DCE_CONTACTS,
   DceRoute,
@@ -283,23 +283,11 @@ export const DceOverviewPage: React.FC<DceOverviewPageProps> = ({
             </div>
 
             {/* Front Page Overall Contact — Uthra M K (Overall Lead) */}
-            <div className="rounded-2xl bg-[#252525] text-[#ffffff] p-4 sm:p-5 flex flex-wrap items-center justify-between gap-4">
-              <div>
-                <div className="text-[10px] font-extrabold uppercase tracking-widest text-[#cc332e]">
-                  Overall Contact · {DCE_CONTACTS.overall.role}
-                </div>
-                <div className="text-base sm:text-lg font-black text-[#ffffff] mt-0.5">
-                  {DCE_CONTACTS.overall.name}
-                </div>
-              </div>
-              <a
-                href={`tel:+91${DCE_CONTACTS.overall.phone}`}
-                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#cc332e] hover:bg-[#b52b27] text-[#ffffff] text-xs sm:text-sm font-extrabold transition-colors shadow"
-              >
-                <Phone className="w-4 h-4" />
-                <span>+91 {DCE_CONTACTS.overall.phone}</span>
-              </a>
-            </div>
+            <ContactLeadCard
+              title="Overall Contact"
+              leads={[DCE_CONTACTS.overall]}
+              compactSidebar
+            />
           </div>
 
           {/* Right 4 Cols: Crimson Accent Header Navigation Card */}
