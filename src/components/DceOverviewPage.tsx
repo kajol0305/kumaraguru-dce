@@ -7,11 +7,13 @@ import {
   Compass,
   Image as ImageIcon,
   MapPin,
+  Phone,
   Shield,
   Store,
   Trophy,
 } from 'lucide-react';
 import {
+  DCE_CONTACTS,
   DceRoute,
   EVENT_DATES,
   EXECUTIVE_SUMMARY,
@@ -94,85 +96,53 @@ export const DceOverviewPage: React.FC<DceOverviewPageProps> = ({
     };
   }, []);
 
-  // Scroll phases replicating last year's DCE scroll choreography:
-  // 0.0 -> 0.45: Foreground headline/widgets blur, scale slightly, and fade out
-  // 0.15 -> 0.85: Monochrome Armed Forces collage & red DCE 2027 shield sharpen into focus
   const textFade = Math.min(1, scrollProgress / 0.45);
   const backdropReveal = Math.min(1, Math.max(0, (scrollProgress - 0.05) / 0.65));
 
   return (
-    <div className="bg-[#111111] text-[#ffffff] overflow-x-clip">
-      {/* SCROLL STAGE: Sticky Fullscreen Military Backdrop + Blur-Fade Typography */}
+    <div className="bg-[#1b1d1f] text-[#ffffff] overflow-x-clip">
+      {/* SCROLL STAGE: Sticky Hero with Custom Tri-Service Officers & DCE 2027 Shield Artwork */}
       <div ref={trackRef} className="relative h-[180vh] sm:h-[195vh]">
-        <section className="sticky top-0 h-screen w-full overflow-hidden flex flex-col items-center justify-center px-4 sm:px-6 lg:px-20 pt-16 pb-16 lg:pb-8 bg-[#0e0e0e]">
-          {/* Monochrome 3-Panel Composite Backdrop (Cadets · Officers · Artillery) */}
+        <section className="sticky top-0 h-screen w-full overflow-hidden flex flex-col items-center justify-center px-4 sm:px-6 lg:px-20 pt-16 pb-16 lg:pb-0 bg-[#1c1f21]">
+          {/* Custom DCE 2027 Hero Artwork (Tri-Service Officers · Artillery · Radar · DCE Shield) */}
           <div
-            className="pointer-events-none absolute inset-0 grid grid-cols-1 md:grid-cols-3 transition-transform duration-75"
+            className="pointer-events-none absolute inset-0 flex items-end justify-center transition-transform duration-75"
             style={{
-              transform: `scale(${1.06 - backdropReveal * 0.05})`,
-              filter: `grayscale(100%) contrast(${1.18 + backdropReveal * 0.14}) brightness(${0.44 + backdropReveal * 0.42})`,
+              transform: `scale(${1.05 - backdropReveal * 0.05})`,
+              filter: `brightness(${0.44 + backdropReveal * 0.56}) contrast(${1.06})`,
             }}
             aria-hidden="true"
           >
-            <div className="relative h-full overflow-hidden hidden md:block">
+            <div className="relative w-full h-full flex items-end justify-center">
               <img
-                src="/assets/DSC01462.jpg"
-                alt=""
-                className="w-full h-full object-cover object-center"
-              />
-            </div>
-            <div className="relative h-full overflow-hidden">
-              <img
-                src="/assets/DSC01691.jpg"
-                alt=""
-                className="w-full h-full object-cover object-center"
-              />
-            </div>
-            <div className="relative h-full overflow-hidden hidden md:block">
-              <img
-                src="/assets/DSC03156.jpg"
-                alt=""
-                className="w-full h-full object-cover object-center"
+                src="/assets/hero-dce-2027.jpg"
+                alt="Defence Career Expo 2027 Tri-Service Officers"
+                className="w-full h-full object-contain object-bottom md:max-w-[1260px] mx-auto select-none"
               />
             </div>
           </div>
 
-          {/* Smooth Radial & Edge Scrim — clears as you scroll down */}
+          {/* Smoky Dark Overlay — clears cleanly as you scroll down */}
           <div
             className="pointer-events-none absolute inset-0"
             style={{
-              background: `radial-gradient(circle at 50% 45%, rgba(14,14,14,${
-                0.55 - backdropReveal * 0.35
-              }) 0%, rgba(12,12,12,${0.86 - backdropReveal * 0.3}) 100%)`,
+              background: `radial-gradient(circle at 50% 42%, rgba(18,20,22,${
+                0.52 - backdropReveal * 0.48
+              }) 0%, rgba(14,16,18,${0.8 - backdropReveal * 0.68}) 100%)`,
             }}
             aria-hidden="true"
           />
+
+          {/* White bottom transition once hero reveals fully, blending seamlessly with the shield bottom */}
           <div
-            className="pointer-events-none absolute inset-x-0 bottom-0 h-44 bg-gradient-to-t from-[#0e0e0e] to-transparent"
+            className="pointer-events-none absolute inset-x-0 bottom-0 h-10 bg-gradient-to-t from-[#f4f5f7] to-transparent transition-opacity duration-150"
+            style={{ opacity: Math.max(0, (backdropReveal - 0.55) / 0.45) }}
             aria-hidden="true"
           />
 
-          {/* Embedded Red DCE 2027 Shield Emblem in Lower-Center Backdrop (sharpened on scroll!) */}
+          {/* Foreground Hero Content — Blurs, scales & fades away on scroll */}
           <div
-            className="pointer-events-none absolute inset-x-0 bottom-14 sm:bottom-10 flex justify-center z-10"
-            style={{
-              opacity: 0.28 + backdropReveal * 0.72,
-              transform: `scale(${0.92 + backdropReveal * 0.14}) translateY(${
-                (1 - backdropReveal) * 16
-              }px)`,
-            }}
-            aria-hidden="true"
-          >
-            <img
-              src="/assets/dce-logo.jpg"
-              alt="Defence Career Expo 2027"
-              className="w-52 sm:w-72 md:w-80 h-auto object-contain mix-blend-screen drop-shadow-[0_12px_40px_rgba(204,51,46,0.5)]"
-            />
-          </div>
-
-          {/* Foreground Hero Content — Sharp at rest, smoothly blurs & scales away on scroll */}
-          <div
-            className="relative z-20 max-w-5xl w-full mx-auto text-center space-y-4 sm:space-y-5 will-change-transform"
+            className="relative z-20 max-w-5xl w-full mx-auto text-center space-y-4 sm:space-y-5 will-change-transform pb-6 lg:pb-8"
             style={{
               opacity: Math.max(0, 1 - textFade * 1.25),
               filter: `blur(${textFade * 14}px)`,
@@ -180,7 +150,7 @@ export const DceOverviewPage: React.FC<DceOverviewPageProps> = ({
               pointerEvents: textFade > 0.55 ? 'none' : 'auto',
             }}
           >
-            <div className="animate-hero-1 inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-black/55 border border-white/20 backdrop-blur-md text-[10px] sm:text-xs font-extrabold uppercase tracking-[0.22em] text-[#ffffff]">
+            <div className="animate-hero-1 inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-black/60 border border-white/20 backdrop-blur-md text-[10px] sm:text-xs font-extrabold uppercase tracking-[0.22em] text-[#ffffff]">
               <span className="w-2 h-2 rounded-full bg-[#cc332e]" />
               <span>7th Edition of DCE · {THEME_CONTENT.title}</span>
             </div>
@@ -192,9 +162,8 @@ export const DceOverviewPage: React.FC<DceOverviewPageProps> = ({
               </span>
             </h1>
 
-            {/* Twin Frosted Pill Boxes Matching Last Year's STATUS / VENUE Silhouette */}
             <div className="animate-hero-3 grid grid-cols-2 gap-3 max-w-md mx-auto pt-1">
-              <div className="rounded-2xl bg-black/60 backdrop-blur-md border border-white/20 px-3 sm:px-4 py-2.5 text-center shadow-xl">
+              <div className="rounded-2xl bg-black/65 backdrop-blur-md border border-white/20 px-3 sm:px-4 py-2.5 text-center shadow-xl">
                 <div className="text-[9px] sm:text-[10px] font-bold uppercase tracking-[0.2em] text-white/60">
                   DATES
                 </div>
@@ -203,7 +172,7 @@ export const DceOverviewPage: React.FC<DceOverviewPageProps> = ({
                 </div>
               </div>
 
-              <div className="rounded-2xl bg-black/60 backdrop-blur-md border border-white/20 px-3 sm:px-4 py-2.5 text-center shadow-xl">
+              <div className="rounded-2xl bg-black/65 backdrop-blur-md border border-white/20 px-3 sm:px-4 py-2.5 text-center shadow-xl">
                 <div className="text-[9px] sm:text-[10px] font-bold uppercase tracking-[0.2em] text-white/60">
                   VENUE
                 </div>
@@ -213,12 +182,10 @@ export const DceOverviewPage: React.FC<DceOverviewPageProps> = ({
               </div>
             </div>
 
-            {/* Live 5-Unit Countdown */}
             <div className="animate-hero-3 pt-0.5">
               <CountdownTimer />
             </div>
 
-            {/* Action Pills + Scroll Prompt */}
             <div className="animate-hero-4 flex flex-col sm:flex-row items-center justify-center gap-2.5 sm:gap-3 pt-1">
               <button
                 type="button"
@@ -240,7 +207,7 @@ export const DceOverviewPage: React.FC<DceOverviewPageProps> = ({
             <div className="pt-1 hidden sm:flex justify-center">
               <a
                 href="#dce-summary"
-                className="inline-flex flex-col items-center gap-1.5 text-[10px] font-extrabold uppercase tracking-[0.28em] text-white/75 hover:text-[#cc332e] transition-colors"
+                className="inline-flex flex-col items-center gap-1.5 text-[10px] font-extrabold uppercase tracking-[0.28em] text-white/80 hover:text-[#cc332e] transition-colors"
               >
                 <span>SCROLL TO EXPLORE</span>
                 <span className="w-7 h-7 rounded-full bg-white/15 border border-white/25 flex items-center justify-center">
@@ -252,13 +219,13 @@ export const DceOverviewPage: React.FC<DceOverviewPageProps> = ({
         </section>
       </div>
 
-      {/* BOTTOM CLEAN SUMMARY CURTAIN — Slides cleanly over backdrop (matching 00:08–00:12) */}
+      {/* BOTTOM CLEAN SUMMARY CURTAIN */}
       <section
         id="dce-summary"
-        className="relative z-30 bg-[#f4f5f7] text-[#252525] py-12 sm:py-16 px-4 sm:px-6 lg:px-20 border-t-4 border-[#cc332e] shadow-[0_-20px_60px_rgba(0,0,0,0.45)]"
+        className="relative z-30 bg-[#f4f5f7] text-[#252525] py-12 sm:py-16 px-4 sm:px-6 lg:px-20 border-t-4 border-[#cc332e] shadow-[0_-20px_60px_rgba(0,0,0,0.4)]"
       >
         <div className="max-w-6xl mx-auto grid lg:grid-cols-12 gap-6 items-start">
-          {/* Left 8 Cols: Crisp Event Overview Card (matching last year's white card layout) */}
+          {/* Left 8 Cols: Crisp Event Overview Card + Overall Contact (Uthra M K) */}
           <div className="lg:col-span-8 rounded-3xl bg-[#ffffff] border border-[#252525]/10 p-6 sm:p-8 shadow-lg space-y-6">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
               <div className="space-y-2.5">
@@ -313,6 +280,25 @@ export const DceOverviewPage: React.FC<DceOverviewPageProps> = ({
                   {EXECUTIVE_SUMMARY.schedule[1].audience}
                 </div>
               </div>
+            </div>
+
+            {/* Front Page Overall Contact — Uthra M K (Overall Lead) */}
+            <div className="rounded-2xl bg-[#252525] text-[#ffffff] p-4 sm:p-5 flex flex-wrap items-center justify-between gap-4">
+              <div>
+                <div className="text-[10px] font-extrabold uppercase tracking-widest text-[#cc332e]">
+                  Overall Contact · {DCE_CONTACTS.overall.role}
+                </div>
+                <div className="text-base sm:text-lg font-black text-[#ffffff] mt-0.5">
+                  {DCE_CONTACTS.overall.name}
+                </div>
+              </div>
+              <a
+                href={`tel:+91${DCE_CONTACTS.overall.phone}`}
+                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#cc332e] hover:bg-[#b52b27] text-[#ffffff] text-xs sm:text-sm font-extrabold transition-colors shadow"
+              >
+                <Phone className="w-4 h-4" />
+                <span>+91 {DCE_CONTACTS.overall.phone}</span>
+              </a>
             </div>
           </div>
 

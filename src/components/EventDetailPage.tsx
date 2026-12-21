@@ -5,10 +5,12 @@ import {
   Calendar,
   CheckCircle2,
   Clock,
+  Phone,
   ShieldCheck,
   Trophy,
 } from 'lucide-react';
 import {
+  DCE_CONTACTS,
   DceRoute,
   EVENT_DATES,
   EVENT_PAGES,
@@ -393,6 +395,59 @@ export const EventDetailPage: React.FC<EventDetailPageProps> = ({
                   )}
                 </div>
               </div>
+            </div>
+
+            {/* Role-Specific Contact Lead Card */}
+            <div className="rounded-3xl bg-[#222222] border border-white/15 p-5 space-y-3">
+              <div className="text-[11px] font-extrabold uppercase tracking-widest text-[#cc332e]">
+                {spec.id === 'sessions' ? 'Conclave Contact' : 'Competition Contact'}
+              </div>
+              {spec.id === 'sessions' ? (
+                <a
+                  href={`tel:+91${DCE_CONTACTS.conclave.phone}`}
+                  className="flex items-center justify-between gap-3 px-4 py-3 rounded-2xl bg-white/5 hover:bg-[#cc332e]/20 border border-white/10 hover:border-[#cc332e] transition-colors"
+                >
+                  <div>
+                    <div className="text-[10px] font-extrabold uppercase text-[#cc332e]">
+                      {DCE_CONTACTS.conclave.role}
+                    </div>
+                    <div className="text-sm font-black text-[#ffffff]">
+                      {DCE_CONTACTS.conclave.name}
+                    </div>
+                    <div className="text-xs font-mono text-white/75">
+                      +91 {DCE_CONTACTS.conclave.phone}
+                    </div>
+                  </div>
+                  <span className="w-9 h-9 rounded-full bg-[#cc332e] text-[#ffffff] flex items-center justify-center shrink-0">
+                    <Phone className="w-4 h-4" />
+                  </span>
+                </a>
+              ) : (
+                <div className="space-y-2">
+                  {DCE_CONTACTS.competitions.map((lead) => (
+                    <a
+                      key={lead.phone}
+                      href={`tel:+91${lead.phone}`}
+                      className="flex items-center justify-between gap-3 px-4 py-3 rounded-2xl bg-white/5 hover:bg-[#cc332e]/20 border border-white/10 hover:border-[#cc332e] transition-colors"
+                    >
+                      <div>
+                        <div className="text-[10px] font-extrabold uppercase text-[#cc332e]">
+                          {lead.role}
+                        </div>
+                        <div className="text-xs font-black text-[#ffffff]">
+                          {lead.name}
+                        </div>
+                        <div className="text-[11px] font-mono text-white/75">
+                          +91 {lead.phone}
+                        </div>
+                      </div>
+                      <span className="w-8 h-8 rounded-full bg-[#cc332e] text-[#ffffff] flex items-center justify-center shrink-0">
+                        <Phone className="w-3.5 h-3.5" />
+                      </span>
+                    </a>
+                  ))}
+                </div>
+              )}
             </div>
 
             {/* Quick Switcher */}

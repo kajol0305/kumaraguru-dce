@@ -18,6 +18,42 @@ export type DceRoute =
 export const EVENT_DATES = 'February 9, 10 & 11, 2027';
 export const EVENT_DATES_SHORT = 'Feb 9, 10 & 11, 2027';
 
+export interface DceContactPerson {
+  name: string;
+  role: string;
+  phone: string;
+}
+
+export const DCE_CONTACTS = {
+  overall: {
+    name: 'Uthra M K',
+    role: 'Overall Lead',
+    phone: '9384410757',
+  },
+  competitions: [
+    {
+      name: 'Karthick G',
+      role: 'Competition Lead',
+      phone: '9363948819',
+    },
+    {
+      name: 'Aarthika R',
+      role: 'Competition Lead',
+      phone: '6380588418',
+    },
+  ],
+  sponsorAndStall: {
+    name: 'Vasanth A J',
+    role: 'Sponsorship & Stall Lead',
+    phone: '8072254760',
+  },
+  conclave: {
+    name: 'Arunkumar S',
+    role: 'Conclave Lead',
+    phone: '9360584682',
+  },
+} as const;
+
 export const OFFICIAL_PAYMENT_URL = 'https://events.kumaraguru.in/pay/defence-career-expo';
 
 export const PAYMENT_LINKS: Partial<Record<RegistrationTrack, string>> = {

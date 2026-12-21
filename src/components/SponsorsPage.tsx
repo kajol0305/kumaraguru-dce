@@ -6,11 +6,13 @@ import {
   CheckCircle2,
   Crown,
   Gift,
+  Phone,
   Shield,
   Sparkles,
   Users,
 } from 'lucide-react';
 import {
+  DCE_CONTACTS,
   DceRoute,
   EVENT_DATES,
   EXPO_IMPACT_STATS,
@@ -263,6 +265,28 @@ export const SponsorsPage: React.FC<SponsorsPageProps> = ({
               </span>
             </div>
           </div>
+        </div>
+
+        {/* Sponsorship Lead Contact */}
+        <div className="rounded-3xl bg-[#1a1a1a] border border-white/15 p-6 sm:p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-xl">
+          <div>
+            <div className="text-[11px] font-extrabold uppercase tracking-widest text-[#cc332e]">
+              Sponsorship &amp; Stall Enquiries
+            </div>
+            <h3 className="text-xl font-black text-[#ffffff] mt-0.5">
+              {DCE_CONTACTS.sponsorAndStall.name} · {DCE_CONTACTS.sponsorAndStall.role}
+            </h3>
+            <p className="text-xs text-white/70 mt-1">
+              Contact for Title, Diamond, Gold, Silver, and Takeaway sponsorship packages.
+            </p>
+          </div>
+          <a
+            href={`tel:+91${DCE_CONTACTS.sponsorAndStall.phone}`}
+            className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#cc332e] hover:bg-[#b52b27] text-[#ffffff] text-sm font-extrabold transition-colors shrink-0"
+          >
+            <Phone className="w-4 h-4" />
+            <span>+91 {DCE_CONTACTS.sponsorAndStall.phone}</span>
+          </a>
         </div>
       </section>
     </div>

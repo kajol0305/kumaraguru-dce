@@ -1,6 +1,6 @@
 import React from 'react';
-import { ArrowLeft, ArrowRight, BookOpen, Trophy } from 'lucide-react';
-import { DceRoute, EVENT_DATES, EVENT_PAGES } from '../data/dceData';
+import { ArrowLeft, ArrowRight, BookOpen, Phone, Trophy } from 'lucide-react';
+import { DCE_CONTACTS, DceRoute, EVENT_DATES, EVENT_PAGES } from '../data/dceData';
 import { RegistrationTrack } from '../types/registration';
 
 interface CompetitionsHubPageProps {
@@ -199,6 +199,44 @@ export const CompetitionsHubPage: React.FC<CompetitionsHubPageProps> = ({
                 <span className="text-[#cc332e] font-black text-base">₹500</span>
               </div>
             </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Competition Queries Contact Leads */}
+      <section className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-20 pb-8">
+        <div className="rounded-3xl bg-[#222222] border border-white/15 p-6 sm:p-8 flex flex-col md:flex-row md:items-center justify-between gap-6 shadow-xl">
+          <div>
+            <span className="text-[11px] font-extrabold uppercase tracking-widest text-[#cc332e]">
+              Competition Queries
+            </span>
+            <h3 className="text-xl sm:text-2xl font-black text-[#ffffff] mt-1">
+              Contact Competition Leads
+            </h3>
+            <p className="text-xs sm:text-sm text-white/70 mt-1">
+              Reach out for Warfare (Drill · OT · Fitness) or TriQuest competition questions.
+            </p>
+          </div>
+
+          <div className="grid sm:grid-cols-2 gap-3">
+            {DCE_CONTACTS.competitions.map((lead) => (
+              <a
+                key={lead.phone}
+                href={`tel:+91${lead.phone}`}
+                className="flex items-center justify-between gap-4 px-5 py-3.5 rounded-2xl bg-black/45 border border-white/15 hover:border-[#cc332e] transition-colors"
+              >
+                <div>
+                  <div className="text-[10px] font-extrabold uppercase tracking-wider text-[#cc332e]">
+                    {lead.role}
+                  </div>
+                  <div className="text-sm font-black text-[#ffffff]">{lead.name}</div>
+                  <div className="text-xs font-mono text-white/75">+91 {lead.phone}</div>
+                </div>
+                <span className="w-9 h-9 rounded-full bg-[#cc332e] text-[#ffffff] flex items-center justify-center shrink-0">
+                  <Phone className="w-4 h-4" />
+                </span>
+              </a>
+            ))}
           </div>
         </div>
       </section>
