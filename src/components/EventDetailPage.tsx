@@ -5,6 +5,10 @@ import {
   Calendar,
   CheckCircle2,
   Clock,
+  Download,
+  ExternalLink,
+  FileText,
+  Music,
   ShieldCheck,
   Trophy,
 } from 'lucide-react';
@@ -15,7 +19,6 @@ import {
   EVENT_DATES,
   EVENT_PAGES,
   EventPageSpec,
-  RULEBOOK_GENERAL,
   RULEBOOK_TRIQUEST,
   TRIQUEST_ENTRY_RULES,
   WARFARE_FITNESS_STANDARDS,
@@ -29,7 +32,7 @@ interface EventDetailPageProps {
   onOpenModal: (track?: RegistrationTrack) => void;
 }
 
-type DetailTab = 'rules' | 'about' | 'schedule' | 'checklist';
+type DetailTab = 'rules' | 'about' | 'schedule';
 
 export const EventDetailPage: React.FC<EventDetailPageProps> = ({
   spec,
@@ -76,159 +79,195 @@ export const EventDetailPage: React.FC<EventDetailPageProps> = ({
 
         {/* 2-Column Detail Layout */}
         <div className="grid lg:grid-cols-12 gap-8 items-start">
-          {/* Left 8 cols: Competition Rules & Overview Card */}
-          <div className="lg:col-span-8 rounded-3xl bg-[#ffffff] text-[#252525] border-2 border-white/20 overflow-hidden shadow-2xl">
-            <div className="p-6 sm:p-8 border-b border-[#252525]/10 space-y-3">
-              <div className="text-xs font-extrabold uppercase tracking-[0.2em] text-[#cc332e]">
-                {spec.subtitle}
-              </div>
-              <h1 className="text-2xl sm:text-4xl font-black text-[#252525]">
-                {spec.title}
-              </h1>
-              {spec.id === 'sessions' ? (
-                <ul className="space-y-2 pt-1">
-                  {spec.highlights.map((pt) => (
-                    <li
-                      key={pt}
-                      className="flex items-start gap-2.5 text-sm sm:text-base text-[#252525]/85"
-                    >
-                      <CheckCircle2 className="w-4 h-4 text-[#cc332e] shrink-0 mt-1" />
-                      <span>{pt}</span>
-                    </li>
-                  ))}
-                </ul>
-              ) : (
-                <p className="text-sm sm:text-base text-[#252525]/80 leading-relaxed">
-                  {spec.overviewDesc}
-                </p>
-              )}
-            </div>
-
-            {/* Clean Navigation Tabs (Rules first for Competitions!) */}
-            <div className="px-6 sm:px-8 pt-3 bg-[#f5f5f5] border-b border-[#252525]/10 flex overflow-x-auto gap-1.5">
-              {(spec.category === 'Competition'
-                ? [
-                    { id: 'rules', label: 'Competition Rules & Format' },
-                    { id: 'about', label: 'Highlights' },
-                    { id: 'checklist', label: 'Eligibility & General Rules' },
-                    { id: 'schedule', label: 'Dates & Venue' },
-                  ]
-                : [
-                    { id: 'about', label: 'Overview' },
-                    { id: 'rules', label: 'Details' },
-                    { id: 'schedule', label: 'Dates & Venue' },
-                  ]
-              ).map((t) => (
-                <button
-                  key={t.id}
-                  type="button"
-                  onClick={() => setActiveTab(t.id as DetailTab)}
-                  className={`px-4 py-2.5 rounded-t-xl text-xs font-extrabold whitespace-nowrap transition-colors ${
-                    activeTab === t.id
-                      ? 'bg-[#ffffff] text-[#cc332e] border-t-2 border-x border-[#252525]/15'
-                      : 'text-[#252525]/65 hover:text-[#252525]'
-                  }`}
-                >
-                  {t.label}
-                </button>
-              ))}
-            </div>
-
-            {/* Tab Content */}
-            <div className="p-6 sm:p-8 space-y-6">
-              {spec.comingSoon && (
-                <div className="rounded-2xl bg-[#252525] text-[#ffffff] p-5 flex items-start gap-3 border-l-4 border-[#cc332e]">
-                  <Clock className="w-5 h-5 text-[#cc332e] shrink-0 mt-0.5" />
-                  <div>
-                    <div className="text-sm font-black">Will update soon</div>
-                    <p className="text-xs text-white/80 mt-1">
-                      Speaker schedule and registration for {EVENT_DATES} will be announced soon.
-                    </p>
-                  </div>
+          {/* Left 8 cols */}
+          <div className="lg:col-span-8 space-y-6">
+            <div className="rounded-3xl bg-[#ffffff] text-[#252525] border-2 border-white/20 overflow-hidden shadow-2xl">
+              <div className="p-6 sm:p-8 border-b border-[#252525]/10 space-y-3">
+                <div className="text-xs font-extrabold uppercase tracking-[0.2em] text-[#cc332e]">
+                  {spec.subtitle}
                 </div>
-              )}
+                <h1 className="text-2xl sm:text-4xl font-black text-[#252525]">
+                  {spec.title}
+                </h1>
+                {spec.id === 'sessions' ? (
+                  <ul className="space-y-2 pt-1">
+                    {spec.highlights.map((pt) => (
+                      <li
+                        key={pt}
+                        className="flex items-start gap-2.5 text-sm sm:text-base text-[#252525]/85"
+                      >
+                        <CheckCircle2 className="w-4 h-4 text-[#cc332e] shrink-0 mt-1" />
+                        <span>{pt}</span>
+                      </li>
+                    ))}
+                  </ul>
+                ) : (
+                  <p className="text-sm sm:text-base text-[#252525]/80 leading-relaxed">
+                    {spec.overviewDesc}
+                  </p>
+                )}
+              </div>
 
-              {activeTab === 'rules' && (
-                <div className="space-y-6 animate-page-enter">
-                  {spec.id === 'triquest' && (
-                    <div className="space-y-5">
-                      <div className="rounded-2xl bg-[#cc332e]/[0.08] border border-[#cc332e]/30 p-4 sm:p-5 space-y-2.5">
-                        <div className="text-xs font-extrabold uppercase tracking-wider text-[#cc332e]">
-                          Max 50 Entries Only · Stage Selection Rules
+              {/* Tabs */}
+              <div className="px-6 sm:px-8 pt-3 bg-[#f5f5f5] border-b border-[#252525]/10 flex overflow-x-auto gap-1.5">
+                {(spec.category === 'Competition'
+                  ? [
+                      { id: 'rules', label: 'Rulebook PDF & Format' },
+                      { id: 'about', label: 'Key Highlights' },
+                      { id: 'schedule', label: 'Dates & Venue' },
+                    ]
+                  : [
+                      { id: 'about', label: 'Overview' },
+                      { id: 'schedule', label: 'Dates & Venue' },
+                    ]
+                ).map((t) => (
+                  <button
+                    key={t.id}
+                    type="button"
+                    onClick={() => setActiveTab(t.id as DetailTab)}
+                    className={`px-4 py-2.5 rounded-t-xl text-xs font-extrabold whitespace-nowrap transition-colors ${
+                      activeTab === t.id
+                        ? 'bg-[#ffffff] text-[#cc332e] border-t-2 border-x border-[#252525]/15'
+                        : 'text-[#252525]/65 hover:text-[#252525]'
+                    }`}
+                  >
+                    {t.label}
+                  </button>
+                ))}
+              </div>
+
+              {/* Tab Content */}
+              <div className="p-6 sm:p-8 space-y-6">
+                {spec.comingSoon && (
+                  <div className="rounded-2xl bg-[#252525] text-[#ffffff] p-5 flex items-start gap-3 border-l-4 border-[#cc332e]">
+                    <Clock className="w-5 h-5 text-[#cc332e] shrink-0 mt-0.5" />
+                    <div>
+                      <div className="text-sm font-black">Will update soon</div>
+                      <p className="text-xs text-white/80 mt-1">
+                        Speaker schedule and registration for {EVENT_DATES} will be announced soon.
+                      </p>
+                    </div>
+                  </div>
+                )}
+
+                {activeTab === 'rules' && spec.category === 'Competition' && (
+                  <div className="space-y-6 animate-page-enter">
+                    {/* Separate Downloadable PDF Rulebook Card */}
+                    {spec.rulebookPdfUrl && (
+                      <div className="rounded-2xl bg-[#252525] text-[#ffffff] p-6 border-2 border-[#cc332e]/70 shadow-lg flex flex-col sm:flex-row sm:items-center justify-between gap-5">
+                        <div className="flex items-start gap-4">
+                          <div className="w-12 h-12 rounded-2xl bg-[#cc332e] text-[#ffffff] flex items-center justify-center shrink-0">
+                            <FileText className="w-6 h-6" />
+                          </div>
+                          <div>
+                            <div className="text-[11px] font-extrabold uppercase tracking-widest text-[#cc332e]">
+                              Official Rulebook (PDF)
+                            </div>
+                            <h2 className="text-lg sm:text-xl font-black text-[#ffffff] mt-0.5">
+                              {spec.title} Rulebook
+                            </h2>
+                            <p className="text-xs text-white/75 mt-1">
+                              Download the complete official PDF rulebook to study all rules, scoring, eligibility, and reporting requirements.
+                            </p>
+                          </div>
                         </div>
-                        <ul className="space-y-1.5">
-                          {TRIQUEST_ENTRY_RULES.map((rule) => (
-                            <li
-                              key={rule}
-                              className="flex items-start gap-2 text-xs sm:text-sm font-medium text-[#252525]"
+
+                        <div className="flex flex-wrap sm:flex-col gap-2 shrink-0">
+                          <a
+                            href={spec.rulebookPdfUrl}
+                            download
+                            className="btn-shine inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-[#cc332e] hover:bg-[#b52b27] text-[#ffffff] text-xs font-extrabold transition-colors"
+                          >
+                            <Download className="w-4 h-4" />
+                            <span>Download PDF</span>
+                          </a>
+                          <a
+                            href={spec.rulebookPdfUrl}
+                            target="_blank"
+                            rel="noreferrer"
+                            className="inline-flex items-center justify-center gap-1.5 px-5 py-2 rounded-xl border border-white/25 hover:border-[#cc332e] text-[#ffffff] text-xs font-bold transition-colors"
+                          >
+                            <span>View Online</span>
+                            <ExternalLink className="w-3.5 h-3.5" />
+                          </a>
+                        </div>
+                      </div>
+                    )}
+
+                    {/* Clean Format Snapshot per Competition */}
+                    {spec.id === 'triquest' && (
+                      <div className="space-y-4">
+                        <div className="rounded-2xl bg-[#f4f5f7] border border-[#252525]/10 p-4 space-y-2">
+                          <div className="text-xs font-extrabold uppercase tracking-wider text-[#cc332e]">
+                            50-Entry Limit &amp; Stage Sequence
+                          </div>
+                          <div className="flex flex-wrap items-center gap-2 pt-1">
+                            {RULEBOOK_TRIQUEST.map((st, idx) => (
+                              <React.Fragment key={st.stage}>
+                                <span className="px-3 py-1.5 rounded-xl bg-[#252525] text-[#ffffff] text-xs font-bold">
+                                  {st.title.split('—')[0].trim()}
+                                </span>
+                                {idx < RULEBOOK_TRIQUEST.length - 1 && (
+                                  <ArrowRight className="w-3.5 h-3.5 text-[#cc332e]" />
+                                )}
+                              </React.Fragment>
+                            ))}
+                          </div>
+                          <ul className="space-y-1.5 pt-2">
+                            {TRIQUEST_ENTRY_RULES.map((pt) => (
+                              <li
+                                key={pt}
+                                className="flex items-start gap-2 text-xs sm:text-sm text-[#252525]/85"
+                              >
+                                <CheckCircle2 className="w-4 h-4 text-[#cc332e] shrink-0 mt-0.5" />
+                                <span>{pt}</span>
+                              </li>
+                            ))}
+                          </ul>
+                        </div>
+                      </div>
+                    )}
+
+                    {spec.id === 'warfare-drill' && (
+                      <div className="rounded-2xl bg-[#f4f5f7] border border-[#252525]/10 p-5 space-y-2">
+                        <div className="text-xs font-extrabold uppercase tracking-wider text-[#cc332e]">
+                          Quick Format Snapshot
+                        </div>
+                        <div className="grid sm:grid-cols-2 gap-3 text-sm font-bold text-[#252525]">
+                          <div className="p-3 rounded-xl bg-[#ffffff] border border-[#252525]/10">
+                            Team Strength: 12 + 1 (12 Cadets + 1 Squad Commander)
+                          </div>
+                          <div className="p-3 rounded-xl bg-[#ffffff] border border-[#252525]/10">
+                            Attire: Proper Complete NCC Uniform
+                          </div>
+                        </div>
+                      </div>
+                    )}
+
+                    {spec.id === 'warfare-ot' && (
+                      <div className="space-y-4">
+                        <div className="grid sm:grid-cols-2 gap-3 text-sm font-bold text-[#252525]">
+                          <div className="p-3.5 rounded-xl bg-[#f4f5f7] border border-[#252525]/10">
+                            Men Category: <span className="text-[#cc332e]">10 Obstacles</span>
+                          </div>
+                          <div className="p-3.5 rounded-xl bg-[#f4f5f7] border border-[#252525]/10">
+                            Women Category: <span className="text-[#cc332e]">6 Obstacles</span>
+                          </div>
+                        </div>
+                        <div className="grid sm:grid-cols-2 gap-2">
+                          {WARFARE_OBSTACLES.map((obs, idx) => (
+                            <div
+                              key={obs}
+                              className="px-3.5 py-2 rounded-xl bg-[#252525] text-[#ffffff] text-xs font-bold"
                             >
-                              <CheckCircle2 className="w-4 h-4 text-[#cc332e] shrink-0 mt-0.5" />
-                              <span>{rule}</span>
-                            </li>
+                              {idx + 1}. {obs}
+                            </div>
                           ))}
-                        </ul>
+                        </div>
                       </div>
+                    )}
 
-                      <h2 className="text-lg font-black text-[#252525]">
-                        TriQuest Stage Order &amp; Rules
-                      </h2>
-                      <div className="grid sm:grid-cols-2 gap-4">
-                        {RULEBOOK_TRIQUEST.map((st) => (
-                          <div
-                            key={st.stage}
-                            className="rounded-2xl bg-[#252525]/[0.03] border border-[#252525]/15 p-4 space-y-3"
-                          >
-                            <div className="text-xs font-extrabold uppercase text-[#cc332e]">
-                              {st.stage} · {st.title}
-                            </div>
-                            <div className="flex flex-wrap items-center gap-1.5">
-                              {st.flow.map((f, i) => (
-                                <React.Fragment key={f}>
-                                  <span className="px-2 py-0.5 rounded bg-[#252525] text-[#ffffff] text-[11px] font-bold">
-                                    {f}
-                                  </span>
-                                  {i < st.flow.length - 1 && (
-                                    <ArrowRight className="w-3 h-3 text-[#cc332e]" />
-                                  )}
-                                </React.Fragment>
-                              ))}
-                            </div>
-                            <ul className="space-y-1.5">
-                              {st.rules.map((r) => (
-                                <li
-                                  key={r}
-                                  className="flex items-start gap-2 text-xs text-[#252525]/85"
-                                >
-                                  <CheckCircle2 className="w-3.5 h-3.5 text-[#cc332e] shrink-0 mt-0.5" />
-                                  <span>{r}</span>
-                                </li>
-                              ))}
-                            </ul>
-                          </div>
-                        ))}
-                      </div>
-                    </div>
-                  )}
-
-                  {spec.id === 'warfare-ot' && (
-                    <div className="space-y-3">
-                      <h2 className="text-lg font-black">10-Obstacle Prescribed Sequence</h2>
-                      <div className="grid sm:grid-cols-2 gap-2.5">
-                        {WARFARE_OBSTACLES.map((obs, idx) => (
-                          <div
-                            key={obs}
-                            className="px-3.5 py-2.5 rounded-xl bg-[#252525] text-[#ffffff] text-xs font-bold"
-                          >
-                            {idx + 1}. {obs}
-                          </div>
-                        ))}
-                      </div>
-                    </div>
-                  )}
-
-                  {spec.id === 'warfare-fitness' && (
-                    <div className="space-y-3">
-                      <h2 className="text-lg font-black">Physical Fitness Standards</h2>
+                    {spec.id === 'warfare-fitness' && (
                       <div className="overflow-hidden rounded-2xl border border-[#252525]/15">
                         <table className="w-full text-left text-sm">
                           <thead className="bg-[#252525] text-[#ffffff] text-xs uppercase">
@@ -249,102 +288,87 @@ export const EventDetailPage: React.FC<EventDetailPageProps> = ({
                           </tbody>
                         </table>
                       </div>
-                    </div>
-                  )}
+                    )}
+                  </div>
+                )}
 
-                  {spec.id !== 'triquest' && (
-                    <div className="space-y-5">
-                      {spec.details.map((block) => (
-                        <div key={block.heading} className="space-y-2.5">
-                          <h3 className="text-base font-black text-[#252525]">
-                            {block.heading}
-                          </h3>
-                          <ul className="space-y-2">
-                            {block.points.map((pt) => (
-                              <li
-                                key={pt}
-                                className="flex items-start gap-2.5 text-sm text-[#252525]/85"
-                              >
-                                <CheckCircle2 className="w-4 h-4 text-[#cc332e] shrink-0 mt-0.5" />
-                                <span>{pt}</span>
-                              </li>
-                            ))}
-                          </ul>
+                {activeTab === 'about' && (
+                  <div className="space-y-5 animate-page-enter">
+                    <h2 className="text-lg font-black text-[#252525]">Key Highlights</h2>
+                    <div className="grid sm:grid-cols-2 gap-3">
+                      {spec.highlights.map((hl) => (
+                        <div
+                          key={hl}
+                          className="rounded-2xl bg-[#252525]/[0.03] border border-[#252525]/10 p-4 flex items-start gap-2.5"
+                        >
+                          <CheckCircle2 className="w-4 h-4 text-[#cc332e] shrink-0 mt-0.5" />
+                          <span className="text-sm font-medium text-[#252525]/90">{hl}</span>
                         </div>
                       ))}
                     </div>
-                  )}
-                </div>
-              )}
 
-              {activeTab === 'about' && (
-                <div className="space-y-5 animate-page-enter">
-                  <h2 className="text-lg font-black text-[#252525]">Key Highlights</h2>
-                  <div className="grid sm:grid-cols-2 gap-3">
-                    {spec.highlights.map((hl) => (
-                      <div
-                        key={hl}
-                        className="rounded-2xl bg-[#252525]/[0.03] border border-[#252525]/10 p-4 flex items-start gap-2.5"
-                      >
-                        <CheckCircle2 className="w-4 h-4 text-[#cc332e] shrink-0 mt-0.5" />
-                        <span className="text-sm font-medium text-[#252525]/90">{hl}</span>
+                    {/* Cultural Performances Card in Defence Conclave */}
+                    {spec.id === 'sessions' && (
+                      <div className="rounded-2xl overflow-hidden border border-[#252525]/15 bg-[#1b1b1b] text-[#ffffff] shadow-lg grid sm:grid-cols-12 items-center mt-2">
+                        <div className="sm:col-span-5 h-52 sm:h-full bg-black">
+                          <img
+                            src="/assets/conclave-culturals.jpg"
+                            alt="Defence Conclave Cultural Performances"
+                            className="w-full h-full object-cover"
+                          />
+                        </div>
+                        <div className="sm:col-span-7 p-5 sm:p-6 space-y-2.5">
+                          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#cc332e] text-[#ffffff] text-[10px] font-extrabold uppercase tracking-wider">
+                            <Music className="w-3.5 h-3.5" />
+                            <span>Culturals · All 3 Expo Days</span>
+                          </span>
+                          <h3 className="text-xl font-black text-[#ffffff]">
+                            Cultural Performances
+                          </h3>
+                          <p className="text-xs sm:text-sm text-white/80 leading-relaxed">
+                            Live cultural showcases across all 3 days of Defence Career Expo 2027 (Feb 9, 10 &amp; 11).
+                          </p>
+                          <div className="inline-block px-3 py-1.5 rounded-xl bg-white/10 border border-white/20 text-xs font-bold text-[#ffffff]">
+                            Performer Reveal Coming Soon — Performing Regiment / Military Unit Will Be Announced Soon
+                          </div>
+                        </div>
                       </div>
-                    ))}
+                    )}
                   </div>
-                </div>
-              )}
+                )}
 
-              {activeTab === 'schedule' && (
-                <div className="space-y-4 animate-page-enter">
-                  <h2 className="text-lg font-black">Event Dates &amp; Audience</h2>
-                  <div className="grid sm:grid-cols-2 gap-4">
-                    <div className="rounded-2xl border border-[#252525]/15 p-4 space-y-1">
-                      <div className="text-xs font-extrabold uppercase text-[#cc332e]">
-                        Feb 9 &amp; 10, 2027
+                {activeTab === 'schedule' && (
+                  <div className="space-y-4 animate-page-enter">
+                    <h2 className="text-lg font-black">Event Dates &amp; Audience</h2>
+                    <div className="grid sm:grid-cols-2 gap-4">
+                      <div className="rounded-2xl border border-[#252525]/15 p-4 space-y-1">
+                        <div className="text-xs font-extrabold uppercase text-[#cc332e]">
+                          Feb 9 &amp; 10, 2027
+                        </div>
+                        <div className="text-sm font-bold">
+                          For NCC SD &amp; SW Cadets and General Audience (Civilians: ₹250 for Defence Conclave)
+                        </div>
                       </div>
-                      <div className="text-sm font-bold">
-                        For NCC SD &amp; SW Cadets and General Audience (Civilians: ₹250 for Defence Conclave)
+                      <div className="rounded-2xl border border-[#252525]/15 p-4 space-y-1">
+                        <div className="text-xs font-extrabold uppercase text-[#cc332e]">
+                          Feb 11, 2027
+                        </div>
+                        <div className="text-sm font-bold">
+                          Only for School JD &amp; JW and School Students (No registration fee for school students)
+                        </div>
                       </div>
                     </div>
-                    <div className="rounded-2xl border border-[#252525]/15 p-4 space-y-1">
-                      <div className="text-xs font-extrabold uppercase text-[#cc332e]">
-                        Feb 11, 2027
-                      </div>
-                      <div className="text-sm font-bold">
-                        Only for School JD &amp; JW and School Students (No registration fee for school students)
-                      </div>
+                    <div className="rounded-2xl bg-[#252525] text-[#ffffff] p-4 flex items-center gap-3 text-sm font-bold">
+                      <Calendar className="w-4 h-4 text-[#cc332e] shrink-0" />
+                      <span>Venue: Ramanandha Adigalar Auditorium, Kumaraguru Institutions</span>
                     </div>
                   </div>
-                  <div className="rounded-2xl bg-[#252525] text-[#ffffff] p-4 flex items-center gap-3 text-sm font-bold">
-                    <Calendar className="w-4 h-4 text-[#cc332e] shrink-0" />
-                    <span>Venue: Ramanandha Adigalar Auditorium, Kumaraguru Institutions</span>
-                  </div>
-                </div>
-              )}
-
-              {activeTab === 'checklist' && (
-                <div className="space-y-4 animate-page-enter">
-                  <h2 className="text-lg font-black">Eligibility &amp; General Rules</h2>
-                  <div className="space-y-2.5">
-                    {[
-                      ...RULEBOOK_GENERAL.before,
-                      ...RULEBOOK_GENERAL.duringAndAfter,
-                    ].map((rule) => (
-                      <div
-                        key={rule}
-                        className="flex items-start gap-2.5 text-sm text-[#252525]/85"
-                      >
-                        <CheckCircle2 className="w-4 h-4 text-[#cc332e] shrink-0 mt-0.5" />
-                        <span>{rule}</span>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-              )}
+                )}
+              </div>
             </div>
           </div>
 
-          {/* Right 4 cols: Poster, Fee & Register Now CTA (Payment unlocks after registering) */}
+          {/* Right 4 cols: Poster, Fee, Register & Rulebook Download */}
           <aside className="lg:col-span-4 space-y-5 lg:sticky lg:top-24">
             <div className="rounded-3xl bg-[#222222] border border-white/15 overflow-hidden shadow-2xl">
               <div className="relative h-52 bg-black">
@@ -378,7 +402,7 @@ export const EventDetailPage: React.FC<EventDetailPageProps> = ({
                   <span>NCC Cadets must provide their Regiment Number.</span>
                 </div>
 
-                <div className="pt-2">
+                <div className="pt-2 space-y-2.5">
                   {spec.comingSoon ? (
                     <div className="w-full text-center py-3 rounded-xl bg-white/10 border border-white/20 text-xs font-extrabold uppercase tracking-wider">
                       Will update soon
@@ -392,6 +416,17 @@ export const EventDetailPage: React.FC<EventDetailPageProps> = ({
                       <span>Register Now</span>
                       <ArrowRight className="w-4 h-4" />
                     </button>
+                  )}
+
+                  {spec.rulebookPdfUrl && (
+                    <a
+                      href={spec.rulebookPdfUrl}
+                      download
+                      className="w-full inline-flex items-center justify-center gap-2 py-3 rounded-xl border border-white/25 hover:border-[#cc332e] text-[#ffffff] text-xs font-extrabold uppercase tracking-wider transition-colors"
+                    >
+                      <Download className="w-4 h-4 text-[#cc332e]" />
+                      <span>Download Rulebook PDF</span>
+                    </a>
                   )}
                 </div>
               </div>

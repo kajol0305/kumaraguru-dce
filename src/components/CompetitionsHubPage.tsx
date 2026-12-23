@@ -1,5 +1,5 @@
 import React from 'react';
-import { ArrowLeft, ArrowRight, BookOpen, Trophy } from 'lucide-react';
+import { ArrowLeft, ArrowRight, BookOpen, Download, Trophy } from 'lucide-react';
 import { DCE_CONTACTS, DceRoute, EVENT_DATES, EVENT_PAGES } from '../data/dceData';
 import { RegistrationTrack } from '../types/registration';
 import { ContactLeadCard } from './ContactLeadCard';
@@ -70,7 +70,7 @@ export const CompetitionsHubPage: React.FC<CompetitionsHubPageProps> = ({
             </h2>
           </div>
           <span className="text-xs text-white/70 font-semibold">
-            Click a competition to view its rules
+            Drill (12 + 1) · OT (Men 10 / Women 6) · Fitness · TriQuest (Max 50)
           </span>
         </div>
 
@@ -126,8 +126,17 @@ export const CompetitionsHubPage: React.FC<CompetitionsHubPageProps> = ({
                 </div>
 
                 <div className="px-5 py-3 bg-black/50 border-t border-white/10 flex items-center justify-between text-xs font-bold">
-                  <span className="text-white/60 uppercase tracking-wider">Registration Fee</span>
-                  <span className="text-[#cc332e] font-black text-sm">{comp.feeSummary}</span>
+                  <span className="text-white/60 uppercase tracking-wider">Fee: <strong className="text-[#cc332e]">{comp.feeSummary}</strong></span>
+                  {comp.rulebookPdfUrl && (
+                    <a
+                      href={comp.rulebookPdfUrl}
+                      download
+                      className="inline-flex items-center gap-1 text-[#ffffff] hover:text-[#cc332e] transition-colors"
+                    >
+                      <Download className="w-3.5 h-3.5 text-[#cc332e]" />
+                      <span>Rulebook PDF</span>
+                    </a>
+                  )}
                 </div>
               </div>
             </div>
@@ -193,6 +202,16 @@ export const CompetitionsHubPage: React.FC<CompetitionsHubPageProps> = ({
                 >
                   Register (₹500)
                 </button>
+                {triquestEvent.rulebookPdfUrl && (
+                  <a
+                    href={triquestEvent.rulebookPdfUrl}
+                    download
+                    className="px-5 py-2.5 rounded-xl border border-white/25 hover:border-[#cc332e] text-xs font-extrabold uppercase tracking-wider text-[#ffffff] transition-colors inline-flex items-center gap-1.5"
+                  >
+                    <Download className="w-3.5 h-3.5 text-[#cc332e]" />
+                    <span>Rulebook PDF</span>
+                  </a>
+                )}
               </div>
 
               <div className="pt-3 border-t border-white/10 flex items-center justify-between text-xs font-bold">

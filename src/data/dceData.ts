@@ -217,53 +217,39 @@ export const STALL_BENEFITS = [
   'Brand promotion & lead generation across all 3 expo days',
 ];
 
-export interface GalleryPhoto {
-  src: string;
-  caption: string;
-  tag: string;
-}
-
-export const GALLERY_PHOTOS: GalleryPhoto[] = [
-  {
-    src: '/assets/DSC03049.jpg',
-    caption: 'Cadets & Officers at Ramanandha Adigalar Auditorium',
-    tag: 'Officer Conclave',
-  },
-  {
-    src: '/assets/DSC01452.jpg',
-    caption: 'NCC Guard of Honour & Drill Contingent',
-    tag: 'Warfare · Drill',
-  },
-  {
-    src: '/assets/DSC01609.jpg',
-    caption: 'Armed Forces Weapon & Equipment Demonstration',
-    tag: 'Defence Stalls',
-  },
-  {
-    src: '/assets/DSC01575.jpg',
-    caption: 'Senior Tri-Service Officers at Kumaraguru DCE',
-    tag: 'Armed Forces',
-  },
-  {
-    src: '/assets/DSC02923.jpg',
-    caption: 'Tactical Optics & Field Gear Briefing',
-    tag: 'Live Exhibits',
-  },
-  {
-    src: '/assets/DSC03499.jpg',
-    caption: 'Warfare Obstacle Challenge Winners & Awards',
-    tag: 'Warfare · OT',
-  },
-  {
-    src: '/assets/DSC01634.jpg',
-    caption: 'Student Interaction at Artillery Showcase',
-    tag: 'Exhibits',
-  },
-  {
-    src: '/assets/DSC03520.jpg',
-    caption: 'Physical Fitness & Endurance Track',
-    tag: 'Warfare · Fitness',
-  },
+export const GALLERY_PHOTOS: string[] = [
+  '/assets/comp-drill.jpg',
+  '/assets/comp-ot.jpg',
+  '/assets/comp-triquest.jpg',
+  '/assets/conclave-culturals.jpg',
+  '/assets/IMG_0005.jpg',
+  '/assets/IMG_0029.jpg',
+  '/assets/IMG_0036.jpg',
+  '/assets/IMG_0076.jpg',
+  '/assets/IMG_0091.jpg',
+  '/assets/IMG_0104.jpg',
+  '/assets/IMG_0107.jpg',
+  '/assets/IMG_0110.jpg',
+  '/assets/IMG_0185.jpg',
+  '/assets/IMG_0188.jpg',
+  '/assets/IMG_0212.jpg',
+  '/assets/IMG_9990.jpg',
+  '/assets/DSC01452.jpg',
+  '/assets/DSC01462.jpg',
+  '/assets/DSC01575.jpg',
+  '/assets/DSC01609.jpg',
+  '/assets/DSC01634.jpg',
+  '/assets/DSC02921.jpg',
+  '/assets/DSC02923.jpg',
+  '/assets/DSC02937.jpg',
+  '/assets/DSC03049.jpg',
+  '/assets/DSC03126.jpg',
+  '/assets/DSC03156.jpg',
+  '/assets/DSC03524.jpg',
+  '/assets/DSC03555.jpg',
+  '/assets/DSC03595.jpg',
+  '/assets/DSC03644.jpg',
+  '/assets/DSC03766.jpg',
 ];
 
 export const EXECUTIVE_SUMMARY = {
@@ -461,13 +447,14 @@ export const WARFARE_FITNESS_STANDARDS = [
 
 export const RULEBOOK_WARFARE = {
   drill: [
-    'Team composition: Exactly 9 cadets and 1 Squad Commander (9 + 1 strength).',
+    'Team composition: Exactly 12 cadets and 1 Squad Commander (12 + 1 strength).',
     'One registration per contingent is sufficient — submitted by the Squad / Contingent Commander.',
     'All participants must wear proper NCC uniform.',
     'Follow the commands given by the Drill Commander and maintain strict discipline.',
   ],
   ot: [
-    'Complete all 10 obstacles in the prescribed sequence without skipping an obstacle.',
+    'Men Category: Complete all 10 obstacles in the prescribed sequence without skipping.',
+    'Women Category: Complete 6 prescribed obstacles as briefed on ground.',
     'Follow all safety instructions given by event officials.',
     'Skipping an obstacle or unsafe conduct may result in a penalty or disqualification.',
   ],
@@ -503,6 +490,7 @@ export interface EventPageSpec {
   image: string;
   overviewDesc: string;
   registerTrack: RegistrationTrack;
+  rulebookPdfUrl?: string;
   highlights: string[];
   details: {
     heading: string;
@@ -527,19 +515,21 @@ export const EVENT_PAGES: EventPageSpec[] = [
     feeSummary: 'Civilians ₹250 · School & NCC Free',
     image: '/assets/DSC01575.jpg',
     overviewDesc:
-      'Direct interaction with senior military officers from the Indian Army, Navy, Air Force, Coast Guard & Paramilitary Forces.',
+      'Direct interaction with senior military officers from the Indian Army, Navy, Air Force, Coast Guard & Paramilitary Forces — plus Cultural Performances across all 3 days.',
     registerTrack: 'visitor',
     highlights: [
       'Direct interaction with senior military officers from Army, Navy, Air Force, Coast Guard & Paramilitary Forces',
+      'Cultural Performances across all 3 Expo Days (Feb 9, 10 & 11) — performing Regiment / Military Unit will be revealed soon',
       'Feb 9 & 10, 2027: For NCC SD & SW Cadets and General Audience',
       'Feb 11, 2027: Exclusively for School JD & JW Cadets and School Students',
       'Full speaker lineup & conclave schedule: Will update soon',
     ],
     details: [
       {
-        heading: 'Defence Conclave Schedule',
+        heading: 'Defence Conclave & Culturals Schedule',
         points: [
           'Will update soon — full speaker lineup and session timings for Feb 9, 10 & 11, 2027 will be announced shortly.',
+          'Culturals across all 3 Days: Live cultural showcases (regimental/military unit performer reveal coming soon!).',
           'Feb 9 & 10, 2027: Open to NCC SD & SW Cadets and General Audience (Civilians: ₹250).',
           'Feb 11, 2027: Exclusively for School JD & JW Cadets and School Students (No registration fee).',
         ],
@@ -568,22 +558,23 @@ export const EVENT_PAGES: EventPageSpec[] = [
     route: '/competitions/warfare-drill',
     category: 'Competition',
     title: 'Warfare — Drill Competition',
-    subtitle: 'NCC Cadet Competition · 9 Cadets + 1 Squad Commander',
+    subtitle: 'NCC Cadet Competition · 12 Cadets + 1 Squad Commander',
     audience: 'NCC Cadets (1 Registration Per Contingent)',
     feeSummary: '₹450',
-    image: '/assets/DSC01452.jpg',
+    image: '/assets/comp-drill.jpg',
     overviewDesc:
-      'Squad drill, coordination and discipline competition. Each team consists of 9 cadets + 1 Squad Commander; only 1 registration per contingent is required.',
+      'Squad drill, coordination and discipline competition. Each team consists of 12 cadets + 1 Squad Commander (12 + 1); only 1 registration per contingent is required.',
     registerTrack: 'warfare-drill',
+    rulebookPdfUrl: '/rulebooks/DCE-2027-Warfare-Drill-Rulebook.pdf',
     highlights: [
-      'Prescribed team strength: Exactly 9 cadets + 1 Squad Commander (9 + 1)',
+      'Prescribed team strength: Exactly 12 cadets + 1 Squad Commander (12 + 1)',
       'One registration per contingent submitted by the Squad Commander',
       'Proper NCC uniform mandatory; follow Drill Commander commands',
       'Registration fee: ₹450 per contingent',
     ],
     details: [
       {
-        heading: 'Team & Uniform Rules (Rule Book Part 2)',
+        heading: 'Team & Uniform Rules',
         points: RULEBOOK_WARFARE.drill,
       },
     ],
@@ -591,7 +582,7 @@ export const EVENT_PAGES: EventPageSpec[] = [
       {
         label: 'Warfare — Drill Competition',
         fee: '₹450',
-        note: 'Per contingent (9 + 1). Payment button unlocks after submitting registration.',
+        note: 'Per contingent (12 + 1). Payment button unlocks after submitting registration.',
       },
     ],
   },
@@ -600,22 +591,23 @@ export const EVENT_PAGES: EventPageSpec[] = [
     route: '/competitions/warfare-ot',
     category: 'Competition',
     title: 'Warfare — Obstacle Training (OT)',
-    subtitle: 'NCC Cadet Competition · 10 Obstacles in Sequence',
+    subtitle: 'NCC Cadet Competition · Men (10 Obstacles) & Women (6 Obstacles)',
     audience: 'NCC Cadets (Regiment Number Required)',
     feeSummary: '₹200',
-    image: '/assets/DSC03499.jpg',
+    image: '/assets/comp-ot.jpg',
     overviewDesc:
-      'Standard 10-obstacle NCC course completed in strict sequence testing agility, courage, balance, and endurance.',
+      'Standard NCC obstacle course testing agility, courage, balance, and endurance — 10 obstacles in sequence for Men and 6 prescribed obstacles for Women.',
     registerTrack: 'warfare-ot',
+    rulebookPdfUrl: '/rulebooks/DCE-2027-Warfare-OT-Rulebook.pdf',
     highlights: [
-      'Complete all 10 obstacles in the prescribed sequence without skipping',
+      'Men Category: Complete all 10 obstacles in prescribed sequence',
+      'Women Category: Complete 6 prescribed obstacles',
       'Follow safety instructions given by event officials at all times',
-      'Skipping an obstacle or unsafe conduct may lead to penalty or disqualification',
       'Registration fee: ₹200 (NCC Regiment Number required)',
     ],
     details: [
       {
-        heading: '10-Obstacle Sequence (Rule Book Part 2)',
+        heading: '10-Obstacle Sequence (Men: 10 · Women: 6 Obstacles)',
         points: WARFARE_OBSTACLES.map((obs, idx) => `${idx + 1}. ${obs}`),
       },
       {
@@ -627,7 +619,7 @@ export const EVENT_PAGES: EventPageSpec[] = [
       {
         label: 'Warfare — OT Competition',
         fee: '₹200',
-        note: 'NCC Regiment Number required. Payment button unlocks after submitting registration.',
+        note: 'Men: 10 obstacles · Women: 6 obstacles. Payment unlocks after submitting registration.',
       },
     ],
   },
@@ -643,6 +635,7 @@ export const EVENT_PAGES: EventPageSpec[] = [
     overviewDesc:
       'Three-part physical endurance and strength challenge: Push-ups (30M / 20F), Pull-ups (10M / 5F), and 1.6 km Endurance Run.',
     registerTrack: 'warfare-fitness',
+    rulebookPdfUrl: '/rulebooks/DCE-2027-Warfare-Fitness-Rulebook.pdf',
     highlights: [
       'Push-ups standard: Male 30 · Female 20',
       'Pull-ups standard: Male 10 · Female 5',
@@ -651,7 +644,7 @@ export const EVENT_PAGES: EventPageSpec[] = [
     ],
     details: [
       {
-        heading: 'Fitness Standards & Scoring (Rule Book Part 2)',
+        heading: 'Fitness Standards & Scoring',
         points: [
           'Push-ups: Male 30 reps · Female 20 reps.',
           'Pull-ups: Male 10 reps · Female 5 reps.',
@@ -676,10 +669,11 @@ export const EVENT_PAGES: EventPageSpec[] = [
     subtitle: 'Max 50 Entries Only · Psychology → PPDT → GPE → Mock Interview · ₹500',
     audience: 'Defence Aspirants & NCC Cadets (Limited to 50 Entries)',
     feeSummary: '₹500',
-    image: '/assets/DSC03049.jpg',
+    image: '/assets/comp-triquest.jpg',
     overviewDesc:
       'Limited to 50 entries total. All 50 participants enter Psychology Test and PPDT; selected candidates advance to GPE, and those selected in GPE advance to the Mock SSB Personal Interview.',
     registerTrack: 'triquest',
+    rulebookPdfUrl: '/rulebooks/DCE-2027-TriQuest-Rulebook.pdf',
     highlights: [
       'Total 50 entries only — first-come registration',
       'Stage 1 & 2 (All 50 enter): Psychology Test (TAT/WAT/SRT/SDT) → PPDT',

@@ -36,8 +36,8 @@ const TOP_CENTER_LINKS: { label: string; route: DceRoute }[] = [
 
 const COMPETITIONS_FLYOUT: { label: string; sub: string; route: DceRoute }[] = [
   { label: 'All Competitions', sub: 'Warfare & TriQuest Arena', route: '/competitions' },
-  { label: 'Warfare: Drill', sub: '₹450 · Rules & Details', route: '/competitions/warfare-drill' },
-  { label: 'Warfare: OT', sub: '₹200 · 10 Obstacles & Rules', route: '/competitions/warfare-ot' },
+  { label: 'Warfare: Drill', sub: '₹450 · 12+1 Contingent & Rulebook', route: '/competitions/warfare-drill' },
+  { label: 'Warfare: OT', sub: '₹200 · 10M / 6W Obstacles & Rulebook', route: '/competitions/warfare-ot' },
   { label: 'Warfare: Fitness', sub: '₹250 · Standards & Rules', route: '/competitions/warfare-fitness' },
   { label: 'TriQuest (SSB)', sub: '₹500 · Max 50 Entries · 4 Stages', route: '/competitions/triquest' },
 ];

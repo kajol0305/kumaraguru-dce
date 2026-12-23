@@ -833,7 +833,7 @@ export const RegistrationModal: React.FC<RegistrationModalProps> = ({
                             maxLength={40}
                             value={contingentSize}
                             onChange={(e) => setContingentSize(e.target.value)}
-                            placeholder="e.g. 10 Cadets (9 Cadets + 1 Squad Commander)"
+                            placeholder="e.g. 13 Cadets (12 Cadets + 1 Squad Commander)"
                             className="w-full px-3.5 py-2.5 rounded-xl border border-[#252525]/20 text-sm focus:outline-none focus:ring-2 focus:ring-[#cc332e]"
                           />
                         </div>
