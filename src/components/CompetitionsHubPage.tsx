@@ -52,7 +52,7 @@ export const CompetitionsHubPage: React.FC<CompetitionsHubPageProps> = ({
               COMPETITIONS
             </h1>
             <p className="text-sm sm:text-base text-white/75 max-w-2xl mx-auto">
-              Select any competition below to inspect its dedicated rules, format, and registration fee. Complete your registration form to proceed to fee payment.
+              Open to College NCC SD &amp; SW Cadets and Defence Aspirants (no competitions for school students — school students attend Defence Conclave &amp; Culturals on Feb 11). Select any competition below to inspect its rulebook PDF, format, and fee.
             </p>
           </div>
         </div>
@@ -70,7 +70,7 @@ export const CompetitionsHubPage: React.FC<CompetitionsHubPageProps> = ({
             </h2>
           </div>
           <span className="text-xs text-white/70 font-semibold">
-            Drill (12 + 1) · OT (Men 10 / Women 6) · Fitness · TriQuest (Max 50)
+            Drill (9+1 or 12+1) · OT (Men 10 / Women 6) · Fitness · TriQuest (Max 50)
           </span>
         </div>
 

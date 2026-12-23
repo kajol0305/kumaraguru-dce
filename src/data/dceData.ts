@@ -263,7 +263,7 @@ export const EXECUTIVE_SUMMARY = {
     {
       days: 'Feb 11, 2027',
       audience:
-        'Exclusively for School JD & JW Cadets and School Students (No registration fee for school students)',
+        'Exclusively for School JD & JW Cadets and School Students — Defence Conclave & Culturals only (No registration fee for school students)',
     },
   ],
 };
@@ -447,7 +447,7 @@ export const WARFARE_FITNESS_STANDARDS = [
 
 export const RULEBOOK_WARFARE = {
   drill: [
-    'Team composition: Exactly 12 cadets and 1 Squad Commander (12 + 1 strength).',
+    'Team composition options: 9 + 1 (9 cadets + 1 Squad Commander) OR 12 + 1 (12 cadets + 1 Squad Commander).',
     'One registration per contingent is sufficient — submitted by the Squad / Contingent Commander.',
     'All participants must wear proper NCC uniform.',
     'Follow the commands given by the Drill Commander and maintain strict discipline.',
@@ -521,7 +521,7 @@ export const EVENT_PAGES: EventPageSpec[] = [
       'Direct interaction with senior military officers from Army, Navy, Air Force, Coast Guard & Paramilitary Forces',
       'Cultural Performances across all 3 Expo Days (Feb 9, 10 & 11) — performing Regiment / Military Unit will be revealed soon',
       'Feb 9 & 10, 2027: For NCC SD & SW Cadets and General Audience',
-      'Feb 11, 2027: Exclusively for School JD & JW Cadets and School Students',
+      'Feb 11, 2027: Exclusively for School JD & JW Cadets and School Students (Defence Conclave & Culturals only)',
       'Full speaker lineup & conclave schedule: Will update soon',
     ],
     details: [
@@ -531,7 +531,7 @@ export const EVENT_PAGES: EventPageSpec[] = [
           'Will update soon — full speaker lineup and session timings for Feb 9, 10 & 11, 2027 will be announced shortly.',
           'Culturals across all 3 Days: Live cultural showcases (regimental/military unit performer reveal coming soon!).',
           'Feb 9 & 10, 2027: Open to NCC SD & SW Cadets and General Audience (Civilians: ₹250).',
-          'Feb 11, 2027: Exclusively for School JD & JW Cadets and School Students (No registration fee).',
+          'Feb 11, 2027: Exclusively for School JD & JW Cadets and School Students — Defence Conclave & Culturals only (No registration fee; no competitions for school students).',
         ],
       },
     ],
@@ -542,9 +542,9 @@ export const EVENT_PAGES: EventPageSpec[] = [
         note: 'Applies to civilian participants attending Defence Conclave sessions.',
       },
       {
-        label: 'School Students (Feb 11)',
+        label: 'School Students (Feb 11 · Conclave & Culturals)',
         fee: 'NO FEE (₹0)',
-        note: 'No registration fee for school students and School JD & JW.',
+        note: 'No registration fee for school students and School JD & JW (Conclave & Culturals only).',
       },
       {
         label: 'NCC Cadets (SD & SW)',
@@ -558,16 +558,16 @@ export const EVENT_PAGES: EventPageSpec[] = [
     route: '/competitions/warfare-drill',
     category: 'Competition',
     title: 'Warfare — Drill Competition',
-    subtitle: 'NCC Cadet Competition · 12 Cadets + 1 Squad Commander',
-    audience: 'NCC Cadets (1 Registration Per Contingent)',
+    subtitle: 'College NCC Cadet Competition · 9 + 1 or 12 + 1 Contingent',
+    audience: 'College NCC Cadets (1 Registration Per Contingent)',
     feeSummary: '₹450',
     image: '/assets/comp-drill.jpg',
     overviewDesc:
-      'Squad drill, coordination and discipline competition. Each team consists of 12 cadets + 1 Squad Commander (12 + 1); only 1 registration per contingent is required.',
+      'Squad drill, coordination and discipline competition. Contingents may participate with either 9 cadets + 1 Squad Commander (9 + 1) or 12 cadets + 1 Squad Commander (12 + 1); only 1 registration per contingent is required.',
     registerTrack: 'warfare-drill',
     rulebookPdfUrl: '/rulebooks/DCE-2027-Warfare-Drill-Rulebook.pdf',
     highlights: [
-      'Prescribed team strength: Exactly 12 cadets + 1 Squad Commander (12 + 1)',
+      'Flexible contingent strength: 9 + 1 (9 cadets + 1 Squad Commander) OR 12 + 1 (12 cadets + 1 Squad Commander)',
       'One registration per contingent submitted by the Squad Commander',
       'Proper NCC uniform mandatory; follow Drill Commander commands',
       'Registration fee: ₹450 per contingent',
@@ -582,7 +582,7 @@ export const EVENT_PAGES: EventPageSpec[] = [
       {
         label: 'Warfare — Drill Competition',
         fee: '₹450',
-        note: 'Per contingent (12 + 1). Payment button unlocks after submitting registration.',
+        note: 'Per contingent (9 + 1 or 12 + 1). Payment button unlocks after submitting registration.',
       },
     ],
   },

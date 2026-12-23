@@ -464,8 +464,8 @@ export const RegistrationModal: React.FC<RegistrationModalProps> = ({
                   </div>
                   <h4 className="text-2xl font-black">Will update soon</h4>
                   <p className="text-sm text-white/80 max-w-md mx-auto leading-relaxed">
-                    Defence Conclave registration and schedules for{' '}
-                    <strong>{EVENT_DATES}</strong> will be updated soon (<strong>₹250 for Civilians</strong> · <strong>No registration fee for School Students &amp; NCC Cadets</strong>). Competition registrations are open now:
+                    Defence Conclave &amp; Culturals registration and schedules for{' '}
+                    <strong>{EVENT_DATES}</strong> will be updated soon (<strong>₹250 for Civilians</strong> · <strong>No registration fee for School Students &amp; NCC Cadets</strong> · School students participate exclusively in Conclave &amp; Culturals). Competition registrations (College NCC SD/SW &amp; Aspirants) are open now:
                   </p>
                   <div className="flex flex-wrap justify-center gap-2 pt-1">
                     <button
@@ -719,7 +719,7 @@ export const RegistrationModal: React.FC<RegistrationModalProps> = ({
                               ? 'Company / Organization Name *'
                               : isWarfare || isNccCadet
                                 ? 'NCC Unit / Battalion & College *'
-                                : 'College / School / Institution *'}
+                                : 'College / University / Institution *'}
                           </label>
                           <input
                             type="text"

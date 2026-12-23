@@ -235,7 +235,7 @@ export const EventDetailPage: React.FC<EventDetailPageProps> = ({
                         </div>
                         <div className="grid sm:grid-cols-2 gap-3 text-sm font-bold text-[#252525]">
                           <div className="p-3 rounded-xl bg-[#ffffff] border border-[#252525]/10">
-                            Team Strength: 12 + 1 (12 Cadets + 1 Squad Commander)
+                            Team Strength: 9 + 1 or 12 + 1 (includes 1 Squad Commander)
                           </div>
                           <div className="p-3 rounded-xl bg-[#ffffff] border border-[#252525]/10">
                             Attire: Proper Complete NCC Uniform
@@ -340,24 +340,37 @@ export const EventDetailPage: React.FC<EventDetailPageProps> = ({
                 {activeTab === 'schedule' && (
                   <div className="space-y-4 animate-page-enter">
                     <h2 className="text-lg font-black">Event Dates &amp; Audience</h2>
-                    <div className="grid sm:grid-cols-2 gap-4">
+                    {spec.id === 'sessions' ? (
+                      <div className="grid sm:grid-cols-2 gap-4">
+                        <div className="rounded-2xl border border-[#252525]/15 p-4 space-y-1">
+                          <div className="text-xs font-extrabold uppercase text-[#cc332e]">
+                            Feb 9 &amp; 10, 2027
+                          </div>
+                          <div className="text-sm font-bold">
+                            For NCC SD &amp; SW Cadets and General Audience (Civilians: ₹250 for Defence Conclave)
+                          </div>
+                        </div>
+                        <div className="rounded-2xl border border-[#252525]/15 p-4 space-y-1">
+                          <div className="text-xs font-extrabold uppercase text-[#cc332e]">
+                            Feb 11, 2027
+                          </div>
+                          <div className="text-sm font-bold">
+                            Only for School JD &amp; JW and School Students — Defence Conclave &amp; Culturals only (No registration fee for school students)
+                          </div>
+                        </div>
+                      </div>
+                    ) : (
                       <div className="rounded-2xl border border-[#252525]/15 p-4 space-y-1">
                         <div className="text-xs font-extrabold uppercase text-[#cc332e]">
                           Feb 9 &amp; 10, 2027
                         </div>
                         <div className="text-sm font-bold">
-                          For NCC SD &amp; SW Cadets and General Audience (Civilians: ₹250 for Defence Conclave)
+                          {spec.id === 'triquest'
+                            ? 'Open to College NCC SD & SW Cadets and College Defence Aspirants only (No competitions for school students).'
+                            : 'Open to College NCC SD & SW Cadets only (No competitions for school students).'}
                         </div>
                       </div>
-                      <div className="rounded-2xl border border-[#252525]/15 p-4 space-y-1">
-                        <div className="text-xs font-extrabold uppercase text-[#cc332e]">
-                          Feb 11, 2027
-                        </div>
-                        <div className="text-sm font-bold">
-                          Only for School JD &amp; JW and School Students (No registration fee for school students)
-                        </div>
-                      </div>
-                    </div>
+                    )}
                     <div className="rounded-2xl bg-[#252525] text-[#ffffff] p-4 flex items-center gap-3 text-sm font-bold">
                       <Calendar className="w-4 h-4 text-[#cc332e] shrink-0" />
                       <span>Venue: Ramanandha Adigalar Auditorium, Kumaraguru Institutions</span>
