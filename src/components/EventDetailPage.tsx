@@ -347,7 +347,7 @@ export const EventDetailPage: React.FC<EventDetailPageProps> = ({
                             Feb 9 &amp; 10, 2027
                           </div>
                           <div className="text-sm font-bold">
-                            For NCC SD &amp; SW Cadets and General Audience (Civilians: ₹250 for Defence Conclave)
+                            For Working Professionals (₹500), Civilians (₹250), and NCC SD &amp; SW Cadets (Free)
                           </div>
                         </div>
                         <div className="rounded-2xl border border-[#252525]/15 p-4 space-y-1">

@@ -6,7 +6,11 @@ export type RegistrationTrack =
   | 'warfare-fitness'
   | 'sponsor';
 
-export type ParticipantType = 'ncc-cadet' | 'common';
+export type ParticipantType =
+  | 'ncc-cadet'
+  | 'common'
+  | 'working-professional'
+  | 'school-student';
 
 export type RegistrationStatus = 'Pending' | 'Approved' | 'Waitlisted' | 'Rejected';
 

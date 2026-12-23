@@ -16,7 +16,13 @@ import {
   RefreshCw,
   Search,
 } from 'lucide-react';
-import { calculateRegistrationFee, DceRoute, formatFee } from '../data/dceData';
+import {
+  calculateRegistrationFee,
+  DceRoute,
+  formatFee,
+  formatParticipantTypeLabel,
+  normalizeParticipantType,
+} from '../data/dceData';
 import { auth, db, googleProvider } from '../lib/firebase';
 import {
   ParticipantType,
@@ -55,8 +61,7 @@ function parseRecordData(
   cleanNotes: string;
 } {
   let rawNotes = String(rawData.notes || '');
-  let participantType: ParticipantType =
-    rawData.participantType === 'common' ? 'common' : 'ncc-cadet';
+  let participantType: ParticipantType = normalizeParticipantType(rawData.participantType);
   let regimentNumber = String(rawData.regimentNumber || '').trim();
   let feeAmount =
     typeof rawData.feeAmount === 'number'
@@ -79,7 +84,7 @@ function parseRecordData(
       const key = pair.slice(0, idx).trim().toLowerCase();
       const val = pair.slice(idx + 1).trim();
       if (key === 'participant') {
-        participantType = val.toLowerCase().includes('common') ? 'common' : 'ncc-cadet';
+        participantType = normalizeParticipantType(val);
       } else if (key === 'regiment no' && !regimentNumber) {
         regimentNumber = val;
       } else if (key === 'fee') {
@@ -127,9 +132,7 @@ function toExcelRow(item: RegistrationRecord) {
     'Participant Category':
       item.track === 'sponsor'
         ? 'Sponsor / Exhibitor'
-        : item.participantType === 'ncc-cadet'
-          ? 'NCC Cadet'
-          : 'Common Person',
+        : formatParticipantTypeLabel(item.participantType),
     'Full Name': item.fullName,
     Email: item.email,
     Phone: item.phone,
@@ -468,9 +471,7 @@ export const RegistrationsExcelPage: React.FC<RegistrationsExcelPageProps> = ({
                         <td className="py-2.5 px-3 whitespace-nowrap">
                           {item.track === 'sponsor'
                             ? 'Partner/Stall'
-                            : item.participantType === 'ncc-cadet'
-                              ? 'NCC Cadet'
-                              : 'Common'}
+                            : formatParticipantTypeLabel(item.participantType)}
                         </td>
                         <td className="py-2.5 px-3 font-mono whitespace-nowrap">
                           {item.regimentNumber}

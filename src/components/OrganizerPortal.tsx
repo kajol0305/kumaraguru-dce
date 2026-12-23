@@ -20,7 +20,12 @@ import {
   Trash2,
   X,
 } from 'lucide-react';
-import { calculateRegistrationFee, formatFee } from '../data/dceData';
+import {
+  calculateRegistrationFee,
+  formatFee,
+  formatParticipantTypeLabel,
+  normalizeParticipantType,
+} from '../data/dceData';
 import { auth, db, googleProvider } from '../lib/firebase';
 import {
   ParticipantType,
@@ -76,8 +81,7 @@ function parseEncodedMetadata(
   cleanNotes: string;
 } {
   let rawNotes = String(rawData.notes || '');
-  let participantType: ParticipantType =
-    rawData.participantType === 'common' ? 'common' : 'ncc-cadet';
+  let participantType: ParticipantType = normalizeParticipantType(rawData.participantType);
   let regimentNumber = String(rawData.regimentNumber || '').trim();
   let feeAmount =
     typeof rawData.feeAmount === 'number'
@@ -100,7 +104,7 @@ function parseEncodedMetadata(
       const key = pair.slice(0, idx).trim().toLowerCase();
       const val = pair.slice(idx + 1).trim();
       if (key === 'participant') {
-        participantType = val.toLowerCase().includes('common') ? 'common' : 'ncc-cadet';
+        participantType = normalizeParticipantType(val);
       } else if (key === 'regiment no' && !regimentNumber) {
         regimentNumber = val;
       } else if (key === 'fee') {
@@ -290,9 +294,7 @@ export const OrganizerPortal: React.FC<OrganizerPortalProps> = ({ isOpen, onClos
         TRACK_NAMES[item.track] || item.track,
         item.track === 'sponsor'
           ? 'Partner'
-          : item.participantType === 'ncc-cadet'
-            ? 'NCC Cadet'
-            : 'Common Person',
+          : formatParticipantTypeLabel(item.participantType),
         item.regimentNumber,
         item.nccWing,
         item.nccRank,
@@ -584,7 +586,7 @@ export const OrganizerPortal: React.FC<OrganizerPortalProps> = ({ isOpen, onClos
                             </div>
                             {item.track !== 'sponsor' && (
                               <div className="text-[11px] text-[#252525]/65 mt-0.5">
-                                {item.participantType === 'ncc-cadet' ? 'NCC Cadet' : 'Common Person'}
+                                {formatParticipantTypeLabel(item.participantType)}
                                 {item.nccRank ? ` · ${item.nccRank}` : ''}
                                 {item.nccWing ? ` · ${item.nccWing}` : ''}
                               </div>

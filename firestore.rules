@@ -16,7 +16,7 @@ service cloud.firestore {
     //   - uid: string (required, immutable, 1..128 chars, must equal request.auth.uid on create) - Firebase Auth UID of registrant
     //   - qrPayload: string (required, immutable, 10..600 chars) - QR verification payload for pass/entry
     //   - track: string (required, immutable, enum: 'triquest' | 'warfare-ot' | 'warfare-drill' | 'warfare-fitness' | 'visitor' | 'sponsor')
-    //   - participantType: string (required, immutable, enum: 'ncc-cadet' | 'common')
+    //   - participantType: string (required, immutable, enum: 'ncc-cadet' | 'common' | 'working-professional' | 'school-student')
     //   - regimentNumber: string (required, immutable, 0..60 chars) - NCC regimental number (empty or N/A if not applicable)
     //   - feeAmount: int (required, immutable, 0..100000) - registration fee in INR
     //   - fullName: string (required, immutable, 1..120 chars) - participant / team lead / contact name
@@ -46,7 +46,7 @@ service cloud.firestore {
     //   - phone: string (required, 0..30 chars)
     //   - organization: string (required, 0..160 chars)
     //   - departmentYear: string (required, 0..100 chars)
-    //   - participantType: string (required, enum: 'ncc-cadet' | 'common')
+    //   - participantType: string (required, enum: 'ncc-cadet' | 'common' | 'working-professional' | 'school-student')
     //   - regimentNumber: string (required, 0..60 chars)
     //   - nccWing: string (required, 0..40 chars)
     //   - nccRank: string (required, 0..40 chars)
@@ -169,7 +169,7 @@ service cloud.firestore {
         data.track is string &&
         data.track in ['triquest', 'warfare-ot', 'warfare-drill', 'warfare-fitness', 'visitor', 'sponsor'] &&
         data.participantType is string &&
-        data.participantType in ['ncc-cadet', 'common'] &&
+        data.participantType in ['ncc-cadet', 'common', 'working-professional', 'school-student'] &&
         validStringLength(data.regimentNumber, 0, 60) &&
         data.feeAmount is int &&
         data.feeAmount >= 0 &&
@@ -250,7 +250,7 @@ service cloud.firestore {
         validStringLength(data.organization, 0, 160) &&
         validStringLength(data.departmentYear, 0, 100) &&
         data.participantType is string &&
-        data.participantType in ['ncc-cadet', 'common'] &&
+        data.participantType in ['ncc-cadet', 'common', 'working-professional', 'school-student'] &&
         validStringLength(data.regimentNumber, 0, 60) &&
         validStringLength(data.nccWing, 0, 40) &&
         validStringLength(data.nccRank, 0, 40) &&

@@ -28,9 +28,11 @@ import {
   DceRoute,
   EVENT_DATES,
   formatFee,
+  formatParticipantTypeLabel,
   getRanksForWing,
   NCC_WINGS,
   normalizeNccWing,
+  normalizeParticipantType,
   normalizeRankForWing,
 } from '../data/dceData';
 import { auth, db, googleProvider } from '../lib/firebase';
@@ -99,7 +101,7 @@ export const ProfileDashboardPage: React.FC<ProfileDashboardPageProps> = ({
         setPhone(p.phone || '');
         setOrganization(p.organization || '');
         setDepartmentYear(p.departmentYear || '');
-        setParticipantType(p.participantType === 'common' ? 'common' : 'ncc-cadet');
+        setParticipantType(normalizeParticipantType(p.participantType));
         setRegimentNumber(p.regimentNumber || '');
         setNccWing(normWing);
         setNccRank(normalizeRankForWing(normWing, p.nccRank));
@@ -111,7 +113,7 @@ export const ProfileDashboardPage: React.FC<ProfileDashboardPageProps> = ({
           setPhone(p.phone || '');
           setOrganization(p.organization || '');
           setDepartmentYear(p.departmentYear || '');
-          setParticipantType(p.participantType === 'common' ? 'common' : 'ncc-cadet');
+          setParticipantType(normalizeParticipantType(p.participantType));
           setRegimentNumber(p.regimentNumber || '');
           setNccWing(normWing);
           setNccRank(normalizeRankForWing(normWing, p.nccRank));
@@ -128,8 +130,7 @@ export const ProfileDashboardPage: React.FC<ProfileDashboardPageProps> = ({
       const remoteRegs: RegistrationRecord[] = snap.docs.map((d) => {
         const data = d.data() as Record<string, unknown>;
         const track = (data.track as RegistrationTrack) || 'triquest';
-        const pType: ParticipantType =
-          data.participantType === 'common' ? 'common' : 'ncc-cadet';
+        const pType: ParticipantType = normalizeParticipantType(data.participantType);
         return {
           id: d.id,
           uid: String(data.uid || currentUser.uid),
@@ -359,29 +360,28 @@ export const ProfileDashboardPage: React.FC<ProfileDashboardPageProps> = ({
                   Participant / Cadet Profile Info
                 </div>
 
-                <div className="inline-flex rounded-full bg-[#252525]/10 p-1 gap-1">
-                  <button
-                    type="button"
-                    onClick={() => setParticipantType('ncc-cadet')}
-                    className={`px-3.5 py-1 rounded-full text-xs font-bold transition-colors ${
-                      participantType === 'ncc-cadet'
-                        ? 'bg-[#cc332e] text-[#ffffff]'
-                        : 'text-[#252525]/70'
-                    }`}
-                  >
-                    NCC Cadet
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => setParticipantType('common')}
-                    className={`px-3.5 py-1 rounded-full text-xs font-bold transition-colors ${
-                      participantType === 'common'
-                        ? 'bg-[#cc332e] text-[#ffffff]'
-                        : 'text-[#252525]/70'
-                    }`}
-                  >
-                    Common Person
-                  </button>
+                <div className="flex flex-wrap rounded-2xl bg-[#252525]/10 p-1 gap-1">
+                  {(
+                    [
+                      'ncc-cadet',
+                      'common',
+                      'working-professional',
+                      'school-student',
+                    ] as ParticipantType[]
+                  ).map((pType) => (
+                    <button
+                      key={pType}
+                      type="button"
+                      onClick={() => setParticipantType(pType)}
+                      className={`px-3 py-1 rounded-full text-xs font-bold transition-colors ${
+                        participantType === pType
+                          ? 'bg-[#cc332e] text-[#ffffff]'
+                          : 'text-[#252525]/70'
+                      }`}
+                    >
+                      {formatParticipantTypeLabel(pType)}
+                    </button>
+                  ))}
                 </div>
 
                 <div>

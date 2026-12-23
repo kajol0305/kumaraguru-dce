@@ -54,7 +54,7 @@ const TRACK_LABELS: Record<RegistrationTrack, string> = {
   'warfare-ot': 'Warfare: OT (₹200)',
   'warfare-fitness': 'Warfare: Fitness Challenge (₹250)',
   triquest: 'TriQuest · Max 50 Entries (₹500)',
-  visitor: 'Defence Conclave (Will update soon)',
+  visitor: 'Defence Conclave (₹0–₹500)',
   sponsor: 'Sponsor / Stall Exhibitor',
 };
 
@@ -105,6 +105,7 @@ export const RegistrationModal: React.FC<RegistrationModalProps> = ({
     referenceId: string;
     fullName: string;
     track: RegistrationTrack;
+    feeAmount: number;
     feeLabel: string;
     regimentNumber: string;
     organization: string;
@@ -166,9 +167,14 @@ export const RegistrationModal: React.FC<RegistrationModalProps> = ({
   const isWarfare =
     track === 'warfare-drill' || track === 'warfare-ot' || track === 'warfare-fitness';
   const isSponsor = track === 'sponsor';
-  const isSessionsSoon = track === 'visitor';
+  const isConclave = track === 'visitor';
   const isCompetition = isWarfare || track === 'triquest';
-  const effectiveParticipantType: ParticipantType = isWarfare ? 'ncc-cadet' : participantType;
+  const effectiveParticipantType: ParticipantType = isWarfare
+    ? 'ncc-cadet'
+    : track === 'triquest' &&
+        (participantType === 'working-professional' || participantType === 'school-student')
+      ? 'common'
+      : participantType;
   const isNccCadet = effectiveParticipantType === 'ncc-cadet';
   const feeAmount = calculateRegistrationFee(track, effectiveParticipantType);
   const feeLabel = formatFee(feeAmount, track);
@@ -182,6 +188,11 @@ export const RegistrationModal: React.FC<RegistrationModalProps> = ({
       next === 'warfare-fitness'
     ) {
       setParticipantType('ncc-cadet');
+    } else if (
+      next === 'triquest' &&
+      (participantType === 'working-professional' || participantType === 'school-student')
+    ) {
+      setParticipantType('common');
     }
     setSavedRef(null);
     setErrorMsg(null);
@@ -201,7 +212,7 @@ export const RegistrationModal: React.FC<RegistrationModalProps> = ({
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (isSessionsSoon || !authUser) return;
+    if (!authUser) return;
     setSubmitting(true);
     setErrorMsg(null);
 
@@ -220,11 +231,13 @@ export const RegistrationModal: React.FC<RegistrationModalProps> = ({
     const trimmedRank = isCompetition && isNccCadet ? nccRank : '';
     const trimmedContingent = track === 'warfare-drill' ? contingentSize.trim() : '';
     const trimmedNotes = notes.trim();
-    const paymentStatus = paymentUrl
-      ? 'Payment Link Provided'
-      : isSponsor
-        ? 'Not Applicable'
-        : 'Payment Link Pending';
+    const paymentStatus = isSponsor
+      ? 'Not Applicable'
+      : feeAmount === 0
+        ? 'Free Pass (No Fee)'
+        : paymentUrl
+          ? 'Payment Link Provided'
+          : 'Payment Link Pending';
     const nowIso = new Date().toISOString();
     const qrPayload = buildRegistrationQrPayload({
       referenceId,
@@ -304,6 +317,7 @@ export const RegistrationModal: React.FC<RegistrationModalProps> = ({
         referenceId,
         fullName: trimmedName,
         track,
+        feeAmount,
         feeLabel,
         regimentNumber: trimmedRegiment,
         organization: trimmedOrg,
@@ -456,151 +470,150 @@ export const RegistrationModal: React.FC<RegistrationModalProps> = ({
                 </div>
               </div>
 
-              {isSessionsSoon ? (
-                <div className="rounded-2xl bg-[#252525] text-[#ffffff] p-7 text-center space-y-4 border-2 border-[#cc332e]">
-                  <Clock className="w-11 h-11 text-[#cc332e] mx-auto" />
-                  <div className="inline-block px-3 py-1 rounded-full bg-[#cc332e] text-[#ffffff] text-[11px] font-extrabold uppercase tracking-widest">
-                    Defence Conclave
-                  </div>
-                  <h4 className="text-2xl font-black">Will update soon</h4>
-                  <p className="text-sm text-white/80 max-w-md mx-auto leading-relaxed">
-                    Defence Conclave &amp; Culturals registration and schedules for{' '}
-                    <strong>{EVENT_DATES}</strong> will be updated soon (<strong>₹250 for Civilians</strong> · <strong>No registration fee for School Students &amp; NCC Cadets</strong> · School students participate exclusively in Conclave &amp; Culturals). Competition registrations (College NCC SD/SW &amp; Aspirants) are open now:
-                  </p>
-                  <div className="flex flex-wrap justify-center gap-2 pt-1">
-                    <button
-                      type="button"
-                      onClick={() => handleTrackChange('warfare-drill')}
-                      className="px-4 py-2 rounded-full bg-[#cc332e] hover:bg-[#b52b27] text-[#ffffff] text-xs font-extrabold transition-colors"
-                    >
-                      Warfare: Drill (₹450)
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => handleTrackChange('warfare-ot')}
-                      className="px-4 py-2 rounded-full bg-white/10 hover:bg-white/20 text-[#ffffff] text-xs font-extrabold transition-colors"
-                    >
-                      Warfare: OT (₹200)
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => handleTrackChange('triquest')}
-                      className="px-4 py-2 rounded-full bg-white/10 hover:bg-white/20 text-[#ffffff] text-xs font-extrabold transition-colors"
-                    >
-                      TriQuest (₹500)
-                    </button>
-                  </div>
+              {isConclave && !savedRef && (
+                <div className="rounded-2xl bg-[#252525]/[0.04] border border-[#252525]/15 px-4 py-3 flex items-start gap-2.5 text-xs text-[#252525]/85">
+                  <Clock className="w-4 h-4 text-[#cc332e] shrink-0 mt-0.5" />
+                  <span>
+                    <strong>Defence Conclave &amp; Culturals ({EVENT_DATES}):</strong> Registration is open now for <strong>Working Professionals (₹500)</strong>, <strong>Civilians (₹250)</strong>, <strong>NCC Cadets (Free)</strong>, and <strong>School Students (Feb 11 · Free)</strong>. Speaker lineup will update soon.
+                  </span>
                 </div>
-              ) : (
-                <>
-                  {!isSponsor && !savedRef && (
-                    <div className="rounded-2xl bg-[#252525] text-[#ffffff] p-4 space-y-3">
-                      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                        <div>
-                          <div className="text-[10px] font-bold uppercase tracking-widest text-white/60">
-                            Participant Category
+              )}
+
+              {!isSponsor && !savedRef && (
+                <div className="rounded-2xl bg-[#252525] text-[#ffffff] p-4 space-y-3">
+                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <div>
+                      <div className="text-[10px] font-bold uppercase tracking-widest text-white/60">
+                        Participant Category
+                      </div>
+                      {isWarfare ? (
+                        <div className="text-xs font-bold text-white/90 mt-1 space-y-1">
+                          <div>
+                            NCC Cadets Only (Regiment Number, Unit, Wing &amp; Rank Required)
                           </div>
-                          {isWarfare ? (
-                            <div className="text-xs font-bold text-white/90 mt-1 space-y-1">
-                              <div>
-                                NCC Cadets Only (Regiment Number, Unit, Wing &amp; Rank Required)
-                              </div>
-                              {track === 'warfare-drill' && (
-                                <div className="inline-block px-2.5 py-1 rounded-lg bg-[#cc332e]/25 border border-[#cc332e]/50 text-[#ffffff] text-[11px]">
-                                  Note: Only 1 person (Contingent Commander) needs to register per contingent.
-                                </div>
-                              )}
-                            </div>
-                          ) : (
-                            <div className="mt-1.5 inline-flex rounded-full bg-white/10 p-1 gap-1">
-                              <button
-                                type="button"
-                                onClick={() => setParticipantType('ncc-cadet')}
-                                className={`px-3.5 py-1 rounded-full text-xs font-bold transition-colors ${
-                                  isNccCadet
-                                    ? 'bg-[#cc332e] text-[#ffffff]'
-                                    : 'text-white/75 hover:text-white'
-                                }`}
-                              >
-                                NCC Cadet
-                              </button>
-                              <button
-                                type="button"
-                                onClick={() => setParticipantType('common')}
-                                className={`px-3.5 py-1 rounded-full text-xs font-bold transition-colors ${
-                                  !isNccCadet
-                                    ? 'bg-[#cc332e] text-[#ffffff]'
-                                    : 'text-white/75 hover:text-white'
-                                }`}
-                              >
-                                Common Person
-                              </button>
+                          {track === 'warfare-drill' && (
+                            <div className="inline-block px-2.5 py-1 rounded-lg bg-[#cc332e]/25 border border-[#cc332e]/50 text-[#ffffff] text-[11px]">
+                              Note: Only 1 person (Contingent Commander) needs to register per contingent.
                             </div>
                           )}
                         </div>
-
-                        <div className="sm:text-right">
-                          <div className="text-[10px] font-bold uppercase tracking-widest text-white/60">
-                            Registration Fee
-                          </div>
-                          <div className="text-2xl font-black text-[#cc332e]">{feeLabel}</div>
+                      ) : isConclave ? (
+                        <div className="mt-1.5 flex flex-wrap gap-1.5">
+                          {(
+                            [
+                              { id: 'working-professional', label: 'Working Professional (₹500)' },
+                              { id: 'common', label: 'Civilian / College (₹250)' },
+                              { id: 'ncc-cadet', label: 'NCC Cadet (Free)' },
+                              { id: 'school-student', label: 'School Student · Feb 11 (Free)' },
+                            ] as const
+                          ).map((cat) => (
+                            <button
+                              key={cat.id}
+                              type="button"
+                              onClick={() => setParticipantType(cat.id)}
+                              className={`px-3 py-1 rounded-full text-xs font-bold transition-colors ${
+                                effectiveParticipantType === cat.id
+                                  ? 'bg-[#cc332e] text-[#ffffff]'
+                                  : 'bg-white/10 text-white/80 hover:text-white'
+                              }`}
+                            >
+                              {cat.label}
+                            </button>
+                          ))}
                         </div>
-                      </div>
-
-                      <div className="pt-2.5 border-t border-white/10 flex items-start gap-2.5 text-xs text-white/80">
-                        <CreditCard className="w-4 h-4 text-[#cc332e] shrink-0 mt-0.5" />
-                        <span>
-                          <strong className="text-[#ffffff]">QR Pass &amp; Fee Payment:</strong> Submit this registration form first. Your unique Entry QR Pass and official payment button will appear immediately after registering.
-                        </span>
-                      </div>
-                    </div>
-                  )}
-
-                  {errorMsg && (
-                    <div className="rounded-2xl bg-[#cc332e]/10 border border-[#cc332e]/30 p-4 flex items-start gap-3 text-xs sm:text-sm text-[#cc332e] font-medium">
-                      <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" />
-                      <span>{errorMsg}</span>
-                    </div>
-                  )}
-
-                  {savedRef ? (
-                    <div className="space-y-4">
-                      <div className="rounded-2xl bg-[#252525]/[0.04] border border-[#252525]/15 p-4 flex items-center gap-3">
-                        <CheckCircle2 className="w-7 h-7 text-[#cc332e] shrink-0" />
-                        <div>
-                          <div className="text-sm font-black text-[#252525]">
-                            Registration Confirmed &amp; QR Saved to Profile Dashboard
-                          </div>
-                          <div className="text-xs text-[#252525]/70">
-                            Present this QR Pass at check-in. You can access it anytime from your Profile Dashboard.
-                          </div>
-                        </div>
-                      </div>
-
-                      <QrPassCard
-                        referenceId={savedRef.referenceId}
-                        fullName={savedRef.fullName}
-                        track={savedRef.track}
-                        trackLabel={TRACK_LABELS[savedRef.track] || savedRef.track}
-                        feeLabel={savedRef.feeLabel}
-                        regimentNumber={savedRef.regimentNumber}
-                        organization={savedRef.organization}
-                        qrPayload={savedRef.qrPayload}
-                      />
-
-                      <div className="flex flex-wrap items-center justify-center gap-3 pt-1">
-                        {PAYMENT_LINKS[savedRef.track] && (
-                          <a
-                            href={PAYMENT_LINKS[savedRef.track]}
-                            target="_blank"
-                            rel="noreferrer"
-                            className="inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-[#cc332e] hover:bg-[#b52b27] text-[#ffffff] text-xs font-extrabold transition-colors"
+                      ) : (
+                        <div className="mt-1.5 inline-flex rounded-full bg-white/10 p-1 gap-1">
+                          <button
+                            type="button"
+                            onClick={() => setParticipantType('ncc-cadet')}
+                            className={`px-3.5 py-1 rounded-full text-xs font-bold transition-colors ${
+                              isNccCadet
+                                ? 'bg-[#cc332e] text-[#ffffff]'
+                                : 'text-white/75 hover:text-white'
+                            }`}
                           >
-                            <CreditCard className="w-4 h-4" />
-                            <span>Proceed to Payment ({savedRef.feeLabel})</span>
-                            <ExternalLink className="w-3.5 h-3.5" />
-                          </a>
-                        )}
+                            NCC Cadet
+                          </button>
+                          <button
+                            type="button"
+                            onClick={() => setParticipantType('common')}
+                            className={`px-3.5 py-1 rounded-full text-xs font-bold transition-colors ${
+                              !isNccCadet
+                                ? 'bg-[#cc332e] text-[#ffffff]'
+                                : 'text-white/75 hover:text-white'
+                            }`}
+                          >
+                            Common Person
+                          </button>
+                        </div>
+                      )}
+                    </div>
+
+                    <div className="sm:text-right shrink-0">
+                      <div className="text-[10px] font-bold uppercase tracking-widest text-white/60">
+                        Registration Fee
+                      </div>
+                      <div className="text-2xl font-black text-[#cc332e]">{feeLabel}</div>
+                    </div>
+                  </div>
+
+                  <div className="pt-2.5 border-t border-white/10 flex items-start gap-2.5 text-xs text-white/80">
+                    <CreditCard className="w-4 h-4 text-[#cc332e] shrink-0 mt-0.5" />
+                    <span>
+                      <strong className="text-[#ffffff]">QR Pass &amp; Fee Payment:</strong>{' '}
+                      {feeAmount > 0
+                        ? 'Submit this registration form first. Your unique Entry QR Pass and official payment button will appear immediately after registering.'
+                        : 'Submit this registration form to generate your free Entry QR Pass immediately.'}
+                    </span>
+                  </div>
+                </div>
+              )}
+
+              {errorMsg && (
+                <div className="rounded-2xl bg-[#cc332e]/10 border border-[#cc332e]/30 p-4 flex items-start gap-3 text-xs sm:text-sm text-[#cc332e] font-medium">
+                  <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" />
+                  <span>{errorMsg}</span>
+                </div>
+              )}
+
+              {savedRef ? (
+                <div className="space-y-4">
+                  <div className="rounded-2xl bg-[#252525]/[0.04] border border-[#252525]/15 p-4 flex items-center gap-3">
+                    <CheckCircle2 className="w-7 h-7 text-[#cc332e] shrink-0" />
+                    <div>
+                      <div className="text-sm font-black text-[#252525]">
+                        Registration Confirmed &amp; QR Saved to Profile Dashboard
+                      </div>
+                      <div className="text-xs text-[#252525]/70">
+                        Present this QR Pass at check-in. You can access it anytime from your Profile Dashboard.
+                      </div>
+                    </div>
+                  </div>
+
+                  <QrPassCard
+                    referenceId={savedRef.referenceId}
+                    fullName={savedRef.fullName}
+                    track={savedRef.track}
+                    trackLabel={TRACK_LABELS[savedRef.track] || savedRef.track}
+                    feeLabel={savedRef.feeLabel}
+                    regimentNumber={savedRef.regimentNumber}
+                    organization={savedRef.organization}
+                    qrPayload={savedRef.qrPayload}
+                  />
+
+                  <div className="flex flex-wrap items-center justify-center gap-3 pt-1">
+                    {PAYMENT_LINKS[savedRef.track] && savedRef.feeAmount > 0 && (
+                      <a
+                        href={PAYMENT_LINKS[savedRef.track]}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-[#cc332e] hover:bg-[#b52b27] text-[#ffffff] text-xs font-extrabold transition-colors"
+                      >
+                        <CreditCard className="w-4 h-4" />
+                        <span>Proceed to Payment ({savedRef.feeLabel})</span>
+                        <ExternalLink className="w-3.5 h-3.5" />
+                      </a>
+                    )}
                         {onOpenProfile && (
                           <button
                             type="button"
@@ -715,11 +728,13 @@ export const RegistrationModal: React.FC<RegistrationModalProps> = ({
                       <div className="grid sm:grid-cols-2 gap-4">
                         <div>
                           <label className="block text-xs font-bold text-[#252525] mb-1">
-                            {isSponsor
+                            {isSponsor || effectiveParticipantType === 'working-professional'
                               ? 'Company / Organization Name *'
-                              : isWarfare || isNccCadet
-                                ? 'NCC Unit / Battalion & College *'
-                                : 'College / University / Institution *'}
+                              : effectiveParticipantType === 'school-student'
+                                ? 'School Name *'
+                                : isWarfare || isNccCadet
+                                  ? 'NCC Unit / Battalion & College *'
+                                  : 'College / University / Institution *'}
                           </label>
                           <input
                             type="text"
@@ -730,9 +745,13 @@ export const RegistrationModal: React.FC<RegistrationModalProps> = ({
                             placeholder={
                               isSponsor
                                 ? 'e.g. SSB Coaching Academy / Defence Start-up'
-                                : isWarfare || isNccCadet
-                                  ? 'e.g. 4 TN BN NCC · KCT'
-                                  : 'e.g. Kumaraguru College of Technology'
+                                : effectiveParticipantType === 'working-professional'
+                                  ? 'e.g. L&T Defence / Infosys / DRDO'
+                                  : effectiveParticipantType === 'school-student'
+                                    ? 'e.g. Kumaraguru Academy / Kendriya Vidyalaya'
+                                    : isWarfare || isNccCadet
+                                      ? 'e.g. 4 TN BN NCC · KCT'
+                                      : 'e.g. Kumaraguru College of Technology'
                             }
                             className="w-full px-3.5 py-2.5 rounded-xl border border-[#252525]/20 text-sm focus:outline-none focus:ring-2 focus:ring-[#cc332e]"
                           />
@@ -741,7 +760,11 @@ export const RegistrationModal: React.FC<RegistrationModalProps> = ({
                         {!isSponsor && (
                           <div>
                             <label className="block text-xs font-bold text-[#252525] mb-1">
-                              Degree / Department &amp; Year of Study *
+                              {effectiveParticipantType === 'working-professional'
+                                ? 'Designation / Role & Experience *'
+                                : effectiveParticipantType === 'school-student'
+                                  ? 'Class / Standard (or JD / JW Unit) *'
+                                  : 'Degree / Department & Year of Study *'}
                             </label>
                             <input
                               type="text"
@@ -749,7 +772,13 @@ export const RegistrationModal: React.FC<RegistrationModalProps> = ({
                               maxLength={100}
                               value={departmentYear}
                               onChange={(e) => setDepartmentYear(e.target.value)}
-                              placeholder="e.g. B.E. Mechanical · 2nd Year"
+                              placeholder={
+                                effectiveParticipantType === 'working-professional'
+                                  ? 'e.g. Senior Systems Engineer · 4 Years'
+                                  : effectiveParticipantType === 'school-student'
+                                    ? 'e.g. Class 11 · School Student'
+                                    : 'e.g. B.E. Mechanical · 2nd Year'
+                              }
                               className="w-full px-3.5 py-2.5 rounded-xl border border-[#252525]/20 text-sm focus:outline-none focus:ring-2 focus:ring-[#cc332e]"
                             />
                           </div>
@@ -771,7 +800,7 @@ export const RegistrationModal: React.FC<RegistrationModalProps> = ({
                               placeholder={
                                 isNccCadet
                                   ? 'e.g. TN20SDA123456'
-                                  : 'Leave blank if Common Person'
+                                  : 'Leave blank if not an NCC Cadet'
                               }
                               className="w-full px-3.5 py-2.5 rounded-xl border border-[#252525]/20 text-sm font-mono focus:outline-none focus:ring-2 focus:ring-[#cc332e]"
                             />
@@ -926,8 +955,6 @@ export const RegistrationModal: React.FC<RegistrationModalProps> = ({
                       </div>
                     </form>
                   )}
-                </>
-              )}
             </>
           )}
         </div>

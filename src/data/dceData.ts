@@ -57,6 +57,7 @@ export const DCE_CONTACTS = {
 export const OFFICIAL_PAYMENT_URL = 'https://events.kumaraguru.in/pay/defence-career-expo';
 
 export const PAYMENT_LINKS: Partial<Record<RegistrationTrack, string>> = {
+  visitor: OFFICIAL_PAYMENT_URL,
   'warfare-drill': OFFICIAL_PAYMENT_URL,
   'warfare-ot': OFFICIAL_PAYMENT_URL,
   'warfare-fitness': OFFICIAL_PAYMENT_URL,
@@ -508,11 +509,11 @@ export const EVENT_PAGES: EventPageSpec[] = [
     id: 'sessions',
     route: '/events/sessions',
     category: 'Event',
-    comingSoon: true,
+    comingSoon: false,
     title: 'Defence Conclave',
-    subtitle: 'Will update soon · Feb 9, 10 & 11, 2027',
-    audience: 'NCC Cadets · General Audience · School Students',
-    feeSummary: 'Civilians ₹250 · School & NCC Free',
+    subtitle: 'Registration Open · Speaker Schedule Will Update Soon · Feb 9, 10 & 11, 2027',
+    audience: 'Working Professionals · Civilians · NCC Cadets · School Students',
+    feeSummary: 'Working Prof. ₹500 · Civilians ₹250 · School & NCC Free',
     image: '/assets/DSC01575.jpg',
     overviewDesc:
       'Direct interaction with senior military officers from the Indian Army, Navy, Air Force, Coast Guard & Paramilitary Forces — plus Cultural Performances across all 3 days.',
@@ -520,26 +521,31 @@ export const EVENT_PAGES: EventPageSpec[] = [
     highlights: [
       'Direct interaction with senior military officers from Army, Navy, Air Force, Coast Guard & Paramilitary Forces',
       'Cultural Performances across all 3 Expo Days (Feb 9, 10 & 11) — performing Regiment / Military Unit will be revealed soon',
-      'Feb 9 & 10, 2027: For NCC SD & SW Cadets and General Audience',
-      'Feb 11, 2027: Exclusively for School JD & JW Cadets and School Students (Defence Conclave & Culturals only)',
-      'Full speaker lineup & conclave schedule: Will update soon',
+      'Feb 9 & 10, 2027: For Working Professionals (₹500), Civilians (₹250), and NCC SD & SW Cadets (Free)',
+      'Feb 11, 2027: Exclusively for School JD & JW Cadets and School Students (Defence Conclave & Culturals only — Free)',
+      'Full speaker lineup & conclave timings: Will update soon',
     ],
     details: [
       {
         heading: 'Defence Conclave & Culturals Schedule',
         points: [
-          'Will update soon — full speaker lineup and session timings for Feb 9, 10 & 11, 2027 will be announced shortly.',
+          'Registration is open now — full speaker lineup and session timings for Feb 9, 10 & 11, 2027 will be updated shortly.',
           'Culturals across all 3 Days: Live cultural showcases (regimental/military unit performer reveal coming soon!).',
-          'Feb 9 & 10, 2027: Open to NCC SD & SW Cadets and General Audience (Civilians: ₹250).',
+          'Feb 9 & 10, 2027: Open to Working Professionals (₹500), Civilians / General Audience (₹250), and NCC SD & SW Cadets (Free).',
           'Feb 11, 2027: Exclusively for School JD & JW Cadets and School Students — Defence Conclave & Culturals only (No registration fee; no competitions for school students).',
         ],
       },
     ],
     feeBreakdown: [
       {
+        label: 'Working Professionals (Feb 9 & 10)',
+        fee: '₹500',
+        note: 'Applies to working professionals attending Defence Conclave & Culturals.',
+      },
+      {
         label: 'Civilians (General Audience)',
         fee: '₹250',
-        note: 'Applies to civilian participants attending Defence Conclave sessions.',
+        note: 'Applies to civilian & non-NCC college participants attending Defence Conclave sessions.',
       },
       {
         label: 'School Students (Feb 11 · Conclave & Culturals)',
@@ -549,7 +555,7 @@ export const EVENT_PAGES: EventPageSpec[] = [
       {
         label: 'NCC Cadets (SD & SW)',
         fee: 'FREE (₹0)',
-        note: 'Valid NCC Regiment Number required once registration opens.',
+        note: 'Valid NCC Regiment Number required during registration.',
       },
     ],
   },
@@ -700,13 +706,43 @@ export const EVENT_PAGES: EventPageSpec[] = [
   },
 ];
 
+export function normalizeParticipantType(raw: unknown): ParticipantType {
+  const val = String(raw || '').toLowerCase().trim();
+  if (val === 'working-professional' || val.includes('working') || val.includes('professional')) {
+    return 'working-professional';
+  }
+  if (val === 'school-student' || val.includes('school')) {
+    return 'school-student';
+  }
+  if (val === 'common' || val.includes('common') || val.includes('civilian')) {
+    return 'common';
+  }
+  return 'ncc-cadet';
+}
+
+export function formatParticipantTypeLabel(type: ParticipantType): string {
+  switch (type) {
+    case 'working-professional':
+      return 'Working Professional';
+    case 'school-student':
+      return 'School Student';
+    case 'common':
+      return 'Common Person';
+    case 'ncc-cadet':
+    default:
+      return 'NCC Cadet';
+  }
+}
+
 export function calculateRegistrationFee(
   track: RegistrationTrack,
   participantType: ParticipantType
 ): number {
   switch (track) {
     case 'visitor':
-      return participantType === 'ncc-cadet' ? 0 : 250;
+      if (participantType === 'working-professional') return 500;
+      if (participantType === 'common') return 250;
+      return 0;
     case 'warfare-drill':
       return 450;
     case 'warfare-ot':
