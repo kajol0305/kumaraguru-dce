@@ -41,6 +41,7 @@ const TRACK_NAMES: Record<RegistrationTrack, string> = {
   'warfare-ot': 'Warfare · OT',
   'warfare-fitness': 'Warfare · Fitness',
   triquest: 'TriQuest',
+  quiz: 'Quiz',
   sponsor: 'Sponsor / Stall',
 };
 
@@ -307,6 +308,10 @@ export const RegistrationsExcelPage: React.FC<RegistrationsExcelPageProps> = ({
       records.filter((r) => r.track === 'triquest').map(toExcelRow)
     );
     appendSheet(
+      'Quiz',
+      records.filter((r) => r.track === 'quiz').map(toExcelRow)
+    );
+    appendSheet(
       'Sponsors & Stalls',
       records.filter((r) => r.track === 'sponsor').map(toExcelRow)
     );
@@ -406,6 +411,7 @@ export const RegistrationsExcelPage: React.FC<RegistrationsExcelPageProps> = ({
                     ['warfare-ot', 'Warfare OT'],
                     ['warfare-fitness', 'Fitness'],
                     ['triquest', 'TriQuest'],
+                    ['quiz', 'Quiz'],
                     ['sponsor', 'Sponsors & Stalls'],
                   ] as const
                 ).map(([key, label]) => (

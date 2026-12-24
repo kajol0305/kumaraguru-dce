@@ -96,7 +96,7 @@
 @media (min-width: 1024px) {
   main > header:first-child,
   main > div:first-child > header:first-child,
-  main > :first-child:not(header):not(.hero):not(div:has(> header:first-child)) {
+  main > :first-child:not(header):not(:has(> .hero)):not(div:has(> header:first-child)) {
     padding-top: 4rem;
   }
 }

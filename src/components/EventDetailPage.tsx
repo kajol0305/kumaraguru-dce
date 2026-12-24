@@ -1,11 +1,15 @@
 import React from 'react';
 import { ArrowLeft, Check, Download, ExternalLink } from 'lucide-react';
 import { ContactLeadCard } from './ContactLeadCard';
+import { DeadlineNote } from './DeadlineNote';
 import {
   DCE_CONTACTS,
   DceRoute,
   EVENT_PAGES,
   EventPageSpec,
+  QUIZ_ROUNDS,
+  registerLabel,
+  registrationState,
   RULEBOOK_TRIQUEST,
   TRIQUEST_ENTRY_RULES,
   WARFARE_OBSTACLES,
@@ -39,6 +43,7 @@ const Section: React.FC<{ title: string; children: React.ReactNode }> = ({ title
 export const EventDetailPage: React.FC<EventDetailPageProps> = ({ spec, onNavigate, onOpenModal }) => {
   const isCompetition = spec.category === 'Competition';
   const isConclave = spec.id === 'sessions';
+  const notOpen = registrationState(spec.registerTrack) !== 'open';
 
   return (
     <div key={spec.route}>
@@ -54,9 +59,10 @@ export const EventDetailPage: React.FC<EventDetailPageProps> = ({ spec, onNaviga
             </button>
             <h1 className="text-4xl font-extrabold sm:text-6xl">{spec.title}</h1>
             <p className="mt-4 text-lg text-white/75">{spec.overviewDesc}</p>
-            <button type="button" onClick={() => onOpenModal(spec.registerTrack)} className="btn-red mt-6">
-              {isConclave ? 'Register' : `Register, ${spec.feeSummary}`}
+            <button type="button" disabled={notOpen} onClick={() => onOpenModal(spec.registerTrack)} className="btn-red mt-6 disabled:pointer-events-none disabled:opacity-100">
+              {registerLabel(spec.registerTrack, isConclave ? 'Register' : `Register, ${spec.feeSummary}`)}
             </button>
+            <DeadlineNote track={spec.registerTrack} className="mt-4 text-white/80" />
           </div>
           <img src={spec.image} alt="" className="aspect-[3/2] w-full rounded-2xl object-cover" />
         </div>
@@ -103,6 +109,19 @@ export const EventDetailPage: React.FC<EventDetailPageProps> = ({ spec, onNaviga
             </Section>
           )}
 
+          {spec.id === 'quiz' && (
+            <Section title="Rounds">
+              <ol className="grid gap-3 sm:grid-cols-3">
+                {QUIZ_ROUNDS.map((q) => (
+                  <li key={q.round} className="panel p-5">
+                    <p className="font-semibold text-white/70">{q.round}</p>
+                    <p className="font-display text-4xl font-extrabold text-red">{q.teams}</p>
+                  </li>
+                ))}
+              </ol>
+            </Section>
+          )}
+
           {isCompetition && spec.id !== 'triquest' && (
             <Section title="Rules">
               <Bullets items={spec.details[spec.details.length - 1].points} />
@@ -130,6 +149,7 @@ export const EventDetailPage: React.FC<EventDetailPageProps> = ({ spec, onNaviga
               {isConclave ? '9, 10 and 11 February 2027' : '9 and 10 February 2027'}
             </p>
             <p>Ramanandha Adigalar Auditorium, Kumaraguru Institutions</p>
+            <DeadlineNote track={spec.registerTrack} className="notice mt-4" />
             {!isConclave && spec.id !== 'triquest' && (
               <p className="mt-2 text-white/70">Bring your college or institution ID. NCC cadets also bring their regiment number.</p>
             )}
@@ -147,9 +167,10 @@ export const EventDetailPage: React.FC<EventDetailPageProps> = ({ spec, onNaviga
                 </div>
               ))}
             </dl>
-            <button type="button" onClick={() => onOpenModal(spec.registerTrack)} className="btn-red mt-3 w-full">
-              Register
+            <button type="button" disabled={notOpen} onClick={() => onOpenModal(spec.registerTrack)} className="btn-red mt-3 w-full disabled:pointer-events-none disabled:opacity-100">
+              {registerLabel(spec.registerTrack)}
             </button>
+            <DeadlineNote track={spec.registerTrack} className="mt-3 text-white/75" />
             {spec.rulebookPdfUrl && (
               <>
                 <a href={spec.rulebookPdfUrl} download className="btn-line mt-2 w-full">

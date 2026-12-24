@@ -4,6 +4,7 @@ export type RegistrationTrack =
   | 'warfare-drill'
   | 'warfare-ot'
   | 'warfare-fitness'
+  | 'quiz'
   | 'sponsor';
 
 export type ParticipantType =

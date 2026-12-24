@@ -1,8 +1,9 @@
 import React from 'react';
 import { Download } from 'lucide-react';
-import { DCE_CONTACTS, DceRoute, EVENT_PAGES } from '../data/dceData';
+import { DCE_CONTACTS, DceRoute, EVENT_PAGES, registerLabel, registrationState } from '../data/dceData';
 import { RegistrationTrack } from '../types/registration';
 import { ContactLeadCard } from './ContactLeadCard';
+import { DeadlineNote } from './DeadlineNote';
 
 interface CompetitionsHubPageProps {
   onNavigate: (route: DceRoute, hash?: string) => void;
@@ -14,6 +15,7 @@ const CAPS: Record<string, string> = {
   'warfare-ot': '60 cadets',
   'warfare-fitness': 'Will update soon',
   triquest: '50 entries',
+  quiz: '30 teams',
 };
 
 export const CompetitionsHubPage: React.FC<CompetitionsHubPageProps> = ({ onNavigate, onOpenModal }) => (
@@ -22,9 +24,10 @@ export const CompetitionsHubPage: React.FC<CompetitionsHubPageProps> = ({ onNavi
       <div className="wrap py-14">
         <h1 className="h-page">Competitions</h1>
         <p className="mt-3 max-w-2xl text-lg text-white/75">
-          Three Warfare events for NCC cadets, and TriQuest for cadets and defence aspirants. Places are first come, first
-          served.
+          Three Warfare events and a team quiz for NCC cadets, and TriQuest for cadets and defence aspirants. Places are
+          first come, first served.
         </p>
+        <DeadlineNote track="triquest" className="notice mt-6 w-fit" />
       </div>
       <div className="h-2 bg-red" />
     </header>
@@ -48,9 +51,15 @@ export const CompetitionsHubPage: React.FC<CompetitionsHubPageProps> = ({ onNavi
                 <span className="text-sm text-white/60">slots</span>
               </p>
             </div>
+            <DeadlineNote track={c.registerTrack} className="mt-4 text-white/75" />
             <div className="mt-6 flex flex-wrap gap-3">
-              <button type="button" onClick={() => onOpenModal(c.registerTrack)} className="btn-red btn-sm">
-                Register
+              <button
+                type="button"
+                disabled={registrationState(c.registerTrack) !== 'open'}
+                onClick={() => onOpenModal(c.registerTrack)}
+                className="btn-red btn-sm disabled:pointer-events-none disabled:opacity-100"
+              >
+                {registerLabel(c.registerTrack)}
               </button>
               <button type="button" onClick={() => onNavigate(c.route)} className="btn-line btn-sm">
                 Rules and format

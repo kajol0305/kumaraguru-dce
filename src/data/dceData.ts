@@ -13,11 +13,44 @@ export type DceRoute =
   | '/competitions/warfare-ot'
   | '/competitions/warfare-fitness'
   | '/competitions/triquest'
+  | '/competitions/quiz'
   | '/sponsors'
   | '/exhibitors'
   | '/gallery'
   | '/profile'
   | '/registrations-excel';
+
+/** Events whose registration is not open yet: their buttons read "Stay tuned". Remove one from the list to open it. */
+export const STAY_TUNED_TRACKS: RegistrationTrack[] = ['visitor', 'quiz'];
+
+/** Registration closes by itself at the end of the last date (Indian time). */
+const COMPETITION_DEADLINE = { label: '31 January 2027', endsAt: '2027-01-31T23:59:59+05:30' };
+const CONCLAVE_DEADLINE = { label: '5 February 2027', endsAt: '2027-02-05T23:59:59+05:30' };
+
+export const REGISTRATION_DEADLINES: Partial<Record<RegistrationTrack, { label: string; endsAt: string }>> = {
+  visitor: CONCLAVE_DEADLINE,
+  'warfare-drill': COMPETITION_DEADLINE,
+  'warfare-ot': COMPETITION_DEADLINE,
+  'warfare-fitness': COMPETITION_DEADLINE,
+  triquest: COMPETITION_DEADLINE,
+  quiz: COMPETITION_DEADLINE,
+};
+
+export const NO_ON_SPOT = 'No on-spot registration.';
+
+export type RegistrationState = 'open' | 'stay-tuned' | 'closed';
+
+export function registrationState(track: RegistrationTrack, now: number = Date.now()): RegistrationState {
+  const deadline = REGISTRATION_DEADLINES[track];
+  if (deadline && now > new Date(deadline.endsAt).getTime()) return 'closed';
+  return STAY_TUNED_TRACKS.includes(track) ? 'stay-tuned' : 'open';
+}
+
+/** Button text for an event, given what the button says while registration is open. */
+export function registerLabel(track: RegistrationTrack, openLabel = 'Register'): string {
+  const state = registrationState(track);
+  return state === 'open' ? openLabel : state === 'closed' ? 'Registration closed' : 'Stay tuned';
+}
 
 export const EVENT_DATES = 'February 9, 10 & 11, 2027';
 export const EVENT_DATES_SHORT = 'Feb 9, 10 & 11, 2027';
@@ -70,6 +103,7 @@ export const PAYMENT_LINKS: Partial<Record<RegistrationTrack, string>> = {
   'warfare-ot': COMPETITION_PAYMENT_URL,
   'warfare-fitness': COMPETITION_PAYMENT_URL,
   triquest: COMPETITION_PAYMENT_URL,
+  quiz: COMPETITION_PAYMENT_URL,
 };
 
 export const EXPO_IMPACT_STATS = [
@@ -111,6 +145,74 @@ export const SPONSOR_LEGACY_POINTS = [
   'Competitions and military demonstrations',
   'Career guidance and Myth Buster sessions',
   'Media recognition: The Hindu, Asianet News',
+];
+
+/** Media coverage of the last two expos */
+export const MEDIA_INTRO = [
+  'The Defence Career Expo 2026 received significant media attention across newspapers and digital platforms, highlighting its impact in guiding students and NCC cadets towards careers in the Armed Forces. Conducted under the theme “Securing India’s Tomorrow,” the event focused on creating awareness about opportunities in the defence services and the importance of national security in shaping the nation’s future.',
+  'A major highlight reported by the media was the participation of over 1,000 NCC cadets from various colleges and institutions. The enthusiasm and active involvement of the cadets in sessions, competitions, and interactive discussions reflected the growing interest among young minds to serve the nation through the Armed Forces.',
+  'The expo also featured several defence stalls set up by different defence units and organizations, providing participants with valuable insights into military equipment, technologies, and career pathways in the defence sector. These stalls offered cadets and students an opportunity to interact directly with defence personnel and gain practical knowledge about life and service in the Armed Forces.',
+  'Overall, the extensive media coverage highlighted the expo’s role in inspiring and educating the youth, reinforcing the message of nation-building, service, and commitment to safeguarding India’s future.',
+];
+
+export const MEDIA_ONLINE = [
+  {
+    outlet: 'The Hindu',
+    image: '/assets/media/the-hindu-online.jpg',
+    url: 'https://www.pressreader.com/india/the-hindu-coimbatore-9ww4/20260228/281582362111812',
+    linkLabel: 'Read the print edition on PressReader',
+    text: 'The Hindu reported that the Defence Career Expo 2026 at Kumaraguru Institutions introduced NCC cadets to defence technologies and careers in PSUs like HAL and BEL. It also highlighted the launch of the Defence Technical Forum under the theme “Securing India’s Tomorrow.”',
+  },
+  {
+    outlet: 'Asianet News',
+    image: '/assets/media/asianet-news.jpg',
+    url: 'https://newsable.asianetnews.com/india/defence-career-expo-2026-in-coimbatore-guides-students-to-triforces-articleshow-t7kxq17',
+    linkLabel: 'Read on Asianet News',
+    text: 'Asianet News focused on career opportunities in the Army, Navy, and Air Force. Coverage included live artillery demonstrations by the 195 Field Regiment and expert talks on naval aviation, presenting the expo as a gateway for students to serve the nation.',
+  },
+  {
+    outlet: 'The News Mill',
+    image: '/assets/media/the-news-mill.jpg',
+    url: 'https://thenewsmill.com/2026/02/kumaraguru-defence-career-expo-presents-pathways-for-ncc-cadets-and-engineers/',
+    linkLabel: 'Read on The News Mill',
+    text: 'The News Mill’s coverage highlighted the event as a major platform for NCC cadets and engineering students to explore careers in the Armed Forces, Defence PSUs, and private defence industries. It emphasized hands-on learning, live demonstrations, and the launch of the Defence Technical Forum.',
+  },
+  {
+    outlet: 'Afternoon News',
+    image: '/assets/media/afternoon-news.jpg',
+    url: 'https://afternoonnews.in/article/kumaraguru-institutions-host-defence-expo-to-guide-engineers/',
+    linkLabel: 'Read on Afternoon News',
+    text: 'Afternoon News reported that the expo brought together senior officers from the Army, Navy, Air Force, and Coast Guard to guide engineering students and NCC cadets on career opportunities, featuring live demonstrations, expert sessions, and technology displays.',
+  },
+];
+
+export const MEDIA_CLIPS = [
+  { image: '/assets/media/clip-the-hindu.jpg', caption: 'The Hindu, Coimbatore', alt: 'The Hindu clipping: Defence career exhibition exposes students to technology transitions' },
+  { image: '/assets/media/clip-inspire-young-minds.jpg', caption: 'Photo feature: “To inspire young minds”', alt: 'Newspaper photo feature on the 195 Field Regiment artillery display at the expo' },
+  { image: '/assets/media/clip-tamil-1.jpg', caption: 'Tamil daily, 28 February', alt: 'Tamil newspaper report on the Defence Career Expo 2026 at Kumaraguru Institutions' },
+  { image: '/assets/media/clip-tamil-2.jpg', caption: 'Tamil daily, 27 February', alt: 'Tamil newspaper report with a photo of the artillery gun on display at the expo' },
+];
+
+export const MEDIA_SOCIAL = {
+  outlet: 'Indian Army Southern Command on X',
+  image: '/assets/media/x-southern-command.jpg',
+  url: 'https://x.com/IaSouthern',
+  linkLabel: 'Visit @IaSouthern on X',
+  text: 'Southern Command shared how the Madras Regimental Centre put on a weapon and equipment display at the expo as part of its Military Civil Fusion initiatives. The post noted enthusiastic student participation, a first-hand look at new generation equipment, and a session on career opportunities in the Armed Forces.',
+};
+
+/** 2025 headlines. Add a url to a line to turn it into a link. */
+export const MEDIA_2025: { outlet: string; date: string; headline: string; url?: string }[] = [
+  {
+    outlet: 'YourCoimbatore.com',
+    date: '28 February 2025',
+    headline: 'Kumaraguru Institutions host 5th Defence Career Expo, illuminates 500+ NCC Cadets on Opportunities and Adventures in Armed Forces',
+  },
+  {
+    outlet: 'YourCoimbatore.com',
+    date: '28 February 2025',
+    headline: 'AI in Warfare: Col. CST Swamy Highlights Transformative Defence Technologies at Defence Career Expo 2025',
+  },
 ];
 
 /** Slide 6: audience and reach */
@@ -155,6 +257,7 @@ export const SPONSOR_NETWORKING = [
 /** Slide 10 */
 export const TITLE_SPONSOR = {
   tier: 'Title Sponsor',
+  price: '₹2,00,000',
   headline: 'Prominent Brand Visibility',
   description:
     'Exclusive title sponsor recognition with prominent logo placement on all official event posters, promotional creatives, banners, and other publicity materials, ensuring maximum brand visibility and recognition.',
@@ -307,7 +410,7 @@ export const EXECUTIVE_SUMMARY = {
     {
       days: 'Feb 11, 2027',
       audience:
-        'For School JD & JW Cadets and School Students — Defence Conclave & Culturals (Subject to availability; No registration fee for school students)',
+        'For School Students and JD / JW Cadets — Defence Conclave and Expo (Culturals subject to availability). No registration fee.',
     },
   ],
 };
@@ -542,6 +645,19 @@ export interface EventPageSpec {
   }[];
 }
 
+export const QUIZ_RULES = [
+  'Each team has 3 members.',
+  'Each college unit can enter a maximum of 2 teams.',
+  'A team can be a mix of SD and SW cadets.',
+  'All rules are decided by the quiz master and will be explained on the spot.',
+];
+
+export const QUIZ_ROUNDS = [
+  { round: 'Round 1', teams: '30 teams' },
+  { round: 'Round 2', teams: '15 teams' },
+  { round: 'Round 3', teams: '7 teams' },
+];
+
 export const EVENT_PAGES: EventPageSpec[] = [
   {
     id: 'sessions',
@@ -549,7 +665,7 @@ export const EVENT_PAGES: EventPageSpec[] = [
     category: 'Event',
     comingSoon: false,
     title: 'Defence Conclave',
-    subtitle: 'Registration Open · Speaker Schedule Will Update Soon · Feb 9, 10 & 11, 2027',
+    subtitle: 'Registration Opens Soon · Speaker Schedule Will Update Soon · Feb 9, 10 & 11, 2027',
     audience: 'Working Professionals · Civilians · NCC Cadets · School Students & JD / JW Cadets',
     feeSummary: 'Working Prof. ₹500 · Civilians ₹250 · School & NCC Free',
     image: '/assets/DSC01575.jpg',
@@ -560,25 +676,31 @@ export const EVENT_PAGES: EventPageSpec[] = [
       'Direct interaction with senior military officers from Army, Navy, Air Force, Coast Guard & Paramilitary Forces',
       'Cultural Performances across all 3 Expo Days (Feb 9, 10 & 11 — Subject to availability; performing Regiment / Military Unit will be revealed soon)',
       'Feb 9 & 10, 2027: For Working Professionals (₹500), Civilians (₹250), and NCC SD & SW Cadets (Free)',
-      'Feb 11, 2027: For School JD & JW Cadets and School Students — Defence Conclave & Culturals (Subject to availability; Free)',
+      'Feb 11, 2027 (Day 3): For School Students and JD / JW Cadets — Defence Conclave and Expo (Free; Culturals subject to availability)',
+      'JD / JW Cadets can attend on Day 3 only',
       'Full speaker lineup & conclave timings: Will update soon',
     ],
     details: [
       {
         heading: 'Defence Conclave & Culturals Schedule',
         points: [
-          'Registration is open now — full speaker lineup and session timings for Feb 9, 10 & 11, 2027 will be updated shortly.',
+          'Registration opens soon — full speaker lineup and session timings for Feb 9, 10 & 11, 2027 will be updated shortly.',
           'Culturals across all 3 Days (Subject to availability): Live cultural showcases (regimental/military unit performer reveal coming soon!).',
           'Feb 9 & 10, 2027: Open to Working Professionals (₹500), Civilians / General Audience (₹250), and NCC SD & SW Cadets (Free).',
-          'Feb 11, 2027: For School JD & JW Cadets and School Students — Defence Conclave & Culturals (Subject to availability; No registration fee).',
+          'Feb 11, 2027 (Day 3 only): For School Students and JD / JW Cadets — Defence Conclave and Expo (Culturals subject to availability; No registration fee).',
         ],
       },
     ],
     feeBreakdown: [
       {
-        label: 'Working Professionals',
-        fee: '₹500',
-        note: 'Applies to working professionals attending Defence Conclave & Culturals.',
+        label: 'NCC Cadets (SD & SW)',
+        fee: 'Free',
+        note: 'Valid NCC Regiment Number required during registration.',
+      },
+      {
+        label: 'School Students & JD / JW Cadets (Day 3 only)',
+        fee: 'Free',
+        note: 'Defence Conclave and expo on Day 3. Culturals are subject to availability.',
       },
       {
         label: 'Civilians (General Audience)',
@@ -586,14 +708,9 @@ export const EVENT_PAGES: EventPageSpec[] = [
         note: 'Applies to civilian & non-NCC college participants attending Defence Conclave sessions.',
       },
       {
-        label: 'School Students & JD / JW Cadets',
-        fee: 'NO FEE (₹0)',
-        note: 'No registration fee for school students and School JD & JW (Subject to availability).',
-      },
-      {
-        label: 'NCC Cadets (SD & SW)',
-        fee: 'FREE (₹0)',
-        note: 'Valid NCC Regiment Number required during registration.',
+        label: 'Working Professionals',
+        fee: '₹500',
+        note: 'Applies to working professionals attending Defence Conclave & Culturals.',
       },
     ],
   },
@@ -736,6 +853,28 @@ export const EVENT_PAGES: EventPageSpec[] = [
       },
     ],
   },
+  {
+    id: 'quiz',
+    route: '/competitions/quiz',
+    category: 'Competition',
+    title: 'Quiz Competition',
+    subtitle: 'Team of 3 · Max 2 Teams per College Unit · ₹300',
+    audience: 'NCC SD & SW Cadets',
+    feeSummary: '₹300',
+    image: '/assets/IMG_0185.jpg',
+    overviewDesc:
+      'A three-round team quiz for NCC cadets. Enter as a team of 3; SD and SW cadets can be in the same team.',
+    registerTrack: 'quiz',
+    highlights: QUIZ_RULES,
+    details: [{ heading: 'Rules', points: QUIZ_RULES }],
+    feeBreakdown: [
+      {
+        label: 'Per team of 3',
+        fee: '₹300',
+        note: 'One registration per team. Entry QR Pass generates after payment confirmation.',
+      },
+    ],
+  },
 ];
 
 export function normalizeParticipantType(raw: unknown): ParticipantType {
@@ -797,6 +936,8 @@ export function calculateRegistrationFee(
       return 250;
     case 'triquest':
       return 500;
+    case 'quiz':
+      return 300; // per team of 3
     case 'sponsor':
     default:
       return 0;

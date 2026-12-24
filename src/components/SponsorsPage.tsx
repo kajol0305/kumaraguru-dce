@@ -1,9 +1,14 @@
 import React from 'react';
-import { Check } from 'lucide-react';
+import { Check, ExternalLink } from 'lucide-react';
 import { ContactLeadCard } from './ContactLeadCard';
 import {
   DCE_CONTACTS,
   DceRoute,
+  MEDIA_2025,
+  MEDIA_CLIPS,
+  MEDIA_INTRO,
+  MEDIA_ONLINE,
+  MEDIA_SOCIAL,
   SPONSOR_AUDIENCE,
   SPONSOR_BENEFIT_TABLE,
   SPONSOR_BENEFITS,
@@ -58,6 +63,9 @@ export const SponsorsPage: React.FC<SponsorsPageProps> = ({ onNavigate, onOpenMo
           <a href="#packages" className="btn-red btn-sm">
             See packages
           </a>
+          <a href="#media" className="btn-line btn-sm">
+            Media coverage
+          </a>
           <button type="button" onClick={() => onNavigate('/exhibitors')} className="btn-line btn-sm">
             Looking for a stall instead?
           </button>
@@ -83,6 +91,68 @@ export const SponsorsPage: React.FC<SponsorsPageProps> = ({ onNavigate, onOpenMo
           <img src="/assets/DSC01575.jpg" alt="Officers and guests at DCE 2026" loading="lazy" className="w-full rounded-2xl" />
           <Ticks items={SPONSOR_LEGACY_POINTS} />
         </div>
+      </section>
+
+      {/* Media coverage of the last two expos */}
+      <section id="media" className="scroll-mt-24">
+        <h2 className="h-section">Media coverage</h2>
+        <div className="mt-5 gap-10 space-y-4 text-white/80 lg:columns-2">
+          {MEDIA_INTRO.map((p) => (
+            <p key={p} className="break-inside-avoid">{p}</p>
+          ))}
+        </div>
+
+        <h3 className="mt-12 text-3xl">DCE 2026 in online news</h3>
+        <div className="mt-5 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          {MEDIA_ONLINE.map((m) => (
+            <article key={m.outlet} className="panel flex flex-col overflow-hidden">
+              <img src={m.image} alt={`Screenshot of the ${m.outlet} article`} loading="lazy" className="aspect-[11/10] w-full bg-white object-contain object-top" />
+              <div className="flex flex-1 flex-col p-5">
+                <h4 className="font-display text-2xl font-bold">{m.outlet}</h4>
+                <p className="mt-2 text-sm text-white/75">{m.text}</p>
+                <a href={m.url} target="_blank" rel="noreferrer" className="mt-auto inline-flex items-center gap-1.5 pt-4 font-semibold text-red hover:underline">
+                  {m.linkLabel} <ExternalLink className="h-4 w-4 shrink-0" />
+                </a>
+              </div>
+            </article>
+          ))}
+        </div>
+
+        <h3 className="mt-12 text-3xl">DCE 2026 in newspapers</h3>
+        <div className="mt-5 grid grid-cols-1 items-start gap-5 min-[480px]:grid-cols-2 lg:grid-cols-4">
+          {MEDIA_CLIPS.map((c) => (
+            <figure key={c.image}>
+              <img src={c.image} alt={c.alt} loading="lazy" className="w-full rounded-xl" />
+              <figcaption className="mt-2 text-sm text-white/70">{c.caption}</figcaption>
+            </figure>
+          ))}
+        </div>
+
+        <h3 className="mt-12 text-3xl">DCE 2026 on social media</h3>
+        <article className="panel mt-5 grid items-center gap-6 p-5 sm:grid-cols-[minmax(0,320px)_1fr] sm:p-6">
+          <img src={MEDIA_SOCIAL.image} alt="Southern Command's post on X about the Defence Career Expo" loading="lazy" className="w-full rounded-xl" />
+          <div>
+            <h4 className="font-display text-2xl font-bold">{MEDIA_SOCIAL.outlet}</h4>
+            <p className="mt-2 text-white/80">{MEDIA_SOCIAL.text}</p>
+            <a href={MEDIA_SOCIAL.url} target="_blank" rel="noreferrer" className="mt-4 inline-flex items-center gap-1.5 font-semibold text-red hover:underline">
+              {MEDIA_SOCIAL.linkLabel} <ExternalLink className="h-4 w-4" />
+            </a>
+          </div>
+        </article>
+
+        <h3 className="mt-12 text-3xl">DCE 2025 in the news</h3>
+        <ul className="panel mt-5 divide-y divide-white/10 px-5">
+          {MEDIA_2025.map((m) => (
+            <li key={m.headline} className="py-4">
+              {m.url ? (
+                <a href={m.url} target="_blank" rel="noreferrer" className="font-semibold hover:text-red">{m.headline}</a>
+              ) : (
+                <p className="font-semibold">{m.headline}</p>
+              )}
+              <p className="text-sm text-white/60">{m.outlet}, {m.date}</p>
+            </li>
+          ))}
+        </ul>
       </section>
 
       {/* Slide 6 */}
@@ -210,10 +280,13 @@ export const SponsorsPage: React.FC<SponsorsPageProps> = ({ onNavigate, onOpenMo
       <section className="grid gap-6 rounded-2xl bg-red p-6 sm:p-10 lg:grid-cols-[1fr_auto] lg:items-center">
         <div>
           <h2 className="h-section">{TITLE_SPONSOR.tier}</h2>
+          <p className="mt-2 font-display text-5xl font-extrabold">
+            {TITLE_SPONSOR.price} <span className="font-sans text-lg font-semibold">minimum</span>
+          </p>
           <p className="mt-3 text-xl font-semibold">{TITLE_SPONSOR.headline}</p>
           <p className="mt-2 max-w-3xl text-white/90">{TITLE_SPONSOR.description}</p>
         </div>
-        <button type="button" onClick={() => onOpenModal('sponsor', 'Title Sponsor')} className="btn-light">
+        <button type="button" onClick={() => onOpenModal('sponsor', 'Title Sponsor (minimum ₹2,00,000)')} className="btn-light">
           Enquire about title sponsorship
         </button>
       </section>

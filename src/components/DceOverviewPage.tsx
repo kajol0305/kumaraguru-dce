@@ -2,7 +2,17 @@ import React, { useEffect, useRef, useState } from 'react';
 import { ArrowRight, CalendarDays, MapPin } from 'lucide-react';
 import { ContactLeadCard } from './ContactLeadCard';
 import { CountdownTimer } from './CountdownTimer';
-import { DCE_CONTACTS, DceRoute, EVENT_PAGES, EXECUTIVE_SUMMARY } from '../data/dceData';
+import { DeadlineNote } from './DeadlineNote';
+import {
+  DCE_CONTACTS,
+  DceRoute,
+  EVENT_PAGES,
+  EXECUTIVE_SUMMARY,
+  NO_ON_SPOT,
+  REGISTRATION_DEADLINES,
+  registerLabel,
+  registrationState,
+} from '../data/dceData';
 import { RegistrationTrack } from '../types/registration';
 
 interface DceOverviewPageProps {
@@ -26,8 +36,8 @@ const DAYS = [
   {
     date: '11',
     weekday: 'Thursday',
-    who: 'School JD and JW cadets and school students',
-    what: 'Defence Conclave and culturals, no registration fee',
+    who: 'School students and JD / JW cadets',
+    what: 'Defence Conclave and expo, no registration fee. JD / JW cadets attend on Day 3 only.',
   },
 ];
 
@@ -72,7 +82,7 @@ export const DceOverviewPage: React.FC<DceOverviewPageProps> = ({ onNavigate, on
     <>
       {/* Hero: text sits over the dimmed artwork, then fades as the officers come into full view */}
       <div ref={ref} className="hero relative h-[150vh] sm:h-[180vh]">
-        <section className="sticky top-0 flex h-[100dvh] items-center justify-center overflow-hidden px-4 pt-16">
+        <section className="sticky top-16 flex h-[calc(100dvh-4rem)] min-h-[500px] items-center justify-center overflow-hidden px-4 lg:top-0 lg:h-[100dvh] lg:pt-16">
           <div
             className="absolute inset-0 flex items-center justify-center overflow-hidden md:items-end"
             style={{ filter: `brightness(${0.4 + reveal * 0.6})`, transform: `scale(${1.06 - reveal * 0.06})` }}
@@ -100,35 +110,39 @@ export const DceOverviewPage: React.FC<DceOverviewPageProps> = ({ onNavigate, on
               pointerEvents: fade > 0.55 ? 'none' : 'auto',
             }}
           >
-            <p className="mx-auto inline-block rounded-full border border-white/15 bg-ink/70 px-4 py-1.5 text-sm font-semibold backdrop-blur-md">
+            <p className="mx-auto inline-block rounded-full border border-white/15 bg-ink/70 px-3 py-1 text-xs font-semibold backdrop-blur-md sm:px-4 sm:py-1.5 sm:text-sm">
               7th edition · Vanguard: towards a stronger strategic horizon
             </p>
-            <h1 className="mt-5 font-display text-[clamp(3.4rem,10vw,7.5rem)] font-extrabold uppercase leading-[0.88]">
+            <h1 className="mt-4 font-display text-[clamp(2.6rem,13.6vw,3.4rem)] sm:text-[clamp(3.4rem,10vw,7.5rem)] font-extrabold uppercase leading-[0.88]">
               Defence Career
               <br />
               Expo <span className="text-red">2027</span>
             </h1>
-            <div className="mt-6 flex flex-wrap justify-center gap-3 text-left">
-              <p className="flex items-center gap-2 rounded-2xl border border-red/50 bg-ink/70 px-4 py-2.5 backdrop-blur-md">
+            <div className="mt-4 flex flex-wrap justify-center gap-2 text-left text-sm sm:mt-6 sm:gap-3 sm:text-base">
+              <p className="flex items-center gap-2 rounded-2xl border border-red/50 bg-ink/70 px-3 py-2 sm:px-4 sm:py-2.5 backdrop-blur-md">
                 <CalendarDays className="h-5 w-5 text-red" />
                 <span className="font-semibold">9, 10 and 11 February 2027</span>
               </p>
-              <p className="flex items-center gap-2 rounded-2xl border border-white/15 bg-ink/70 px-4 py-2.5 backdrop-blur-md">
+              <p className="flex items-center gap-2 rounded-2xl border border-white/15 bg-ink/70 px-3 py-2 sm:px-4 sm:py-2.5 backdrop-blur-md">
                 <MapPin className="h-5 w-5 text-red" />
                 <span className="font-semibold">Ramanandha Adigalar Auditorium, Kumaraguru</span>
               </p>
             </div>
-            <div className="mt-5">
+            <div className="mt-4 sm:mt-5">
               <CountdownTimer />
             </div>
-            <div className="mt-7 flex flex-col justify-center gap-3 sm:flex-row">
-              <button type="button" onClick={() => onNavigate('/competitions')} className="btn-red">
-                Explore competitions <ArrowRight className="h-4 w-4" />
+            <div className="mt-5 flex justify-center gap-2 sm:mt-7 sm:gap-3">
+              <button type="button" onClick={() => onNavigate('/competitions')} className="btn-red whitespace-nowrap px-4 sm:px-6">
+                Competitions <ArrowRight className="h-4 w-4" />
               </button>
-              <button type="button" onClick={() => onOpenModal('visitor')} className="btn-light">
+              <button type="button" onClick={() => onOpenModal('triquest')} className="btn-light whitespace-nowrap px-4 sm:px-6">
                 Register now
               </button>
             </div>
+            <p className="mt-3 text-sm font-semibold sm:mt-4 sm:text-base">
+              Last date: competitions {REGISTRATION_DEADLINES.triquest?.label}, conclave{' '}
+              {REGISTRATION_DEADLINES.visitor?.label}. {NO_ON_SPOT}
+            </p>
           </div>
         </section>
       </div>
@@ -159,16 +173,17 @@ export const DceOverviewPage: React.FC<DceOverviewPageProps> = ({ onNavigate, on
             <div>
               <p className="kicker">For NCC cadets and defence aspirants</p>
               <h2 className="h-section">Competitions</h2>
+              <DeadlineNote track="triquest" className="mt-3 text-white/80" />
             </div>
             <button type="button" onClick={() => onNavigate('/competitions')} className="btn-line btn-sm">
-              Compare all four
+              Compare all five
             </button>
           </div>
-          <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            {competitions.map((c) => (
-              <article key={c.id} className="panel flex flex-col overflow-hidden">
+          <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-6">
+            {competitions.map((c, i) => (
+              <article key={c.id} className={`panel flex flex-col overflow-hidden ${i < 3 ? 'lg:col-span-2' : 'lg:col-span-3'}`}>
                 <button type="button" onClick={() => onNavigate(c.route)} className="overflow-hidden" aria-label={`Open ${c.title}`}>
-                  <img src={c.image} alt="" loading="lazy" className="aspect-[4/3] w-full object-cover transition-transform duration-500 hover:scale-105" />
+                  <img src={c.image} alt="" loading="lazy" className="h-56 w-full object-cover transition-transform duration-500 hover:scale-105" />
                 </button>
                 <div className="flex flex-1 flex-col p-5">
                   <h3 className="text-2xl">{shortTitle(c.title)}</h3>
@@ -177,8 +192,13 @@ export const DceOverviewPage: React.FC<DceOverviewPageProps> = ({ onNavigate, on
                     <button type="button" onClick={() => onNavigate(c.route)} className="btn-line btn-sm px-2">
                       Rules
                     </button>
-                    <button type="button" onClick={() => onOpenModal(c.registerTrack)} className="btn-red btn-sm px-2">
-                      Register
+                    <button
+                      type="button"
+                      disabled={registrationState(c.registerTrack) !== 'open'}
+                      onClick={() => onOpenModal(c.registerTrack)}
+                      className="btn-red btn-sm px-2 disabled:pointer-events-none disabled:opacity-100"
+                    >
+                      {registerLabel(c.registerTrack)}
                     </button>
                   </div>
                 </div>
@@ -198,10 +218,10 @@ export const DceOverviewPage: React.FC<DceOverviewPageProps> = ({ onNavigate, on
           </p>
           <dl className="panel mt-6 divide-y divide-white/10 px-5">
             {[
-              ['Working professionals', '₹500'],
-              ['Civilians and college students', '₹250'],
               ['NCC SD and SW cadets', 'Free'],
-              ['School students and JD / JW cadets', 'Free'],
+              ['School students and JD / JW cadets (Day 3 only)', 'Free'],
+              ['Civilians and college students', '₹250'],
+              ['Working professionals', '₹500'],
             ].map(([who, price]) => (
               <div key={who} className="flex items-center justify-between gap-4 py-3">
                 <dt>{who}</dt>
@@ -209,9 +229,15 @@ export const DceOverviewPage: React.FC<DceOverviewPageProps> = ({ onNavigate, on
               </div>
             ))}
           </dl>
-          <div className="mt-7 flex flex-col gap-3 sm:flex-row">
-            <button type="button" onClick={() => onOpenModal('visitor')} className="btn-red">
-              Book your seat
+          <DeadlineNote track="visitor" className="mt-5 text-white/80" />
+          <div className="mt-5 flex flex-col gap-3 sm:flex-row">
+            <button
+              type="button"
+              disabled={registrationState('visitor') !== 'open'}
+              onClick={() => onOpenModal('visitor')}
+              className="btn-red disabled:pointer-events-none disabled:opacity-100"
+            >
+              {registerLabel('visitor', 'Book your seat')}
             </button>
             <button type="button" onClick={() => onNavigate('/events/sessions')} className="btn-line">
               Conclave details

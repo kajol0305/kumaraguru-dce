@@ -25,6 +25,7 @@ const COMPETITIONS: { label: string; sub: string; route: DceRoute }[] = [
   { label: 'Obstacle Training', sub: '₹200 per cadet', route: '/competitions/warfare-ot' },
   { label: 'Physical Fitness', sub: '₹250 per cadet', route: '/competitions/warfare-fitness' },
   { label: 'TriQuest', sub: '₹500 per entry', route: '/competitions/triquest' },
+  { label: 'Quiz', sub: '₹300 per team of 3', route: '/competitions/quiz' },
 ];
 
 const pill = 'border border-white/15 bg-ink/90 backdrop-blur-md shadow-lg';

@@ -21,6 +21,7 @@ function parseRoute(pathname: string): DceRoute {
   if (clean === '/competitions/warfare-drill') return '/competitions/warfare-drill';
   if (clean === '/competitions/warfare-ot') return '/competitions/warfare-ot';
   if (clean === '/competitions/warfare-fitness') return '/competitions/warfare-fitness';
+  if (clean === '/competitions/quiz') return '/competitions/quiz';
   if (clean === '/competitions/triquest') return '/competitions/triquest';
   if (clean === '/sponsors') return '/sponsors';
   if (clean === '/exhibitors') return '/exhibitors';

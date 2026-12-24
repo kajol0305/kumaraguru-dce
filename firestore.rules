@@ -15,7 +15,7 @@ service cloud.firestore {
     //   - referenceId: string (required, immutable, 6..40 chars) - generated registration reference code
     //   - uid: string (required, immutable, 1..128 chars, must equal request.auth.uid on create) - Firebase Auth UID of registrant
     //   - qrPayload: string (required, 10..600 chars; mutable once by owner on payment confirmation or by organizer) - QR verification payload for pass/entry
-    //   - track: string (required, immutable, enum: 'triquest' | 'warfare-ot' | 'warfare-drill' | 'warfare-fitness' | 'visitor' | 'sponsor')
+    //   - track: string (required, immutable, enum: 'triquest' | 'warfare-ot' | 'warfare-drill' | 'warfare-fitness' | 'quiz' | 'visitor' | 'sponsor')
     //   - participantType: string (required, immutable, enum: 'ncc-cadet' | 'common' | 'working-professional' | 'school-student')
     //   - regimentNumber: string (required, immutable, 0..60 chars) - NCC regimental number (empty or N/A if not applicable)
     //   - feeAmount: int (required, immutable, 0..100000) - registration fee in INR
@@ -167,7 +167,7 @@ service cloud.firestore {
         validStringLength(data.uid, 1, 128) &&
         validStringLength(data.qrPayload, 10, 600) &&
         data.track is string &&
-        data.track in ['triquest', 'warfare-ot', 'warfare-drill', 'warfare-fitness', 'visitor', 'sponsor'] &&
+        data.track in ['triquest', 'warfare-ot', 'warfare-drill', 'warfare-fitness', 'quiz', 'visitor', 'sponsor'] &&
         data.participantType is string &&
         data.participantType in ['ncc-cadet', 'common', 'working-professional', 'school-student'] &&
         validStringLength(data.regimentNumber, 0, 60) &&
