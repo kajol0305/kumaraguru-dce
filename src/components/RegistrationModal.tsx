@@ -454,14 +454,14 @@ export const RegistrationModal: React.FC<RegistrationModalProps> = ({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-ink/80 sm:p-4"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 backdrop-blur-sm sm:p-4"
       role="dialog"
       aria-modal="true"
       aria-labelledby="dce-modal-title"
     >
-      <div className="relative flex h-[100dvh] w-full max-w-5xl overflow-hidden bg-white text-ink shadow-2xl sm:h-[min(92dvh,760px)] sm:rounded-xl">
+      <div className="relative flex h-[100dvh] w-full max-w-5xl overflow-hidden border border-white/10 bg-ink text-white shadow-2xl sm:h-[min(92dvh,760px)] sm:rounded-2xl">
         {/* Side panel: progress and what you are paying for */}
-        <aside className="hidden w-72 shrink-0 flex-col bg-ink text-white md:flex">
+        <aside className="hidden w-72 shrink-0 flex-col border-r border-white/10 bg-black/25 text-white md:flex">
           <div className="flex items-center gap-3 p-6">
             <DceLogoMark className="h-12 w-12" />
             <p className="font-display text-xl font-bold leading-tight">
@@ -500,23 +500,23 @@ export const RegistrationModal: React.FC<RegistrationModalProps> = ({
         </aside>
 
         <div className="flex min-w-0 flex-1 flex-col">
-          <header className="flex items-center justify-between gap-3 border-b border-ink/10 px-5 py-3 sm:px-8">
+          <header className="flex items-center justify-between gap-3 border-b border-white/10 px-5 py-3 sm:px-8">
             <div className="min-w-0">
               <h2 id="dce-modal-title" className="text-2xl sm:text-3xl">
                 {!authUser ? 'Register' : savedRef && unlocked ? (savedRef.track === 'sponsor' ? 'Enquiry received' : 'Your entry pass') : stepNames[current]}
               </h2>
               {authUser && (
-                <p className="truncate text-sm text-ink/60">
+                <p className="truncate text-sm text-white/60">
                   Signed in as {authUser.email}
                 </p>
               )}
             </div>
-            <button type="button" onClick={onClose} aria-label="Close" className="rounded-md p-2 hover:bg-ink hover:text-white">
+            <button type="button" onClick={onClose} aria-label="Close" className="rounded-full p-2 hover:bg-white/10">
               <X className="h-6 w-6" />
             </button>
           </header>
           {authUser && (
-            <div className="h-1 bg-ink/10 md:hidden">
+            <div className="h-1 bg-white/10 md:hidden">
               <div className="h-full bg-red transition-all" style={{ width: `${((current + 1) / stepNames.length) * 100}%` }} />
             </div>
           )}
@@ -532,7 +532,7 @@ export const RegistrationModal: React.FC<RegistrationModalProps> = ({
               <div className="mx-auto max-w-sm space-y-5 py-10 text-center">
                 <Lock className="mx-auto h-10 w-10 text-red" />
                 <h3 className="text-3xl">Sign in to register</h3>
-                <p className="text-ink/70">
+                <p className="text-white/70">
                   Your entry pass is saved to your Google account, so you can open it again on any device.
                 </p>
                 <button type="button" onClick={handleGoogleSignIn} disabled={signingIn} className="btn-red w-full">
@@ -586,14 +586,14 @@ export const RegistrationModal: React.FC<RegistrationModalProps> = ({
                     {(Object.keys(TRACK_INFO) as RegistrationTrack[]).map((key) => (
                       <label
                         key={key}
-                        className={`flex cursor-pointer items-start justify-between gap-3 rounded-lg border-2 p-4 focus-within:ring-2 focus-within:ring-red ${
-                          track === key ? 'border-red bg-red/5' : 'border-ink/15 hover:border-ink/50'
+                        className={`flex cursor-pointer items-start justify-between gap-3 rounded-2xl border-2 bg-white/[0.03] p-4 focus-within:ring-2 focus-within:ring-red ${
+                          track === key ? 'border-red bg-red/10' : 'border-white/15 hover:border-white/50'
                         }`}
                       >
                         <input type="radio" name="track" className="sr-only" checked={track === key} onChange={() => handleTrackChange(key)} />
                         <span>
                           <span className="block font-semibold leading-tight">{TRACK_LABELS[key]}</span>
-                          <span className="block text-sm text-ink/60">{TRACK_INFO[key].note}</span>
+                          <span className="block text-sm text-white/60">{TRACK_INFO[key].note}</span>
                         </span>
                         <span className="shrink-0 font-display text-xl font-bold text-red">{TRACK_INFO[key].fee}</span>
                       </label>
@@ -608,8 +608,8 @@ export const RegistrationModal: React.FC<RegistrationModalProps> = ({
                       {categories.map((c) => (
                         <label
                           key={c.id}
-                          className={`cursor-pointer rounded-md border-2 px-4 py-2 font-semibold focus-within:ring-2 focus-within:ring-red ${
-                            effectiveParticipantType === c.id ? 'border-ink bg-ink text-white' : 'border-ink/15 hover:border-ink/50'
+                          className={`cursor-pointer rounded-full border-2 px-4 py-2 font-semibold focus-within:ring-2 focus-within:ring-red ${
+                            effectiveParticipantType === c.id ? 'border-red bg-red text-white' : 'border-white/15 hover:border-white/50'
                           }`}
                         >
                           <input type="radio" name="category" className="sr-only" checked={effectiveParticipantType === c.id} onChange={() => setParticipantType(c.id)} />
@@ -751,15 +751,15 @@ export const RegistrationModal: React.FC<RegistrationModalProps> = ({
               </form>
             ) : (
               <form id="reg-step" onSubmit={handleSubmit} className="mx-auto max-w-2xl space-y-5">
-                <dl className="divide-y divide-ink/10 border-y border-ink/10">
+                <dl className="divide-y divide-white/10 border-y border-white/10 text-white">
                   {review.map(([term, value]) => (
                     <div key={term} className="grid gap-1 py-2.5 sm:grid-cols-3">
-                      <dt className="text-ink/60">{term}</dt>
+                      <dt className="text-white/60">{term}</dt>
                       <dd className="whitespace-pre-line break-words font-semibold sm:col-span-2">{value}</dd>
                     </div>
                   ))}
                 </dl>
-                <div className="flex items-center justify-between rounded-md bg-ink px-4 py-3 text-white">
+                <div className="flex items-center justify-between rounded-xl border border-red/40 bg-red/10 px-4 py-3 text-white">
                   <span>{isSponsor ? 'Registration type' : 'Fee to pay'}</span>
                   <span className="font-display text-3xl font-extrabold">{fee}</span>
                 </div>
@@ -774,7 +774,7 @@ export const RegistrationModal: React.FC<RegistrationModalProps> = ({
           </div>
 
           {authUser && (
-            <footer className="flex items-center justify-between gap-3 border-t border-ink/10 px-5 py-3 sm:px-8">
+            <footer className="flex items-center justify-between gap-3 border-t border-white/10 px-5 py-3 sm:px-8">
               {savedRef ? (
                 <>
                   {onOpenProfile ? (

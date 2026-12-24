@@ -232,7 +232,7 @@ export const ProfileDashboardPage: React.FC<ProfileDashboardPageProps> = ({
 
   return (
     <>
-      <header className="bg-ink text-white">
+      <header className="band grid-bg">
         <div className="wrap flex flex-wrap items-end justify-between gap-4 py-10">
           <div className="min-w-0">
             <h1 className="h-page">My passes</h1>
@@ -263,7 +263,7 @@ export const ProfileDashboardPage: React.FC<ProfileDashboardPageProps> = ({
           <div className="panel mx-auto max-w-md space-y-4 p-8 text-center">
             <QrCode className="mx-auto h-10 w-10 text-red" />
             <h2 className="text-3xl">Sign in to see your passes</h2>
-            <p className="text-ink/70">Use the same Google account you registered with.</p>
+            <p className="text-white/70">Use the same Google account you registered with.</p>
             <button type="button" onClick={handleGoogleSignIn} disabled={authLoading} className="btn-red w-full">
               {authLoading && <Loader2 className="h-5 w-5 animate-spin" />}
               {authLoading ? 'Signing in…' : 'Continue with Google'}
@@ -280,13 +280,13 @@ export const ProfileDashboardPage: React.FC<ProfileDashboardPageProps> = ({
               </div>
 
               {loadingData ? (
-                <p className="flex items-center gap-2 py-10 text-ink/60">
+                <p className="flex items-center gap-2 py-10 text-white/60">
                   <Loader2 className="h-5 w-5 animate-spin text-red" /> Loading your passes…
                 </p>
               ) : registrations.length === 0 ? (
-                <div className="rounded-lg border-2 border-dashed border-ink/20 p-10 text-center">
+                <div className="rounded-2xl border-2 border-dashed border-white/20 p-10 text-center">
                   <p className="text-lg font-semibold">No registrations yet</p>
-                  <p className="text-ink/60">Register for an event and your entry pass appears here.</p>
+                  <p className="text-white/60">Register for an event and your entry pass appears here.</p>
                 </div>
               ) : (
                 registrations.map((reg) => {
@@ -354,7 +354,7 @@ export const ProfileDashboardPage: React.FC<ProfileDashboardPageProps> = ({
             <form onSubmit={handleSaveProfile} className="panel h-fit space-y-4 p-6 lg:col-span-5">
               <div>
                 <h2 className="text-3xl">Saved details</h2>
-                <p className="text-sm text-ink/60">Used to fill in your next registration.</p>
+                <p className="text-sm text-white/60">Used to fill in your next registration.</p>
               </div>
               {profileSavedMsg && <p role="status" className="notice">{profileSavedMsg}</p>}
               <label className="block">

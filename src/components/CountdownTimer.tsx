@@ -21,13 +21,17 @@ export const CountdownTimer: React.FC = () => {
   }, []);
 
   return (
-    <div role="timer" aria-label="Time left until the expo opens" className="flex gap-6 sm:gap-10">
-      {units.map(([label, value]) => (
-        <div key={label}>
+    <div
+      role="timer"
+      aria-label="Time left until the expo opens"
+      className="inline-grid grid-cols-4 overflow-hidden rounded-2xl border border-white/15 bg-ink/70 backdrop-blur-md"
+    >
+      {units.map(([label, value], i) => (
+        <div key={label} className={`px-4 py-3 text-center sm:px-7 ${i ? 'border-l border-white/15' : ''}`}>
           <div className="font-display text-4xl font-extrabold tabular-nums leading-none sm:text-5xl">
             {String(value).padStart(2, '0')}
           </div>
-          <div className="text-sm text-white/80">{label}</div>
+          <div className="mt-1 text-xs text-white/70 sm:text-sm">{label}</div>
         </div>
       ))}
     </div>

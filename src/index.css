@@ -2,13 +2,16 @@
 @tailwind components;
 @tailwind utilities;
 
+/* Dark theme in the DCE palette: #252525 charcoal, #cc332e red, #ffffff white.
+   Deeper bands are the same charcoal with a black wash, cards a white wash. */
 @layer base {
   html {
     scroll-behavior: smooth;
     overflow-x: clip;
+    color-scheme: dark;
   }
   body {
-    @apply bg-white font-sans text-ink;
+    @apply bg-ink font-sans text-white;
     overflow-x: clip;
   }
   h1, h2, h3 {
@@ -27,30 +30,44 @@
 
 @layer components {
   .wrap { @apply mx-auto w-full max-w-6xl px-5 sm:px-8; }
-  .h-page { @apply font-display text-5xl font-extrabold sm:text-7xl; line-height: 0.95; }
+  .h-page { @apply font-display text-5xl font-extrabold uppercase sm:text-7xl; line-height: 0.95; }
   .h-section { @apply font-display text-4xl font-bold sm:text-5xl; }
+  .kicker { @apply mb-2 font-semibold text-red; }
 
-  .btn { @apply inline-flex items-center justify-center gap-2 rounded-md border-2 px-6 py-3 text-base font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-50; }
+  .btn { @apply inline-flex items-center justify-center gap-2 rounded-full border-2 px-6 py-3 text-base font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-50; }
   .btn-sm { @apply px-4 py-2 text-sm; }
-  .btn-red { @apply btn border-red bg-red text-white hover:border-ink hover:bg-ink; }
-  .btn-ink { @apply btn border-ink bg-ink text-white hover:border-red hover:bg-red; }
-  .btn-line { @apply btn border-ink/25 text-ink hover:border-ink; }
-  .btn-light { @apply btn border-white bg-white text-ink hover:border-red hover:bg-red hover:text-white; }
+  .btn-red { @apply btn border-red bg-red text-white hover:border-white hover:bg-white hover:text-ink; }
+  .btn-ink { @apply btn border-white/15 bg-white/10 text-white hover:border-red hover:bg-red; }
+  .btn-line { @apply btn border-white/25 text-white hover:border-white; }
+  .btn-light { @apply btn border-white bg-white text-ink hover:border-ink hover:bg-ink hover:text-white; }
   .btn-line-light { @apply btn border-white/40 text-white hover:border-white; }
 
-  .label { @apply mb-1.5 block text-sm font-semibold text-ink; }
-  .field { @apply w-full rounded-md border border-ink/25 bg-white px-3.5 py-3 text-base text-ink placeholder:text-ink/40 hover:border-ink/50 focus:border-red focus:outline-none focus:ring-2 focus:ring-red/30; }
+  .band { @apply bg-black/25; }
+  .panel { @apply rounded-2xl border border-white/10 bg-white/[0.04]; }
 
-  .panel { @apply rounded-lg border border-ink/15 bg-white; }
-  .notice { @apply rounded-md border-l-4 border-red bg-red/5 px-4 py-3 text-sm text-ink; }
+  .label { @apply mb-1.5 block text-sm font-semibold text-white/85; }
+  .field { @apply w-full rounded-xl border border-white/15 bg-white/[0.06] px-3.5 py-3 text-base text-white placeholder:text-white/35 hover:border-white/30 focus:border-red focus:outline-none focus:ring-2 focus:ring-red/40; }
+  select.field option { background: #252525; color: #ffffff; }
+  .notice { @apply rounded-xl border border-red/40 bg-red/10 px-4 py-3 text-sm text-white; }
 }
 
-/* Feather the artwork's grey smoke into the white page, and trim its left border line */
+/* Blend the artwork's light edges into the dark page */
 .hero-art {
-  clip-path: inset(0 0 0 4px);
-  mask-image: linear-gradient(to right, transparent 0, black 14%, black 86%, transparent),
-    linear-gradient(to bottom, transparent 0, black 16%);
-  mask-composite: intersect;
+  mask-image: linear-gradient(to bottom, black 70%, transparent 97%);
+}
+@media (min-width: 768px) {
+  .hero-art {
+    mask-image: linear-gradient(to right, transparent 0, black 12%, black 88%, transparent),
+      linear-gradient(to bottom, black 70%, transparent 97%);
+    mask-composite: intersect;
+  }
+}
+
+/* Faint grid behind page headers, as on the earlier site */
+.grid-bg {
+  background-image: linear-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+  background-size: 48px 48px;
 }
 
 /* Perforated tear line used on the entry pass */
@@ -72,5 +89,14 @@
   *, *::before, *::after {
     animation: none !important;
     transition: none !important;
+  }
+}
+
+/* The desktop navigation floats over the top of each page */
+@media (min-width: 1024px) {
+  main > header:first-child,
+  main > div:first-child > header:first-child,
+  main > :first-child:not(header):not(.hero):not(div:has(> header:first-child)) {
+    padding-top: 4rem;
   }
 }

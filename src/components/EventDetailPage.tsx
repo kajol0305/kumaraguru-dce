@@ -31,7 +31,7 @@ const Bullets: React.FC<{ items: string[] }> = ({ items }) => (
 
 const Section: React.FC<{ title: string; children: React.ReactNode }> = ({ title, children }) => (
   <section>
-    <h2 className="mb-4 border-b-2 border-ink pb-2 text-3xl">{title}</h2>
+    <h2 className="mb-4 border-b border-white/15 pb-2 text-3xl">{title}</h2>
     {children}
   </section>
 );
@@ -42,7 +42,7 @@ export const EventDetailPage: React.FC<EventDetailPageProps> = ({ spec, onNaviga
 
   return (
     <div key={spec.route}>
-      <header className="bg-ink text-white">
+      <header className="band grid-bg">
         <div className="wrap grid items-center gap-8 py-10 md:grid-cols-2">
           <div>
             <button
@@ -54,11 +54,11 @@ export const EventDetailPage: React.FC<EventDetailPageProps> = ({ spec, onNaviga
             </button>
             <h1 className="text-4xl font-extrabold sm:text-6xl">{spec.title}</h1>
             <p className="mt-4 text-lg text-white/75">{spec.overviewDesc}</p>
-            <button type="button" onClick={() => onOpenModal(spec.registerTrack)} className="btn-red mt-6 hover:border-white hover:bg-white hover:text-ink">
+            <button type="button" onClick={() => onOpenModal(spec.registerTrack)} className="btn-red mt-6">
               Register, {isConclave ? 'free to ₹500' : spec.feeSummary}
             </button>
           </div>
-          <img src={spec.image} alt="" className="aspect-[3/2] w-full rounded-lg object-cover" />
+          <img src={spec.image} alt="" className="aspect-[3/2] w-full rounded-2xl object-cover" />
         </div>
         <div className="h-2 bg-red" />
       </header>
@@ -71,7 +71,7 @@ export const EventDetailPage: React.FC<EventDetailPageProps> = ({ spec, onNaviga
                 <ol className="space-y-6">
                   {RULEBOOK_TRIQUEST.map((stage, i) => (
                     <li key={stage.title} className="flex gap-4">
-                      <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-md bg-red font-display text-2xl font-bold text-white">
+                      <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-red font-display text-2xl font-bold text-white">
                         {i + 1}
                       </span>
                       <div className="min-w-0">
@@ -94,7 +94,7 @@ export const EventDetailPage: React.FC<EventDetailPageProps> = ({ spec, onNaviga
               <ol className="grid gap-2 sm:grid-cols-2">
                 {WARFARE_OBSTACLES.map((o, i) => (
                   <li key={o} className="panel flex items-center gap-3 p-3 font-semibold">
-                    <span className="flex h-8 w-8 items-center justify-center rounded bg-ink font-display text-lg text-white">{i + 1}</span>
+                    <span className="flex h-8 w-8 items-center justify-center rounded-full bg-red font-display text-lg text-white">{i + 1}</span>
                     {o}
                   </li>
                 ))}
@@ -117,8 +117,8 @@ export const EventDetailPage: React.FC<EventDetailPageProps> = ({ spec, onNaviga
 
           {isConclave && (
             <figure>
-              <img src="/assets/conclave-culturals.jpg" alt="Cultural performance at a previous expo" loading="lazy" className="w-full rounded-lg" />
-              <figcaption className="mt-2 text-sm text-ink/60">
+              <img src="/assets/conclave-culturals.jpg" alt="Cultural performance at a previous expo" loading="lazy" className="w-full rounded-2xl" />
+              <figcaption className="mt-2 text-sm text-white/60">
                 Culturals on all three days, subject to availability. The performing unit will be announced.
               </figcaption>
             </figure>
@@ -129,14 +129,14 @@ export const EventDetailPage: React.FC<EventDetailPageProps> = ({ spec, onNaviga
               {isConclave ? '9, 10 and 11 February 2027' : '9 and 10 February 2027'}
             </p>
             <p>Ramanandha Adigalar Auditorium, Kumaraguru Institutions</p>
-            <p className="mt-2 text-ink/70">Bring your college or institution ID. NCC cadets also bring their regiment number.</p>
+            <p className="mt-2 text-white/70">Bring your college or institution ID. NCC cadets also bring their regiment number.</p>
           </Section>
         </div>
 
         <aside className="space-y-5 lg:col-span-4">
           <div className="panel p-5">
             <h2 className="text-2xl">Entry fee</h2>
-            <dl className="mt-2 divide-y divide-ink/10">
+            <dl className="mt-2 divide-y divide-white/10">
               {spec.feeBreakdown.map((f) => (
                 <div key={f.label} className="flex items-center justify-between gap-3 py-3">
                   <dt className="text-sm">{f.label}</dt>
@@ -168,7 +168,7 @@ export const EventDetailPage: React.FC<EventDetailPageProps> = ({ spec, onNaviga
           <nav className="panel p-5" aria-label="Other events">
             <h2 className="text-2xl">Other events</h2>
             {EVENT_PAGES.filter((p) => p.route !== spec.route).map((p) => (
-              <button key={p.id} type="button" onClick={() => onNavigate(p.route)} className="block w-full border-b border-ink/10 py-2.5 text-left font-semibold last:border-0 hover:text-red">
+              <button key={p.id} type="button" onClick={() => onNavigate(p.route)} className="block w-full border-b border-white/10 py-2.5 text-left font-semibold last:border-0 hover:text-red">
                 {p.title}
               </button>
             ))}

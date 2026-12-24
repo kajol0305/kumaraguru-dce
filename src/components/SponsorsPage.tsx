@@ -29,7 +29,7 @@ const Perks: React.FC<{ items: string[] }> = ({ items }) => (
 
 export const SponsorsPage: React.FC<SponsorsPageProps> = ({ onNavigate, onOpenModal }) => (
   <>
-    <header className="bg-ink text-white">
+    <header className="band grid-bg">
       <div className="wrap py-14">
         <h1 className="h-page">Sponsor the expo</h1>
         <p className="mt-3 max-w-2xl text-lg text-white/75">
@@ -44,12 +44,12 @@ export const SponsorsPage: React.FC<SponsorsPageProps> = ({ onNavigate, onOpenMo
     </header>
 
     <div className="wrap space-y-16 py-14">
-      <section className="grid gap-8 rounded-lg bg-red p-6 text-white sm:p-10 lg:grid-cols-2">
+      <section className="grid gap-8 rounded-2xl bg-red p-6 text-white sm:p-10 lg:grid-cols-2">
         <div>
           <h2 className="h-section">{TITLE_SPONSOR.tier}</h2>
           <p className="mt-1 font-semibold">One partner only</p>
           <p className="mt-4 text-white/90">{TITLE_SPONSOR.description}</p>
-          <button type="button" onClick={() => onOpenModal('sponsor', 'Title Sponsor')} className="btn-light mt-6 hover:border-ink hover:bg-ink">
+          <button type="button" onClick={() => onOpenModal('sponsor', 'Title Sponsor')} className="btn-light mt-6">
             Enquire about title sponsorship
           </button>
         </div>
@@ -70,7 +70,7 @@ export const SponsorsPage: React.FC<SponsorsPageProps> = ({ onNavigate, onOpenMo
             <article key={pkg.tier} className="panel flex flex-col border-t-4 border-t-red p-6">
               <h3 className="text-3xl">{pkg.tier.replace(' Sponsor', '')}</h3>
               <p className="font-display text-5xl font-extrabold text-red">{pkg.price}</p>
-              <p className="mb-4 text-sm text-ink/60">
+              <p className="mb-4 text-sm text-white/60">
                 {pkg.slots}, {pkg.passes.toLowerCase()}
               </p>
               <Perks items={pkg.perks} />
@@ -87,7 +87,7 @@ export const SponsorsPage: React.FC<SponsorsPageProps> = ({ onNavigate, onOpenMo
       <section className="grid gap-10 lg:grid-cols-2">
         <div>
           <h2 className="h-section">Takeaways</h2>
-          <p className="mt-2 text-ink/70">{TAKEAWAY_SPONSORSHIP.note}</p>
+          <p className="mt-2 text-white/70">{TAKEAWAY_SPONSORSHIP.note}</p>
           <div className="mt-4">
             <Perks items={TAKEAWAY_SPONSORSHIP.items} />
           </div>
@@ -97,11 +97,11 @@ export const SponsorsPage: React.FC<SponsorsPageProps> = ({ onNavigate, onOpenMo
         </div>
         <div>
           <h2 className="h-section">Why partner</h2>
-          <dl className="mt-4 divide-y divide-ink/15">
+          <dl className="mt-4 divide-y divide-white/15">
             {SPONSOR_BENEFITS.map((b) => (
               <div key={b.title} className="py-3">
                 <dt className="font-semibold">{b.title}</dt>
-                <dd className="text-ink/70">{b.desc}</dd>
+                <dd className="text-white/70">{b.desc}</dd>
               </div>
             ))}
           </dl>

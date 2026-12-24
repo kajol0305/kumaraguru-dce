@@ -109,8 +109,8 @@ export const PaymentConfirmationCard: React.FC<PaymentConfirmationCardProps> = (
   };
 
   return (
-    <div className="panel overflow-hidden text-ink">
-      <div className="flex flex-wrap items-center justify-between gap-4 bg-ink p-5 text-white">
+    <div className="panel overflow-hidden text-white">
+      <div className="flex flex-wrap items-center justify-between gap-4 border-b border-white/10 bg-black/25 p-5 text-white">
         <div className="min-w-0">
           <p className="flex items-center gap-2 text-sm text-white/75">
             <Lock className="h-4 w-4" /> Pass locked until payment
@@ -124,10 +124,10 @@ export const PaymentConfirmationCard: React.FC<PaymentConfirmationCardProps> = (
         <p className="font-display text-5xl font-extrabold">{feeLabel}</p>
       </div>
 
-      <ol className="divide-y divide-ink/10">
+      <ol className="divide-y divide-white/10">
         <li className="space-y-3 p-5">
           <h4 className="font-display text-xl font-bold">1. Pay on the Kumaraguru portal</h4>
-          <div className="flex flex-wrap items-center justify-between gap-2 rounded-md border border-dashed border-ink/30 px-3 py-2">
+          <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-dashed border-white/30 px-3 py-2">
             <span className="text-sm">
               Your reference <strong className="font-semibold">{referenceId}</strong>
             </span>
@@ -140,7 +140,7 @@ export const PaymentConfirmationCard: React.FC<PaymentConfirmationCardProps> = (
               <CreditCard className="h-5 w-5" /> Pay {feeLabel} <ExternalLink className="h-4 w-4" />
             </a>
           )}
-          <p className="text-sm text-ink/60">Opens events.kumaraguru.in in a new tab. Come back here after paying.</p>
+          <p className="text-sm text-white/60">Opens events.kumaraguru.in in a new tab. Come back here after paying.</p>
         </li>
 
         <li className="p-5">

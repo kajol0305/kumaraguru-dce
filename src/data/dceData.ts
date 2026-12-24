@@ -58,14 +58,18 @@ export const DCE_CONTACTS = {
   },
 } as const;
 
-export const OFFICIAL_PAYMENT_URL = 'https://events.kumaraguru.in/pay/defence-career-expo';
+/** Defence Conclave seats (₹250 / ₹500) */
+export const CONCLAVE_PAYMENT_URL = 'https://events.kumaraguru.in/pay/defence-conclave';
+/** Drill, OT, Fitness Challenge and TriQuest */
+export const COMPETITION_PAYMENT_URL = 'https://events.kumaraguru.in/pay/defence-career-expo';
+export const OFFICIAL_PAYMENT_URL = COMPETITION_PAYMENT_URL;
 
 export const PAYMENT_LINKS: Partial<Record<RegistrationTrack, string>> = {
-  visitor: OFFICIAL_PAYMENT_URL,
-  'warfare-drill': OFFICIAL_PAYMENT_URL,
-  'warfare-ot': OFFICIAL_PAYMENT_URL,
-  'warfare-fitness': OFFICIAL_PAYMENT_URL,
-  triquest: OFFICIAL_PAYMENT_URL,
+  visitor: CONCLAVE_PAYMENT_URL,
+  'warfare-drill': COMPETITION_PAYMENT_URL,
+  'warfare-ot': COMPETITION_PAYMENT_URL,
+  'warfare-fitness': COMPETITION_PAYMENT_URL,
+  triquest: COMPETITION_PAYMENT_URL,
 };
 
 export const EXPO_IMPACT_STATS = [

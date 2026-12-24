@@ -24,7 +24,7 @@ const SOCIAL = [
 ];
 
 export const Footer: React.FC<FooterProps> = ({ onNavigate }) => (
-  <footer className="bg-ink text-white">
+  <footer className="band border-t border-white/10 text-white">
     <div className="wrap grid gap-10 py-12 md:grid-cols-12">
       <div className="space-y-4 md:col-span-5">
         <div className="flex items-center gap-3">
@@ -38,7 +38,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => (
         <p className="max-w-sm text-white/70">
           {EVENT_DATES}. Ramanandha Adigalar Auditorium, Kumaraguru Institutions.
         </p>
-        <div className="flex w-fit items-center gap-4 rounded-md bg-white px-4 py-2">
+        <div className="flex w-fit items-center gap-4 rounded-xl bg-white px-4 py-2">
           <img src="/assets/ncc-ki-logo.png" alt="NCC of Kumaraguru Institutions" className="h-9 w-auto" />
           <img src="/assets/ki-logo.png" alt="Kumaraguru Institutions" className="h-6 w-auto" />
         </div>
@@ -54,7 +54,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => (
 
       <div className="flex gap-2 md:col-span-2 md:justify-end">
         {SOCIAL.map(({ href, label, Icon }) => (
-          <a key={label} href={href} target="_blank" rel="noreferrer" aria-label={label} className="flex h-10 w-10 items-center justify-center rounded-md border border-white/30 hover:border-red hover:bg-red">
+          <a key={label} href={href} target="_blank" rel="noreferrer" aria-label={label} className="flex h-10 w-10 items-center justify-center rounded-full border border-white/30 hover:border-red hover:bg-red">
             <Icon className="h-5 w-5" />
           </a>
         ))}

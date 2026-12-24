@@ -18,7 +18,7 @@ const CAPS: Record<string, string> = {
 
 export const CompetitionsHubPage: React.FC<CompetitionsHubPageProps> = ({ onNavigate, onOpenModal }) => (
   <>
-    <header className="bg-ink text-white">
+    <header className="band grid-bg">
       <div className="wrap py-14">
         <h1 className="h-page">Competitions</h1>
         <p className="mt-3 max-w-2xl text-lg text-white/75">
@@ -29,23 +29,23 @@ export const CompetitionsHubPage: React.FC<CompetitionsHubPageProps> = ({ onNavi
       <div className="h-2 bg-red" />
     </header>
 
-    <div className="wrap divide-y divide-ink/15 py-6">
+    <div className="wrap divide-y divide-white/15 py-6">
       {EVENT_PAGES.filter((p) => p.category === 'Competition').map((c) => (
         <article key={c.id} className="grid gap-6 py-10 md:grid-cols-12">
-          <button type="button" onClick={() => onNavigate(c.route)} className="overflow-hidden rounded-lg md:col-span-5" aria-label={`Open ${c.title}`}>
+          <button type="button" onClick={() => onNavigate(c.route)} className="overflow-hidden rounded-2xl md:col-span-5" aria-label={`Open ${c.title}`}>
             <img src={c.image} alt="" loading="lazy" className="aspect-[3/2] h-full w-full object-cover" />
           </button>
           <div className="flex flex-col md:col-span-7">
             <h2 className="text-3xl sm:text-4xl">{c.title}</h2>
-            <p className="mt-3 text-ink/75">{c.overviewDesc}</p>
+            <p className="mt-3 text-white/75">{c.overviewDesc}</p>
             <div className="mt-4 flex items-end gap-8">
               <p>
                 <span className="block font-display text-4xl font-extrabold text-red">{c.feeSummary}</span>
-                <span className="text-sm text-ink/60">entry fee</span>
+                <span className="text-sm text-white/60">entry fee</span>
               </p>
               <p>
                 <span className="block font-display text-2xl font-bold">{CAPS[c.id]}</span>
-                <span className="text-sm text-ink/60">limit</span>
+                <span className="text-sm text-white/60">limit</span>
               </p>
             </div>
             <div className="mt-6 flex flex-wrap gap-3">

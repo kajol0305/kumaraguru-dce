@@ -179,7 +179,7 @@ export const QrPassCard: React.FC<QrPassCardProps> = ({
           onClick={() =>
             downloadPass({ referenceId, fullName, event, organization: organization || '', regiment, payment, qr })
           }
-          className="btn-ink btn-sm"
+          className="btn btn-sm border-ink bg-ink text-white hover:border-red hover:bg-red"
         >
           <Download className="h-4 w-4" /> Download pass
         </button>

@@ -78,7 +78,7 @@ export function App() {
         onOpenModal={handleOpenModal}
       />
 
-      <main className="flex-1 pt-16">
+      <main className="flex-1 pt-16 lg:pt-0">
         {route === '/competitions' || route === '/competitions/warfare' ? (
           <CompetitionsHubPage
             onNavigate={navigate}
