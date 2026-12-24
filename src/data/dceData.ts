@@ -95,135 +95,183 @@ export const EXPO_IMPACT_STATS = [
   },
 ];
 
-export const SPONSOR_BENEFITS = [
-  {
-    title: '5,000+ Youth & Cadet Reach',
-    desc: 'Direct engagement with 5,000+ expected students, NCC cadets, defence aspirants, and school visitors (up from 2,000+ footfall last year).',
-  },
-  {
-    title: 'Senior Defence Presence',
-    desc: 'Share the platform with senior military officers from the Indian Army, Navy, Air Force, Coast Guard alongside paramilitary force officers.',
-  },
-  {
-    title: 'Prominent Brand Visibility',
-    desc: 'Multi-channel brand presence across main stage announcements, posters, digital campaigns, banners, and certificates.',
-  },
-  {
-    title: 'Product Promotion & Leads',
-    desc: 'Showcase services and innovations directly to an ambitious youth audience and participating institutions.',
-  },
+/* ---- Sponsorship content, taken as written from "DCE Sponsorship Package" (PPT) ---- */
+
+/** Slide 4: DCE 2026, a successful legacy */
+export const SPONSOR_LEGACY_STATS = [
+  { value: '2,000+', label: 'Students and NCC cadets' },
+  { value: '25+', label: 'Colleges from Kerala, Karnataka and Tamil Nadu' },
+  { value: '4', label: 'Services: Army, Navy, Air Force and Coast Guard' },
+  { value: '2 Days', label: 'Held on February 27–28, 2026' },
+];
+export const SPONSOR_LEGACY_POINTS = [
+  'Defence exhibitions',
+  'Aeromodelling and drone demonstrations',
+  'DEFTECH Forum launch',
+  'Competitions and military demonstrations',
+  'Career guidance and Myth Buster sessions',
+  'Media recognition: The Hindu, Asianet News',
 ];
 
+/** Slide 6: audience and reach */
+export const SPONSOR_AUDIENCE = {
+  expected: '5,000+',
+  expectedLabel: 'Students, defence aspirants and NCC cadets',
+  groups: [
+    'Engineering and other discipline students',
+    'NCC cadets',
+    'Defence aspirants: NDA, CDS, AFCAT and SSB',
+    'Aviation and aerospace enthusiasts',
+    'Defence technology and innovation enthusiasts',
+    'School students',
+  ],
+  days: [
+    { day: 'Day 1', who: 'College students, defence aspirants, NCC cadets' },
+    { day: 'Day 2', who: 'College students, defence aspirants, NCC cadets' },
+    { day: 'Day 3', who: 'School students' },
+  ],
+  note: 'Expected audience is a planning estimate, subject to registrations.',
+};
+
+/** Slide 7: why partner with DCE 2027 */
+export const SPONSOR_BENEFITS = [
+  { title: 'Brand Visibility', desc: 'Reach students and NCC cadets' },
+  { title: 'Direct Engagement', desc: 'Interact with an ambitious student audience' },
+  { title: 'Networking', desc: 'Connect with institutions and participating organisations' },
+  { title: 'Product Promotion', desc: 'Showcase products and services' },
+  { title: 'Brand Association', desc: 'Support defence awareness, innovation and national development' },
+];
+
+/** Slide 8: networking and industry engagement */
+export const SPONSOR_NETWORKING = [
+  'Interaction with students and defence aspirants',
+  'Engagement with NCC cadets',
+  'Networking with institutional representatives',
+  'Product and service showcases',
+  'Professional relationship building',
+  'Potential lead generation',
+];
+
+/** Slide 10 */
 export const TITLE_SPONSOR = {
   tier: 'Title Sponsor',
-  badge: 'Flagship Partner · Exclusive',
-  headline: 'Exclusive Title Sponsor Recognition',
+  headline: 'Prominent Brand Visibility',
   description:
-    'Prominent Brand Visibility with exclusive Title Sponsor recognition and prime logo placement on all official event posters, promotional creatives, main stage backdrops, banners, and digital publicity materials across the 5,000+ footfall campus expo.',
-  perks: [
-    'Co-branded Title naming rights across all DCE 2027 creatives & stage',
-    'Prominent logo on website, banners, posters, brochures & certificates',
-    'VIP Delegate Passes & direct interaction with senior Armed Forces officers',
-    'Prime Exhibition Stall + Main stage recognition + Press & recap video coverage',
-  ],
+    'Exclusive title sponsor recognition with prominent logo placement on all official event posters, promotional creatives, banners, and other publicity materials, ensuring maximum brand visibility and recognition.',
 };
 
 export interface SponsorPackage {
   tier: string;
   slots: string;
   price: string;
-  passes: string;
-  hasStall: boolean;
   perks: string[];
 }
 
+/** Slide 9: each benefit listed separately, as on the slide */
 export const SPONSOR_PACKAGES: SponsorPackage[] = [
   {
     tier: 'Diamond Sponsor',
-    slots: '2 Slots',
+    slots: '2 slots',
     price: '₹1,00,000',
-    passes: '8 Delegate Passes',
-    hasStall: true,
     perks: [
-      '8 Delegate Passes & dedicated Stall at the event',
-      'Logos on website, posters, brochures, banners, certificates & agenda',
-      'Main stage announcement + Press meet & recap video feature',
-      'Mail, WhatsApp mention & social media post with logos',
-      'Priority in future NCC of KI events',
+      '8 Delegate Passes',
+      'Mail & WhatsApp mention',
+      'Main stage announcement',
+      'Social media post with logos',
+      'Priority in future events',
+      'Logos on website, posters & brochures',
+      'Stall at the event',
+      'Logos on banners, certificates & agenda',
+      'Press meet & recap video',
+      'Social media promotion',
     ],
   },
   {
     tier: 'Gold Sponsor',
-    slots: '4 Slots',
+    slots: '4 slots',
     price: '₹70,000',
-    passes: '5 Delegate Passes',
-    hasStall: true,
     perks: [
-      '5 Delegate Passes & dedicated Stall at the event',
-      'Logos on website, posters & brochures',
+      '5 Delegate Passes',
+      'Mail & WhatsApp mention',
       'Main stage announcement',
-      'Mail, WhatsApp mention & social media post with logos',
-      'Priority in future NCC of KI events',
+      'Social media post with logos',
+      'Priority in future events',
+      'Logos on website, posters & brochures',
+      'Stall at the event',
     ],
   },
   {
     tier: 'Silver Sponsor',
-    slots: '8 Slots',
+    slots: '8 slots',
     price: '₹35,000',
-    passes: '3 Delegate Passes',
-    hasStall: false,
     perks: [
       '3 Delegate Passes',
-      'Main stage announcement',
       'Mail & WhatsApp mention',
+      'Main stage announcement',
       'Social media post with logos',
-      'Priority in future NCC of KI events',
+      'Priority in future events',
     ],
   },
 ];
+export const SPONSOR_PACKAGES_NOTE = 'Stall bookings are separate.';
 
+/** Slide 12 */
 export const TAKEAWAY_SPONSORSHIP = {
   title: 'Takeaway Sponsorship',
-  subtitle: 'Take Your Brand Beyond the Event',
+  subtitle: 'Take your brand beyond the event',
   items: [
-    'Branded merchandise & apparel',
-    'Participant giveaways & accessories',
+    'Branded merchandise',
+    'Participant giveaways',
     'Branded stationery',
-    'Product samples & promotional kits',
+    'Accessories',
+    'Product samples',
+    'Promotional materials',
   ],
-  note: 'A separate opportunity apart from sponsorship packages and stall bookings — useful items stay in daily use long after the event.',
+  why: [
+    'Participants take your branded product home',
+    'Useful items stay in daily use',
+    'Your brand stays visible long after the event',
+  ],
+  note: 'A separate opportunity, apart from sponsorship packages and stall bookings.',
 };
+
+/** Slide 13 */
+export const SPONSOR_WHY_BRAND = [
+  { title: 'Student audience reach', desc: 'Engage students, NCC cadets and defence aspirants' },
+  { title: 'Brand recognition', desc: 'Visibility through event branding and communication' },
+  { title: 'Product promotion', desc: 'Showcase your products and services' },
+  { title: 'Networking opportunities', desc: 'Connect with participating organisations' },
+  { title: 'Institutional engagement', desc: 'Build relationships with institutional representatives' },
+  { title: 'Defence awareness and innovation', desc: 'Be associated with a purposeful national platform' },
+];
+
+/** Slide 14 */
+export const SPONSOR_CLOSING =
+  'Partner with Defence Career Expo 2027 and connect your brand with a platform that inspires young minds, promotes innovation and strengthens awareness of India’s defence ecosystem.';
 
 export interface StallPackage {
   duration: string;
   price: string;
-  highlight: string;
 }
 
+/** Slide 11 */
 export const STALL_PACKAGES: StallPackage[] = [
-  {
-    duration: '1 Day Stall',
-    price: '₹8,000',
-    highlight: 'Single-day spotlight exhibition stall',
-  },
-  {
-    duration: '2 Days Stall',
-    price: '₹12,000',
-    highlight: 'Days 1 & 2 (College, NCC Cadets & Aspirants)',
-  },
-  {
-    duration: '3 Days Stall',
-    price: '₹15,000',
-    highlight: 'Full 3-Day Expo (Feb 9, 10 & 11 — 5K+ Expected Footfall)',
-  },
+  { duration: '1 Day', price: '₹8,000' },
+  { duration: '2 Days', price: '₹12,000' },
+  { duration: '3 Days', price: '₹15,000' },
 ];
 
 export const STALL_BENEFITS = [
-  'Dedicated stall space inside the Kumaraguru DCE Exhibition Zone',
-  'Product displays & live hardware/tech demonstrations',
-  'Direct interaction with 5,000+ expected students, NCC cadets & aspirants',
-  'Networking with senior officers (Army, Navy, Air Force, Coast Guard & Paramilitary) and institutions',
-  'Brand promotion & lead generation across all 3 expo days',
+  'Dedicated stall space',
+  'Product displays',
+  'Live demonstrations',
+  'Direct participant interaction',
+  'Brand promotion',
+  'Networking opportunities',
+];
+export const STALL_NOTES = [
+  'Stall booking is separate from sponsorship packages.',
+  'Stalls may be available for up to five days, subject to arrangements.',
 ];
 
 export const GALLERY_PHOTOS: string[] = [

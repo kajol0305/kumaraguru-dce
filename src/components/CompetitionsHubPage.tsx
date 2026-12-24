@@ -12,7 +12,7 @@ interface CompetitionsHubPageProps {
 const CAPS: Record<string, string> = {
   'warfare-drill': '25 teams',
   'warfare-ot': '60 cadets',
-  'warfare-fitness': 'NCC cadets',
+  'warfare-fitness': 'Will update soon',
   triquest: '50 entries',
 };
 
@@ -45,7 +45,7 @@ export const CompetitionsHubPage: React.FC<CompetitionsHubPageProps> = ({ onNavi
               </p>
               <p>
                 <span className="block font-display text-2xl font-bold">{CAPS[c.id]}</span>
-                <span className="text-sm text-white/60">limit</span>
+                <span className="text-sm text-white/60">slots</span>
               </p>
             </div>
             <div className="mt-6 flex flex-wrap gap-3">
@@ -59,6 +59,9 @@ export const CompetitionsHubPage: React.FC<CompetitionsHubPageProps> = ({ onNavi
                 <a href={c.rulebookPdfUrl} download className="inline-flex items-center gap-1.5 px-2 text-sm font-semibold hover:text-red">
                   <Download className="h-4 w-4" /> Rulebook PDF
                 </a>
+              )}
+              {c.id === 'warfare-fitness' && (
+                <span className="px-2 text-sm text-white/60">Rulebook: will update soon</span>
               )}
             </div>
           </div>

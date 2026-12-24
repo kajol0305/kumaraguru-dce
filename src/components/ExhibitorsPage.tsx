@@ -1,7 +1,7 @@
 import React from 'react';
 import { Check } from 'lucide-react';
 import { ContactLeadCard } from './ContactLeadCard';
-import { DCE_CONTACTS, DceRoute, STALL_BENEFITS, STALL_PACKAGES } from '../data/dceData';
+import { DCE_CONTACTS, DceRoute, STALL_BENEFITS, STALL_NOTES, STALL_PACKAGES } from '../data/dceData';
 import { RegistrationTrack } from '../types/registration';
 
 interface ExhibitorsPageProps {
@@ -13,11 +13,9 @@ export const ExhibitorsPage: React.FC<ExhibitorsPageProps> = ({ onNavigate, onOp
   <>
     <header className="band grid-bg">
       <div className="wrap py-14">
-        <h1 className="h-page">Book a stall</h1>
-        <p className="mt-3 max-w-2xl text-lg text-white/75">
-          Show your products, technology, coaching institute or defence start-up to students, cadets and officers.
-        </p>
-        <button type="button" onClick={() => onNavigate('/sponsors')} className="btn-line-light btn-sm mt-6">
+        <p className="kicker">Stall booking</p>
+        <h1 className="h-page">Put your brand in the spotlight</h1>
+        <button type="button" onClick={() => onNavigate('/sponsors')} className="btn-line btn-sm mt-6">
           See sponsorship packages
         </button>
       </div>
@@ -29,9 +27,13 @@ export const ExhibitorsPage: React.FC<ExhibitorsPageProps> = ({ onNavigate, onOp
         {STALL_PACKAGES.map((s) => (
           <article key={s.duration} className="panel flex flex-col border-t-4 border-t-red p-6">
             <h2 className="text-3xl">{s.duration}</h2>
-            <p className="font-display text-6xl font-extrabold text-red">{s.price}</p>
-            <p className="mb-6 text-white/70">{s.highlight}</p>
-            <button type="button" onClick={() => onOpenModal('sponsor', `Stall Exhibitor — ${s.duration} (${s.price})`)} className="btn-ink mt-auto">
+            <p className="mt-2 font-display text-6xl font-extrabold text-red">{s.price}</p>
+            <p className="mb-6 text-white/60">per stall</p>
+            <button
+              type="button"
+              onClick={() => onOpenModal('sponsor', `Stall Exhibitor — ${s.duration} Stall (${s.price})`)}
+              className="btn-ink mt-auto"
+            >
               Book {s.duration.toLowerCase()}
             </button>
           </article>
@@ -49,10 +51,11 @@ export const ExhibitorsPage: React.FC<ExhibitorsPageProps> = ({ onNavigate, onOp
               </li>
             ))}
           </ul>
-          <p className="notice mt-6">
-            Stall booking is separate from sponsorship. Stalls may be extended up to five days by arrangement with the
-            organising committee.
-          </p>
+          <div className="notice mt-6 space-y-1">
+            {STALL_NOTES.map((n) => (
+              <p key={n}>{n}</p>
+            ))}
+          </div>
         </div>
         <div className="grid gap-3">
           <img src="/assets/DSC01634.jpg" alt="Students at an equipment display" loading="lazy" className="w-full rounded-2xl" />

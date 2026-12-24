@@ -106,6 +106,7 @@ export const EventDetailPage: React.FC<EventDetailPageProps> = ({ spec, onNaviga
           {isCompetition && spec.id !== 'triquest' && (
             <Section title="Rules">
               <Bullets items={spec.details[spec.details.length - 1].points} />
+              {spec.id === 'warfare-fitness' && <p className="notice mt-4">More details will update soon.</p>}
             </Section>
           )}
 
@@ -158,6 +159,9 @@ export const EventDetailPage: React.FC<EventDetailPageProps> = ({ spec, onNaviga
                   View in browser <ExternalLink className="h-3.5 w-3.5" />
                 </a>
               </>
+            )}
+            {spec.id === 'warfare-fitness' && (
+              <p className="mt-3 text-center text-sm text-white/60">Rulebook and limits: will update soon</p>
             )}
           </div>
 
