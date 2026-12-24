@@ -3,14 +3,16 @@ import { ArrowRight, CalendarDays, MapPin } from 'lucide-react';
 import { ContactLeadCard } from './ContactLeadCard';
 import { CountdownTimer } from './CountdownTimer';
 import {
+  COMPETITION_GROUPS,
   DCE_CONTACTS,
   DceRoute,
-  EVENT_PAGES,
   EXECUTIVE_SUMMARY,
   NO_ON_SPOT,
   REGISTRATION_DEADLINES,
+  pagesInGroup,
   registerLabel,
   registrationState,
+  titleInGroup,
 } from '../data/dceData';
 import { RegistrationTrack } from '../types/registration';
 
@@ -39,9 +41,6 @@ const DAYS = [
     what: 'Defence Conclave and expo, no registration fee. JD / JW cadets attend on Day 3 only.',
   },
 ];
-
-const shortTitle = (t: string) =>
-  t.replace('Warfare — ', '').replace(' — Defence Career Competition', '').replace(' (OT)', '');
 
 /** 0 at the top of the hero, 1 once it has scrolled past. Stays 0 when motion is reduced. */
 function useHeroProgress() {
@@ -72,7 +71,8 @@ function useHeroProgress() {
 }
 
 export const DceOverviewPage: React.FC<DceOverviewPageProps> = ({ onNavigate, onOpenModal }) => {
-  const competitions = EVENT_PAGES.filter((p) => p.category === 'Competition');
+  const [warfare, triquest] = COMPETITION_GROUPS;
+  const [triquestPage] = pagesInGroup(triquest.tracks);
   const { ref, progress } = useHeroProgress();
   const fade = Math.min(1, progress / 0.45);
   const reveal = Math.min(1, Math.max(0, (progress - 0.05) / 0.65));
@@ -170,31 +170,35 @@ export const DceOverviewPage: React.FC<DceOverviewPageProps> = ({ onNavigate, on
         <div className="wrap">
           <div className="flex flex-wrap items-end justify-between gap-4">
             <div>
-              <p className="kicker">For NCC cadets and defence aspirants</p>
               <h2 className="h-section">Competitions</h2>
+              <p className="mt-2 text-lg text-white/75">Two categories: Warfare and TriQuest.</p>
             </div>
             <button type="button" onClick={() => onNavigate('/competitions')} className="btn-line btn-sm">
-              Compare all five
+              Compare all
             </button>
           </div>
-          <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-6">
-            {competitions.map((c, i) => (
-              <article key={c.id} className={`panel flex flex-col overflow-hidden ${i < 3 ? 'lg:col-span-2' : 'lg:col-span-3'}`}>
+          <div className="mt-10">
+            <h3 className="text-4xl text-red">{warfare.title}</h3>
+            <p className="mt-1 text-white/75">{warfare.text}</p>
+          </div>
+          <div className="mt-5 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+            {pagesInGroup(warfare.tracks).map((c) => (
+              <article key={c.id} className="panel flex flex-col overflow-hidden">
                 <button type="button" onClick={() => onNavigate(c.route)} className="overflow-hidden" aria-label={`Open ${c.title}`}>
                   <img src={c.image} alt="" loading="lazy" className="h-56 w-full object-cover transition-transform duration-500 hover:scale-105" />
                 </button>
                 <div className="flex flex-1 flex-col p-5">
-                  <h3 className="text-2xl">{shortTitle(c.title)}</h3>
+                  <h4 className="font-display text-2xl font-bold leading-tight">{titleInGroup(c.title)}</h4>
                   <p className="mt-1 font-display text-3xl font-extrabold text-red">{c.feeSummary}</p>
-                  <div className="mt-auto grid grid-cols-2 gap-2 pt-5">
-                    <button type="button" onClick={() => onNavigate(c.route)} className="btn-line btn-sm px-2">
+                  <div className="mt-auto flex flex-wrap gap-2 pt-5">
+                    <button type="button" onClick={() => onNavigate(c.route)} className="btn-line btn-sm flex-1 whitespace-nowrap px-3">
                       Rules
                     </button>
                     <button
                       type="button"
                       disabled={registrationState(c.registerTrack) !== 'open'}
                       onClick={() => onOpenModal(c.registerTrack)}
-                      className="btn-red btn-sm px-2 disabled:pointer-events-none disabled:opacity-100"
+                      className="btn-red btn-sm flex-1 whitespace-nowrap px-3 disabled:pointer-events-none disabled:opacity-100"
                     >
                       {registerLabel(c.registerTrack)}
                     </button>
@@ -203,6 +207,31 @@ export const DceOverviewPage: React.FC<DceOverviewPageProps> = ({ onNavigate, on
               </article>
             ))}
           </div>
+
+          <article className="panel mt-12 grid overflow-hidden lg:grid-cols-2">
+            <button type="button" onClick={() => onNavigate(triquestPage.route)} className="overflow-hidden" aria-label={`Open ${triquestPage.title}`}>
+              <img src={triquestPage.image} alt="" loading="lazy" className="h-56 w-full object-cover transition-transform duration-500 hover:scale-105 sm:h-72 lg:h-full" />
+            </button>
+            <div className="p-5 sm:p-8">
+              <h3 className="text-4xl text-red">{triquest.title}</h3>
+              <p className="mt-1 text-white/75">{triquest.text}</p>
+              <p className="mt-4 text-white/75">{triquestPage.overviewDesc}</p>
+              <p className="mt-4 font-display text-3xl font-extrabold text-red">{triquestPage.feeSummary}</p>
+              <div className="mt-5 flex flex-wrap gap-2">
+                <button type="button" onClick={() => onNavigate(triquestPage.route)} className="btn-line btn-sm">
+                  Rules
+                </button>
+                <button
+                  type="button"
+                  disabled={registrationState('triquest') !== 'open'}
+                  onClick={() => onOpenModal('triquest')}
+                  className="btn-red btn-sm disabled:pointer-events-none disabled:opacity-100"
+                >
+                  {registerLabel('triquest')}
+                </button>
+              </div>
+            </div>
+          </article>
         </div>
       </section>
 

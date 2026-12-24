@@ -46,8 +46,8 @@ const TRACK_NAMES: Record<RegistrationTrack, string> = {
   'warfare-drill': 'Warfare · Drill',
   'warfare-ot': 'Warfare · OT',
   'warfare-fitness': 'Warfare · Fitness',
+  quiz: 'Warfare · Quiz',
   triquest: 'TriQuest',
-  quiz: 'Quiz',
   sponsor: 'Partner / Stall',
 };
 
@@ -550,8 +550,8 @@ export const OrganizerPortal: React.FC<OrganizerPortalProps> = ({ isOpen, onClos
                     <option value="warfare-drill">Warfare · Drill</option>
                     <option value="warfare-ot">Warfare · OT</option>
                     <option value="warfare-fitness">Warfare · Fitness Challenge</option>
+                    <option value="quiz">Warfare · Quiz</option>
                     <option value="triquest">TriQuest</option>
-                    <option value="quiz">Quiz</option>
                     <option value="visitor">Officer Conclave &amp; Expo Pass</option>
                     <option value="sponsor">Partner / Stall</option>
                   </select>

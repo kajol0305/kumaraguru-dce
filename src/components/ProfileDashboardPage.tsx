@@ -51,7 +51,7 @@ const TRACK_LABELS: Record<RegistrationTrack, string> = {
   'warfare-ot': 'Warfare: Obstacle Training',
   'warfare-fitness': 'Warfare: Fitness Challenge',
   triquest: 'TriQuest',
-  quiz: 'Quiz Competition',
+  quiz: 'Warfare: Quiz',
   visitor: 'Defence Conclave',
   sponsor: 'Sponsor or stall',
 };

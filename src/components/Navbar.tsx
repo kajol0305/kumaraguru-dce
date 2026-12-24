@@ -24,8 +24,8 @@ const COMPETITIONS: { label: string; sub: string; route: DceRoute }[] = [
   { label: 'Drill', sub: '₹450 per contingent', route: '/competitions/warfare-drill' },
   { label: 'Obstacle Training', sub: '₹200 per cadet', route: '/competitions/warfare-ot' },
   { label: 'Physical Fitness', sub: '₹250 per cadet', route: '/competitions/warfare-fitness' },
-  { label: 'TriQuest', sub: '₹500 per entry', route: '/competitions/triquest' },
   { label: 'Quiz', sub: '₹300 per team of 3', route: '/competitions/quiz' },
+  { label: 'TriQuest', sub: '₹500 per entry', route: '/competitions/triquest' },
 ];
 
 const pill = 'border border-white/15 bg-ink/90 backdrop-blur-md shadow-lg';
@@ -87,14 +87,19 @@ export const Navbar: React.FC<NavbarProps> = ({ currentRoute, onNavigate, onOpen
               {item.route === '/competitions' && (
                 <div className="invisible absolute left-0 top-full pt-2 opacity-0 transition-opacity group-focus-within:visible group-focus-within:opacity-100 group-hover:visible group-hover:opacity-100">
                   <div className="w-64 rounded-2xl border border-white/15 bg-ink p-2 shadow-2xl">
+                    <p className="px-3 pb-1 pt-2 font-display text-xl font-bold text-red">Warfare</p>
                     {COMPETITIONS.map((c) => (
                       <button
                         key={c.route}
                         type="button"
                         onClick={() => go(c.route)}
-                        className="block w-full rounded-xl px-3 py-2 text-left hover:bg-red"
+                        className={`block w-full rounded-xl px-3 py-2 text-left hover:bg-red ${
+                          c.label === 'TriQuest' ? 'mt-3' : ''
+                        }`}
                       >
-                        <span className="block font-semibold">{c.label}</span>
+                        <span className={c.label === 'TriQuest' ? 'block font-display text-xl font-bold' : 'block font-semibold'}>
+                          {c.label}
+                        </span>
                         <span className="block text-sm text-white/70">{c.sub}</span>
                       </button>
                     ))}

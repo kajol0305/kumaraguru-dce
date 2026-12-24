@@ -93,7 +93,7 @@ export const DCE_CONTACTS = {
 
 /** Defence Conclave seats (₹250 / ₹500) */
 export const CONCLAVE_PAYMENT_URL = 'https://events.kumaraguru.in/pay/defence-conclave';
-/** Drill, OT, Fitness Challenge and TriQuest */
+/** All Warfare events and TriQuest */
 export const COMPETITION_PAYMENT_URL = 'https://events.kumaraguru.in/pay/defence-career-expo';
 export const OFFICIAL_PAYMENT_URL = COMPETITION_PAYMENT_URL;
 
@@ -810,6 +810,28 @@ export const EVENT_PAGES: EventPageSpec[] = [
     ],
   },
   {
+    id: 'quiz',
+    route: '/competitions/quiz',
+    category: 'Competition',
+    title: 'Warfare — Quiz Competition',
+    subtitle: 'Team of 3 · Max 2 Teams per College Unit · ₹300',
+    audience: 'NCC SD & SW Cadets',
+    feeSummary: '₹300',
+    image: '/assets/IMG_0185.jpg',
+    overviewDesc:
+      'A three-round team quiz for NCC cadets. Enter as a team of 3; SD and SW cadets can be in the same team.',
+    registerTrack: 'quiz',
+    highlights: QUIZ_RULES,
+    details: [{ heading: 'Rules', points: QUIZ_RULES }],
+    feeBreakdown: [
+      {
+        label: 'Per team of 3',
+        fee: '₹300',
+        note: 'One registration per team. Entry QR Pass generates after payment confirmation.',
+      },
+    ],
+  },
+  {
     id: 'triquest',
     route: '/competitions/triquest',
     category: 'Competition',
@@ -846,29 +868,29 @@ export const EVENT_PAGES: EventPageSpec[] = [
       },
     ],
   },
+];
+
+/** The two competition categories. Warfare holds four events; TriQuest stands alone. */
+export const COMPETITION_GROUPS: { id: string; title: string; text: string; tracks: RegistrationTrack[] }[] = [
   {
-    id: 'quiz',
-    route: '/competitions/quiz',
-    category: 'Competition',
-    title: 'Quiz Competition',
-    subtitle: 'Team of 3 · Max 2 Teams per College Unit · ₹300',
-    audience: 'NCC SD & SW Cadets',
-    feeSummary: '₹300',
-    image: '/assets/IMG_0185.jpg',
-    overviewDesc:
-      'A three-round team quiz for NCC cadets. Enter as a team of 3; SD and SW cadets can be in the same team.',
-    registerTrack: 'quiz',
-    highlights: QUIZ_RULES,
-    details: [{ heading: 'Rules', points: QUIZ_RULES }],
-    feeBreakdown: [
-      {
-        label: 'Per team of 3',
-        fee: '₹300',
-        note: 'One registration per team. Entry QR Pass generates after payment confirmation.',
-      },
-    ],
+    id: 'warfare',
+    title: 'Warfare',
+    text: 'Four competitions for NCC cadets.',
+    tracks: ['warfare-drill', 'warfare-ot', 'warfare-fitness', 'quiz'],
+  },
+  {
+    id: 'triquest',
+    title: 'TriQuest',
+    text: 'A four-stage SSB simulation for NCC cadets and defence aspirants.',
+    tracks: ['triquest'],
   },
 ];
+
+export const pagesInGroup = (tracks: RegistrationTrack[]) =>
+  tracks.map((t) => EVENT_PAGES.find((p) => p.registerTrack === t)).filter((p): p is EventPageSpec => Boolean(p));
+
+/** "Warfare — Drill Competition" becomes "Drill Competition" where the category is already shown. */
+export const titleInGroup = (title: string) => title.replace(/^[^—]+ — /, '');
 
 export function normalizeParticipantType(raw: unknown): ParticipantType {
   const val = String(raw || '').toLowerCase().trim();

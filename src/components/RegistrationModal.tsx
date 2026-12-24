@@ -17,6 +17,7 @@ import {
   X,
 } from 'lucide-react';
 import {
+  COMPETITION_GROUPS,
   calculateRegistrationFee,
   formatFee,
   getRanksForWing,
@@ -52,7 +53,7 @@ const TRACK_LABELS: Record<RegistrationTrack, string> = {
   'warfare-ot': 'Warfare: Obstacle Training',
   'warfare-fitness': 'Warfare: Fitness Challenge',
   triquest: 'TriQuest',
-  quiz: 'Quiz Competition',
+  quiz: 'Warfare: Quiz',
   visitor: 'Defence Conclave',
   sponsor: 'Sponsor or stall',
 };
@@ -66,6 +67,11 @@ const TRACK_INFO: Record<RegistrationTrack, { fee: string; note: string }> = {
   visitor: { fee: '', note: 'Officer sessions and culturals' },
   sponsor: { fee: 'Enquiry', note: 'Partner or exhibit' },
 };
+
+const TRACK_GROUPS: { title: string; tracks: RegistrationTrack[] }[] = [
+  ...COMPETITION_GROUPS.map((g) => ({ title: g.title, tracks: g.tracks })),
+  { title: 'Conclave, sponsors and stalls', tracks: ['visitor', 'sponsor'] },
+];
 
 const CATEGORY_OPTIONS: { id: ParticipantType; label: string }[] = [
   { id: 'ncc-cadet', label: 'NCC cadet' },
@@ -606,8 +612,12 @@ export const RegistrationModal: React.FC<RegistrationModalProps> = ({
               <form id="reg-step" onSubmit={goNext} className="space-y-7">
                 <fieldset>
                   <legend className="label">What are you registering for?</legend>
+                  <div className="space-y-5">
+                  {TRACK_GROUPS.map((group) => (
+                  <div key={group.title} role="group" aria-label={group.title}>
+                  <p className="mb-2 font-display text-xl font-bold text-red">{group.title}</p>
                   <div className="grid gap-3 sm:grid-cols-2">
-                    {(Object.keys(TRACK_INFO) as RegistrationTrack[]).map((key) => {
+                    {group.tracks.map((key) => {
                       const closed = registrationState(key) !== 'open';
                       return (
                       <label
@@ -622,13 +632,16 @@ export const RegistrationModal: React.FC<RegistrationModalProps> = ({
                       >
                         <input type="radio" name="track" className="sr-only" disabled={closed} checked={track === key} onChange={() => handleTrackChange(key)} />
                         <span>
-                          <span className="block font-semibold leading-tight">{TRACK_LABELS[key]}</span>
+                          <span className="block font-semibold leading-tight">{TRACK_LABELS[key].replace('Warfare: ', '')}</span>
                           <span className="block text-sm text-white/60">{TRACK_INFO[key].note}</span>
                         </span>
                         <span className="shrink-0 font-display text-xl font-bold text-red">{registerLabel(key, TRACK_INFO[key].fee)}</span>
                       </label>
                       );
                     })}
+                  </div>
+                  </div>
+                  ))}
                   </div>
                 </fieldset>
 
