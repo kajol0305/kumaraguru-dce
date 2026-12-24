@@ -4,6 +4,7 @@ import { ContactLeadCard } from './ContactLeadCard';
 import { CountdownTimer } from './CountdownTimer';
 import {
   COMPETITION_GROUPS,
+  CONCLAVE_DESCRIPTION,
   DCE_CONTACTS,
   DceRoute,
   EXECUTIVE_SUMMARY,
@@ -25,20 +26,20 @@ const DAYS = [
   {
     date: '9',
     weekday: 'Tuesday',
-    who: 'NCC SD and SW cadets, civilians and working professionals',
+    who: 'NCC SD and SW cadets, students and civilians',
     what: 'Defence Conclave, culturals and competitions',
   },
   {
     date: '10',
     weekday: 'Wednesday',
-    who: 'NCC SD and SW cadets, civilians and working professionals',
+    who: 'NCC SD and SW cadets, students and civilians',
     what: 'Defence Conclave, culturals and competitions',
   },
   {
     date: '11',
     weekday: 'Thursday',
-    who: 'School students and JD / JW cadets',
-    what: 'Defence Conclave and expo, no registration fee. JD / JW cadets attend on Day 3 only.',
+    who: 'Only NCC JD and JW cadets',
+    what: 'Defence Conclave and expo, free entry. JD and JW cadets can attend only on this day.',
   },
 ];
 
@@ -241,14 +242,14 @@ export const DceOverviewPage: React.FC<DceOverviewPageProps> = ({ onNavigate, on
           <p className="kicker">Defence Conclave</p>
           <h2 className="h-section">Meet serving officers</h2>
           <p className="mt-4 text-lg text-white/75">
-            Talk directly with senior officers of the Army, Navy, Air Force, Coast Guard and Paramilitary Forces.
+            {CONCLAVE_DESCRIPTION}
           </p>
           <dl className="panel mt-6 divide-y divide-white/10 px-5">
             {[
-              ['NCC SD and SW cadets', 'Free'],
-              ['School students and JD / JW cadets (Day 3 only)', 'Free'],
-              ['Civilians and college students', '₹250'],
-              ['Working professionals', '₹500'],
+              ['NCC cadets (SD & SW)', 'Free'],
+              ['Students (non-NCC cadets)', '₹250'],
+              ['Civilians', '₹500'],
+              ['NCC cadets (JD & JW), Day 3 only', 'Free'],
             ].map(([who, price]) => (
               <div key={who} className="flex items-center justify-between gap-4 py-3">
                 <dt>{who}</dt>

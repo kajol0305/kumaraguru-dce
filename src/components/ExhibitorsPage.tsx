@@ -1,7 +1,7 @@
 import React from 'react';
 import { Check } from 'lucide-react';
 import { ContactLeadCard } from './ContactLeadCard';
-import { DCE_CONTACTS, DceRoute, STALL_BENEFITS, STALL_NOTES, STALL_PACKAGES } from '../data/dceData';
+import { DCE_CONTACTS, DceRoute, FOOD_STALL, STALL_BENEFITS, STALL_NOTES, STALL_PACKAGES } from '../data/dceData';
 import { RegistrationTrack } from '../types/registration';
 
 interface ExhibitorsPageProps {
@@ -38,6 +38,18 @@ export const ExhibitorsPage: React.FC<ExhibitorsPageProps> = ({ onNavigate, onOp
             </button>
           </article>
         ))}
+        <article className="panel flex flex-col gap-5 border-t-4 border-t-red p-6 sm:flex-row sm:items-center sm:justify-between md:col-span-3">
+          <div>
+            <h2 className="text-3xl">{FOOD_STALL.title}</h2>
+            <p className="mt-2 font-display text-6xl font-extrabold text-red">
+              {FOOD_STALL.price} <span className="font-sans text-lg font-semibold text-white/75">{FOOD_STALL.unit}</span>
+            </p>
+            <p className="mt-2 text-white/75">{FOOD_STALL.text}</p>
+          </div>
+          <button type="button" onClick={() => onOpenModal('sponsor', FOOD_STALL.option)} className="btn-ink shrink-0">
+            Book a food stall
+          </button>
+        </article>
       </section>
 
       <section className="grid items-start gap-10 lg:grid-cols-2">

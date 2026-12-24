@@ -18,6 +18,7 @@ import {
 } from 'lucide-react';
 import {
   COMPETITION_GROUPS,
+  FOOD_STALL,
   calculateRegistrationFee,
   formatFee,
   getRanksForWing,
@@ -74,10 +75,10 @@ const TRACK_GROUPS: { title: string; tracks: RegistrationTrack[] }[] = [
 ];
 
 const CATEGORY_OPTIONS: { id: ParticipantType; label: string }[] = [
-  { id: 'ncc-cadet', label: 'NCC cadet' },
-  { id: 'common', label: 'Civilian or college student' },
-  { id: 'working-professional', label: 'Working professional' },
-  { id: 'school-student', label: 'School student or JD / JW cadet (Day 3)' },
+  { id: 'ncc-cadet', label: 'NCC cadet (SD or SW)' },
+  { id: 'common', label: 'Student (non-NCC cadet)' },
+  { id: 'working-professional', label: 'Civilian' },
+  { id: 'school-student', label: 'NCC cadet (JD or JW), Day 3 only' },
 ];
 
 const PHONE_PATTERN = '[0-9+ \\-]{10,20}';
@@ -222,14 +223,14 @@ export const RegistrationModal: React.FC<RegistrationModalProps> = ({
   const isWarfare =
     track === 'warfare-drill' || track === 'warfare-ot' || track === 'warfare-fitness';
   const isSponsor = track === 'sponsor';
+  const isFoodStall = isSponsor && sponsorCategory === FOOD_STALL.option;
   const isConclave = track === 'visitor';
   const isQuiz = track === 'quiz';
   const isNccOnly = isWarfare || isQuiz;
   const isCompetition = isNccOnly || track === 'triquest';
   const effectiveParticipantType: ParticipantType = isNccOnly
     ? 'ncc-cadet'
-    : track === 'triquest' &&
-        (participantType === 'working-professional' || participantType === 'school-student')
+    : track === 'triquest' && participantType === 'school-student'
       ? 'common'
       : participantType;
   const isNccCadet = effectiveParticipantType === 'ncc-cadet';
@@ -247,7 +248,7 @@ export const RegistrationModal: React.FC<RegistrationModalProps> = ({
       setParticipantType('ncc-cadet');
     } else if (
       next === 'triquest' &&
-      (participantType === 'working-professional' || participantType === 'school-student')
+      participantType === 'school-student'
     ) {
       setParticipantType('common');
     }
@@ -436,23 +437,23 @@ export const RegistrationModal: React.FC<RegistrationModalProps> = ({
     : isConclave
       ? CATEGORY_OPTIONS
       : track === 'triquest'
-        ? CATEGORY_OPTIONS.slice(0, 2)
+        ? CATEGORY_OPTIONS.slice(0, 3)
         : [];
 
   const orgLabel = isSponsor
     ? 'Company or organisation'
     : effectiveParticipantType === 'working-professional'
-      ? 'Company or organisation'
+      ? 'Organisation or city'
       : effectiveParticipantType === 'school-student'
         ? 'School'
         : isNccCadet
           ? 'NCC unit and college'
-          : 'College or institution';
+          : 'College or school';
   const deptLabel =
     effectiveParticipantType === 'working-professional'
-      ? 'Designation and experience'
+      ? 'Occupation'
       : effectiveParticipantType === 'school-student'
-        ? 'Class (or JD / JW unit)'
+        ? 'Class and JD / JW unit'
         : 'Department and year';
 
   const goNext = (e: React.FormEvent) => {
@@ -728,6 +729,7 @@ export const RegistrationModal: React.FC<RegistrationModalProps> = ({
                           'Stall Exhibitor — 1 Day Stall (₹8,000)',
                           'Stall Exhibitor — 2 Days Stall (₹12,000)',
                           'Stall Exhibitor — 3 Days Stall (₹15,000)',
+                          FOOD_STALL.option,
                           'SSB Coaching Institution',
                           'Defence Start-up',
                         ].map((o) => (
@@ -802,9 +804,9 @@ export const RegistrationModal: React.FC<RegistrationModalProps> = ({
 
                 <label className="block">
                   <span className="label">
-                    {track === 'warfare-drill' ? 'Cadet names and regiment numbers' : 'Anything we should know? (optional)'}
+                    {track === 'warfare-drill' ? 'Cadet names and regiment numbers' : isFoodStall ? 'Which days, and what food will you sell?' : 'Anything we should know? (optional)'}
                   </span>
-                  <textarea className="field" rows={track === 'warfare-drill' ? 6 : 2} required={track === 'warfare-drill'} maxLength={700} placeholder={track === 'warfare-drill' ? 'One cadet per line' : ''} value={notes} onChange={(e) => setNotes(e.target.value)} />
+                  <textarea className="field" rows={track === 'warfare-drill' ? 6 : 2} required={track === 'warfare-drill' || isFoodStall} maxLength={700} placeholder={track === 'warfare-drill' ? 'One cadet per line' : ''} value={notes} onChange={(e) => setNotes(e.target.value)} />
                 </label>
               </form>
             ) : (

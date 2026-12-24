@@ -230,7 +230,7 @@ export const SPONSOR_AUDIENCE = {
   days: [
     { day: 'Day 1', who: 'College students, defence aspirants, NCC cadets' },
     { day: 'Day 2', who: 'College students, defence aspirants, NCC cadets' },
-    { day: 'Day 3', who: 'School students' },
+    { day: 'Day 3', who: 'NCC JD and JW cadets only' },
   ],
   note: 'Expected audience is a planning estimate, subject to registrations.',
 };
@@ -295,7 +295,8 @@ export const SPONSOR_VISIBILITY = {
   caveat:
     'Conceptual visualisations – actual branding placements will depend on the selected sponsorship package and event arrangements.',
 };
-export const SPONSOR_PACKAGES_NOTE = 'Stall bookings are separate.';
+export const SPONSOR_PACKAGES_NOTE =
+  'Stall bookings are separate. Food stalls are ₹10,000 per day, with electricity and water included.';
 
 /** Slide 12 */
 export const TAKEAWAY_SPONSORSHIP = {
@@ -342,6 +343,14 @@ export const STALL_PACKAGES: StallPackage[] = [
   { duration: '2 Days', price: '₹12,000' },
   { duration: '3 Days', price: '₹15,000' },
 ];
+
+export const FOOD_STALL = {
+  title: 'Food stall',
+  price: '₹10,000',
+  unit: 'per day',
+  text: 'Everything is included in the price, such as electricity and water.',
+  option: 'Food Stall (₹10,000 per day, all included)',
+};
 
 export const STALL_BENEFITS = [
   'Dedicated stall space',
@@ -396,12 +405,12 @@ export const EXECUTIVE_SUMMARY = {
   schedule: [
     {
       days: 'Feb 9 & 10, 2027',
-      audience: 'For NCC SD & SW Cadets and General Audience (Civilians)',
+      audience: 'For NCC SD & SW Cadets, Students and Civilians',
     },
     {
       days: 'Feb 11, 2027',
       audience:
-        'For School Students and JD / JW Cadets — Defence Conclave and Expo (Culturals subject to availability). No registration fee.',
+        'Only for NCC JD & JW Cadets — Defence Conclave and Expo (Culturals subject to availability). No registration fee.',
     },
   ],
 };
@@ -651,6 +660,9 @@ export const QUIZ_ROUNDS = [
   { round: 'Round 3', teams: '7 teams' },
 ];
 
+export const CONCLAVE_DESCRIPTION =
+  'The Defence Conclave brings you talks and interactive sessions with senior officers of the Army, Navy, Air Force, Coast Guard and Paramilitary Forces. Listen to their sessions, then ask your questions directly.';
+
 export const EVENT_PAGES: EventPageSpec[] = [
   {
     id: 'sessions',
@@ -659,18 +671,18 @@ export const EVENT_PAGES: EventPageSpec[] = [
     comingSoon: false,
     title: 'Defence Conclave',
     subtitle: 'Registration Opens Soon · Speaker Schedule Will Update Soon · Feb 9, 10 & 11, 2027',
-    audience: 'Working Professionals · Civilians · NCC Cadets · School Students & JD / JW Cadets',
-    feeSummary: 'Working Prof. ₹500 · Civilians ₹250 · School & NCC Free',
+    audience: 'NCC Cadets (SD & SW) · Students · Civilians · NCC Cadets (JD & JW, Day 3 only)',
+    feeSummary: 'NCC Free · Students ₹250 · Civilians ₹500',
     image: '/assets/DSC01575.jpg',
     overviewDesc:
-      'Direct interaction with senior military officers from the Indian Army, Navy, Air Force, Coast Guard & Paramilitary Forces — plus Cultural Performances across all 3 days (Subject to availability).',
+      `${CONCLAVE_DESCRIPTION} Cultural performances on all 3 days are subject to availability.`,
     registerTrack: 'visitor',
     highlights: [
-      'Direct interaction with senior military officers from Army, Navy, Air Force, Coast Guard & Paramilitary Forces',
+      'Conclave talks and interactive sessions with senior military officers from Army, Navy, Air Force, Coast Guard & Paramilitary Forces',
       'Cultural Performances across all 3 Expo Days (Feb 9, 10 & 11 — Subject to availability; performing Regiment / Military Unit will be revealed soon)',
-      'Feb 9 & 10, 2027: For Working Professionals (₹500), Civilians (₹250), and NCC SD & SW Cadets (Free)',
-      'Feb 11, 2027 (Day 3): For School Students and JD / JW Cadets — Defence Conclave and Expo (Free; Culturals subject to availability)',
-      'JD / JW Cadets can attend on Day 3 only',
+      'Feb 9 & 10, 2027: For NCC SD & SW Cadets (Free), Students who are not NCC cadets (₹250) and Civilians (₹500)',
+      'Feb 11, 2027 (Day 3): Only for NCC JD & JW Cadets — Defence Conclave and Expo (Free; Culturals subject to availability)',
+      'JD & JW Cadets can attend only on Day 3, not on Days 1 and 2',
       'Full speaker lineup & conclave timings: Will update soon',
     ],
     details: [
@@ -679,32 +691,16 @@ export const EVENT_PAGES: EventPageSpec[] = [
         points: [
           'Registration opens soon — full speaker lineup and session timings for Feb 9, 10 & 11, 2027 will be updated shortly.',
           'Culturals across all 3 Days (Subject to availability): Live cultural showcases (regimental/military unit performer reveal coming soon!).',
-          'Feb 9 & 10, 2027: Open to Working Professionals (₹500), Civilians / General Audience (₹250), and NCC SD & SW Cadets (Free).',
-          'Feb 11, 2027 (Day 3 only): For School Students and JD / JW Cadets — Defence Conclave and Expo (Culturals subject to availability; No registration fee).',
+          'Feb 9 & 10, 2027: Open to NCC SD & SW Cadets (Free), Students who are not NCC cadets (₹250) and Civilians (₹500).',
+          'Feb 11, 2027 (Day 3): Only for NCC JD & JW Cadets — Defence Conclave and Expo (Culturals subject to availability; No registration fee).',
         ],
       },
     ],
     feeBreakdown: [
-      {
-        label: 'NCC Cadets (SD & SW)',
-        fee: 'Free',
-        note: 'Valid NCC Regiment Number required during registration.',
-      },
-      {
-        label: 'School Students & JD / JW Cadets (Day 3 only)',
-        fee: 'Free',
-        note: 'Defence Conclave and expo on Day 3. Culturals are subject to availability.',
-      },
-      {
-        label: 'Civilians (General Audience)',
-        fee: '₹250',
-        note: 'Applies to civilian & non-NCC college participants attending Defence Conclave sessions.',
-      },
-      {
-        label: 'Working Professionals',
-        fee: '₹500',
-        note: 'Applies to working professionals attending Defence Conclave & Culturals.',
-      },
+      { label: 'NCC cadets (SD & SW)', fee: 'Free', note: 'Regiment number required during registration.' },
+      { label: 'Students (non-NCC cadets)', fee: '₹250', note: '9 and 10 February.' },
+      { label: 'Civilians', fee: '₹500', note: '9 and 10 February.' },
+      { label: 'NCC cadets (JD & JW), Day 3 only', fee: 'Free', note: '11 February only.' },
     ],
   },
   {
@@ -920,17 +916,21 @@ export function isPaymentQrUnlocked(params: {
   return lower.startsWith('paid') || lower.includes('free pass');
 }
 
+/**
+ * The ids are stored in Firestore and checked by its rules, so they keep their old names:
+ * common = student (₹250), working-professional = civilian (₹500), school-student = JD / JW cadet (free).
+ */
 export function formatParticipantTypeLabel(type: ParticipantType): string {
   switch (type) {
     case 'working-professional':
-      return 'Working Professional';
+      return 'Civilian';
     case 'school-student':
-      return 'School Student / JD & JW Cadet';
+      return 'NCC Cadet (JD / JW)';
     case 'common':
-      return 'Common Person';
+      return 'Student (non-NCC)';
     case 'ncc-cadet':
     default:
-      return 'NCC Cadet';
+      return 'NCC Cadet (SD / SW)';
   }
 }
 

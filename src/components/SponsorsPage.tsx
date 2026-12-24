@@ -74,6 +74,25 @@ export const SponsorsPage: React.FC<SponsorsPageProps> = ({ onNavigate, onOpenMo
     </header>
 
     <div className="wrap space-y-20 py-14">
+      {/* Online news comes first, then the legacy, then the rest of the media coverage */}
+      <section id="news" className="scroll-mt-24">
+        <h2 className="h-section">DCE 2026 in online news</h2>
+        <div className="mt-5 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          {MEDIA_ONLINE.map((m) => (
+            <article key={m.outlet} className="panel flex flex-col overflow-hidden">
+              <img src={m.image} alt={`Screenshot of the ${m.outlet} article`} loading="lazy" className="aspect-[11/10] w-full bg-white object-contain object-top" />
+              <div className="flex flex-1 flex-col p-5">
+                <h3 className="font-display text-2xl font-bold">{m.outlet}</h3>
+                <p className="mt-2 text-sm text-white/75">{m.text}</p>
+                <a href={m.url} target="_blank" rel="noreferrer" className="mt-auto inline-flex items-center gap-1.5 pt-4 font-semibold text-red hover:underline">
+                  {m.linkLabel} <ExternalLink className="h-4 w-4 shrink-0" />
+                </a>
+              </div>
+            </article>
+          ))}
+        </div>
+      </section>
+
       {/* Slide 4 */}
       <section>
         <p className="kicker">Credibility</p>
@@ -98,22 +117,6 @@ export const SponsorsPage: React.FC<SponsorsPageProps> = ({ onNavigate, onOpenMo
         <div className="mt-5 gap-10 space-y-4 text-white/80 lg:columns-2">
           {MEDIA_INTRO.map((p) => (
             <p key={p} className="break-inside-avoid">{p}</p>
-          ))}
-        </div>
-
-        <h3 className="mt-12 text-3xl">DCE 2026 in online news</h3>
-        <div className="mt-5 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-          {MEDIA_ONLINE.map((m) => (
-            <article key={m.outlet} className="panel flex flex-col overflow-hidden">
-              <img src={m.image} alt={`Screenshot of the ${m.outlet} article`} loading="lazy" className="aspect-[11/10] w-full bg-white object-contain object-top" />
-              <div className="flex flex-1 flex-col p-5">
-                <h4 className="font-display text-2xl font-bold">{m.outlet}</h4>
-                <p className="mt-2 text-sm text-white/75">{m.text}</p>
-                <a href={m.url} target="_blank" rel="noreferrer" className="mt-auto inline-flex items-center gap-1.5 pt-4 font-semibold text-red hover:underline">
-                  {m.linkLabel} <ExternalLink className="h-4 w-4 shrink-0" />
-                </a>
-              </div>
-            </article>
           ))}
         </div>
 
