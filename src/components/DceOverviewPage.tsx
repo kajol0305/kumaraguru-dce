@@ -73,12 +73,17 @@ export const DceOverviewPage: React.FC<DceOverviewPageProps> = ({ onNavigate, on
       {/* Hero: text sits over the dimmed artwork, then fades as the officers come into full view */}
       <div ref={ref} className="hero relative h-[150vh] sm:h-[180vh]">
         <section className="sticky top-0 flex h-[100dvh] items-center justify-center overflow-hidden px-4 pt-16">
-          <img
-            src="/assets/hero-dce-2027.jpg"
-            alt="Officers of the Indian Army, Navy and Air Force with the Defence Career Expo 2027 shield"
-            className="hero-art absolute inset-0 m-auto h-full w-full max-w-[1280px] object-cover object-[center_30%] md:object-contain md:object-bottom"
+          <div
+            className="absolute inset-0 flex items-center justify-center overflow-hidden md:items-end"
             style={{ filter: `brightness(${0.4 + reveal * 0.6})`, transform: `scale(${1.06 - reveal * 0.06})` }}
-          />
+          >
+            {/* Phones show the whole artwork, a little wider than the screen, as on the earlier site */}
+            <img
+              src="/assets/hero-dce-2027.jpg"
+              alt="Officers of the Indian Army, Navy and Air Force with the Defence Career Expo 2027 shield"
+              className="hero-art h-auto w-[138%] max-w-none md:h-full md:w-full md:max-w-[1280px] md:object-contain md:object-bottom"
+            />
+          </div>
           <div
             className="pointer-events-none absolute inset-0"
             style={{
@@ -95,8 +100,8 @@ export const DceOverviewPage: React.FC<DceOverviewPageProps> = ({ onNavigate, on
               pointerEvents: fade > 0.55 ? 'none' : 'auto',
             }}
           >
-            <p className="mx-auto inline-flex items-center gap-2 rounded-full border border-white/15 bg-ink/70 px-4 py-1.5 text-sm font-semibold backdrop-blur-md">
-              <span className="h-2 w-2 rounded-full bg-red" /> 7th edition · Vanguard: towards a stronger strategic horizon
+            <p className="mx-auto inline-block rounded-full border border-white/15 bg-ink/70 px-4 py-1.5 text-sm font-semibold backdrop-blur-md">
+              7th edition · Vanguard: towards a stronger strategic horizon
             </p>
             <h1 className="mt-5 font-display text-[clamp(3.4rem,10vw,7.5rem)] font-extrabold uppercase leading-[0.88]">
               Defence Career
@@ -153,7 +158,7 @@ export const DceOverviewPage: React.FC<DceOverviewPageProps> = ({ onNavigate, on
           <div className="flex flex-wrap items-end justify-between gap-4">
             <div>
               <p className="kicker">For NCC cadets and defence aspirants</p>
-              <h2 className="h-section">Compete</h2>
+              <h2 className="h-section">Competitions</h2>
             </div>
             <button type="button" onClick={() => onNavigate('/competitions')} className="btn-line btn-sm">
               Compare all four
@@ -196,7 +201,7 @@ export const DceOverviewPage: React.FC<DceOverviewPageProps> = ({ onNavigate, on
               ['Working professionals', '₹500'],
               ['Civilians and college students', '₹250'],
               ['NCC SD and SW cadets', 'Free'],
-              ['School students, 11 February', 'Free'],
+              ['School students and JD / JW cadets', 'Free'],
             ].map(([who, price]) => (
               <div key={who} className="flex items-center justify-between gap-4 py-3">
                 <dt>{who}</dt>

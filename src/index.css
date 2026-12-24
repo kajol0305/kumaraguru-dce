@@ -53,7 +53,7 @@
 
 /* Blend the artwork's light edges into the dark page */
 .hero-art {
-  mask-image: linear-gradient(to bottom, black 70%, transparent 97%);
+  mask-image: linear-gradient(to bottom, transparent 0%, black 14%, black 84%, transparent 92%);
 }
 @media (min-width: 768px) {
   .hero-art {

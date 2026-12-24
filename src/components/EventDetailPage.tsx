@@ -55,7 +55,7 @@ export const EventDetailPage: React.FC<EventDetailPageProps> = ({ spec, onNaviga
             <h1 className="text-4xl font-extrabold sm:text-6xl">{spec.title}</h1>
             <p className="mt-4 text-lg text-white/75">{spec.overviewDesc}</p>
             <button type="button" onClick={() => onOpenModal(spec.registerTrack)} className="btn-red mt-6">
-              Register, {isConclave ? 'free to ₹500' : spec.feeSummary}
+              {isConclave ? 'Register' : `Register, ${spec.feeSummary}`}
             </button>
           </div>
           <img src={spec.image} alt="" className="aspect-[3/2] w-full rounded-2xl object-cover" />
@@ -129,7 +129,9 @@ export const EventDetailPage: React.FC<EventDetailPageProps> = ({ spec, onNaviga
               {isConclave ? '9, 10 and 11 February 2027' : '9 and 10 February 2027'}
             </p>
             <p>Ramanandha Adigalar Auditorium, Kumaraguru Institutions</p>
-            <p className="mt-2 text-white/70">Bring your college or institution ID. NCC cadets also bring their regiment number.</p>
+            {!isConclave && spec.id !== 'triquest' && (
+              <p className="mt-2 text-white/70">Bring your college or institution ID. NCC cadets also bring their regiment number.</p>
+            )}
           </Section>
         </div>
 

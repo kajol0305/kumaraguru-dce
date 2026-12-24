@@ -54,7 +54,7 @@ const TRACK_LABELS: Record<RegistrationTrack, string> = {
 };
 
 const TRACK_INFO: Record<RegistrationTrack, { fee: string; note: string }> = {
-  visitor: { fee: 'Free to ₹500', note: 'Officer sessions and culturals' },
+  visitor: { fee: '', note: 'Officer sessions and culturals' },
   triquest: { fee: '₹500', note: 'SSB simulation, 50 entries' },
   'warfare-drill': { fee: '₹450', note: 'Per contingent, 25 teams' },
   'warfare-ot': { fee: '₹200', note: 'Obstacle course, 60 cadets' },
@@ -66,7 +66,7 @@ const CATEGORY_OPTIONS: { id: ParticipantType; label: string }[] = [
   { id: 'ncc-cadet', label: 'NCC cadet' },
   { id: 'common', label: 'Civilian or college student' },
   { id: 'working-professional', label: 'Working professional' },
-  { id: 'school-student', label: 'School student (11 Feb)' },
+  { id: 'school-student', label: 'School student or JD / JW cadet' },
 ];
 
 const PHONE_PATTERN = '[0-9+ \\-]{10,20}';

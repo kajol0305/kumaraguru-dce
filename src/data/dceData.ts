@@ -81,7 +81,7 @@ export const EXPO_IMPACT_STATS = [
   {
     value: '5,000+',
     label: 'Expected Footfall 2027',
-    detail: 'College Students, NCC Cadets, Aspirants & School Students',
+    detail: 'College Students, NCC Cadets, Aspirants, School Students & JD / JW Cadets',
   },
   {
     value: 'Tri-Service · Coast Guard · Paramilitary',
@@ -251,7 +251,6 @@ export const GALLERY_PHOTOS: string[] = [
   '/assets/DSC02921.jpg',
   '/assets/DSC02923.jpg',
   '/assets/DSC02937.jpg',
-  '/assets/DSC03049.jpg',
   '/assets/DSC03126.jpg',
   '/assets/DSC03156.jpg',
   '/assets/DSC03524.jpg',
@@ -515,7 +514,7 @@ export const EVENT_PAGES: EventPageSpec[] = [
     comingSoon: false,
     title: 'Defence Conclave',
     subtitle: 'Registration Open · Speaker Schedule Will Update Soon · Feb 9, 10 & 11, 2027',
-    audience: 'Working Professionals · Civilians · NCC Cadets · School Students',
+    audience: 'Working Professionals · Civilians · NCC Cadets · School Students & JD / JW Cadets',
     feeSummary: 'Working Prof. ₹500 · Civilians ₹250 · School & NCC Free',
     image: '/assets/DSC01575.jpg',
     overviewDesc:
@@ -541,7 +540,7 @@ export const EVENT_PAGES: EventPageSpec[] = [
     ],
     feeBreakdown: [
       {
-        label: 'Working Professionals (Feb 9 & 10)',
+        label: 'Working Professionals',
         fee: '₹500',
         note: 'Applies to working professionals attending Defence Conclave & Culturals.',
       },
@@ -551,7 +550,7 @@ export const EVENT_PAGES: EventPageSpec[] = [
         note: 'Applies to civilian & non-NCC college participants attending Defence Conclave sessions.',
       },
       {
-        label: 'School Students (Feb 11 · Conclave & Culturals)',
+        label: 'School Students & JD / JW Cadets',
         fee: 'NO FEE (₹0)',
         note: 'No registration fee for school students and School JD & JW (Subject to availability).',
       },
@@ -736,7 +735,7 @@ export function formatParticipantTypeLabel(type: ParticipantType): string {
     case 'working-professional':
       return 'Working Professional';
     case 'school-student':
-      return 'School Student';
+      return 'School Student / JD & JW Cadet';
     case 'common':
       return 'Common Person';
     case 'ncc-cadet':
