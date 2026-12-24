@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { onAuthStateChanged, signInWithPopup, User } from 'firebase/auth';
 import {
   addDoc,
@@ -10,19 +10,14 @@ import {
 } from 'firebase/firestore';
 import {
   AlertCircle,
-  ArrowRight,
-  CheckCircle2,
-  Clock,
-  CreditCard,
+  ArrowLeft,
+  Check,
   Loader2,
   Lock,
-  ShieldCheck,
-  User as UserIcon,
   X,
 } from 'lucide-react';
 import {
   calculateRegistrationFee,
-  EVENT_DATES,
   formatFee,
   getRanksForWing,
   isPaymentQrUnlocked,
@@ -37,7 +32,7 @@ import {
   RegistrationTrack,
   UserProfile,
 } from '../types/registration';
-import { DceAccentStripe } from './BrandMarks';
+import { DceAccentStripe, DceLogoMark } from './BrandMarks';
 import { PaymentConfirmationCard } from './PaymentConfirmationCard';
 import { buildRegistrationQrPayload, QrPassCard } from './QrPassCard';
 
@@ -50,13 +45,33 @@ interface RegistrationModalProps {
 }
 
 const TRACK_LABELS: Record<RegistrationTrack, string> = {
-  'warfare-drill': 'Warfare: Drill (₹450)',
-  'warfare-ot': 'Warfare: OT (₹200)',
-  'warfare-fitness': 'Warfare: Fitness Challenge (₹250)',
-  triquest: 'TriQuest · Max 50 Entries (₹500)',
-  visitor: 'Defence Conclave (₹0–₹500)',
-  sponsor: 'Sponsor / Stall Exhibitor',
+  'warfare-drill': 'Warfare: Drill',
+  'warfare-ot': 'Warfare: Obstacle Training',
+  'warfare-fitness': 'Warfare: Fitness Challenge',
+  triquest: 'TriQuest',
+  visitor: 'Defence Conclave',
+  sponsor: 'Sponsor or stall',
 };
+
+const TRACK_INFO: Record<RegistrationTrack, { fee: string; note: string }> = {
+  visitor: { fee: 'Free to ₹500', note: 'Officer sessions and culturals' },
+  triquest: { fee: '₹500', note: 'SSB simulation, 50 entries' },
+  'warfare-drill': { fee: '₹450', note: 'Per contingent, 25 teams' },
+  'warfare-ot': { fee: '₹200', note: 'Obstacle course, 60 cadets' },
+  'warfare-fitness': { fee: '₹250', note: 'Challenges given on the spot' },
+  sponsor: { fee: 'Enquiry', note: 'Partner or exhibit' },
+};
+
+const CATEGORY_OPTIONS: { id: ParticipantType; label: string }[] = [
+  { id: 'ncc-cadet', label: 'NCC cadet' },
+  { id: 'common', label: 'Civilian or college student' },
+  { id: 'working-professional', label: 'Working professional' },
+  { id: 'school-student', label: 'School student (11 Feb)' },
+];
+
+const PHONE_PATTERN = '[0-9+ \\-]{10,20}';
+
+type Step = 'event' | 'details' | 'review';
 
 function generateReferenceId(track: RegistrationTrack): string {
   const prefixes: Record<RegistrationTrack, string> = {
@@ -101,6 +116,7 @@ export const RegistrationModal: React.FC<RegistrationModalProps> = ({
   const [declarationAccepted, setDeclarationAccepted] = useState(false);
   const [submitting, setSubmitting] = useState(false);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
+  const [step, setStep] = useState<Step>('event');
   const [savedRef, setSavedRef] = useState<{
     docId: string;
     referenceId: string;
@@ -138,7 +154,25 @@ export const RegistrationModal: React.FC<RegistrationModalProps> = ({
     setSavedRef(null);
     setErrorMsg(null);
     setDeclarationAccepted(false);
+    setStep('event');
   }, [initialTrack, initialSponsorCategory, isOpen]);
+
+  // Close on Escape and stop the page behind from scrolling
+  useEffect(() => {
+    if (!isOpen) return;
+    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && onClose();
+    window.addEventListener('keydown', onKey);
+    document.body.style.overflow = 'hidden';
+    return () => {
+      window.removeEventListener('keydown', onKey);
+      document.body.style.overflow = '';
+    };
+  }, [isOpen, onClose]);
+
+  const scrollRef = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    scrollRef.current?.scrollTo(0, 0);
+  }, [step, savedRef?.docId, savedRef?.paymentStatus]);
 
   // Prefill Google name/email and saved profile fields when signed in
   useEffect(() => {
@@ -342,651 +376,438 @@ export const RegistrationModal: React.FC<RegistrationModalProps> = ({
   };
 
   const trackLabel = TRACK_LABELS[track] || track;
+  const fee = isSponsor ? 'Enquiry' : feeAmount === 0 ? 'Free' : `₹${feeAmount}`;
+  const categoryLabel = CATEGORY_OPTIONS.find((c) => c.id === effectiveParticipantType)?.label ?? '';
+
+  const unlocked =
+    !!savedRef &&
+    isPaymentQrUnlocked({
+      feeAmount: savedRef.feeAmount,
+      track: savedRef.track,
+      paymentStatus: savedRef.paymentStatus,
+      qrPayload: savedRef.qrPayload,
+    });
+
+  const needsPayment = savedRef ? savedRef.feeAmount > 0 : !isSponsor && feeAmount > 0;
+  const stepNames = [
+    'Choose event',
+    'Your details',
+    'Review',
+    ...(needsPayment ? ['Payment'] : []),
+    isSponsor ? 'Done' : 'Entry pass',
+  ];
+  const current = savedRef
+    ? unlocked
+      ? stepNames.length - 1
+      : 3
+    : { event: 0, details: 1, review: 2 }[step];
+
+  const categories = isWarfare
+    ? []
+    : isConclave
+      ? CATEGORY_OPTIONS
+      : track === 'triquest'
+        ? CATEGORY_OPTIONS.slice(0, 2)
+        : [];
+
+  const orgLabel = isSponsor
+    ? 'Company or organisation'
+    : effectiveParticipantType === 'working-professional'
+      ? 'Company or organisation'
+      : effectiveParticipantType === 'school-student'
+        ? 'School'
+        : isNccCadet
+          ? 'NCC unit and college'
+          : 'College or institution';
+  const deptLabel =
+    effectiveParticipantType === 'working-professional'
+      ? 'Designation and experience'
+      : effectiveParticipantType === 'school-student'
+        ? 'Class (or JD / JW unit)'
+        : 'Department and year';
+
+  const goNext = (e: React.FormEvent) => {
+    e.preventDefault();
+    setErrorMsg(null);
+    setStep(step === 'event' ? 'details' : 'review');
+  };
+
+  const review: [string, string][] = [
+    ['Event', trackLabel],
+    ...(isSponsor ? [['Package', sponsorCategory] as [string, string]] : [['Category', categoryLabel] as [string, string]]),
+    ['Name', fullName],
+    ['Email', email],
+    ['Phone', phone],
+    ...(!isSponsor ? [['Emergency contact', alternatePhone], ['Gender', gender]] as [string, string][] : []),
+    [orgLabel, organization],
+    ...(!isSponsor ? [[deptLabel, departmentYear] as [string, string]] : []),
+    ...(!isSponsor && regimentNumber ? [['Regiment number', regimentNumber] as [string, string]] : []),
+    ...(!isSponsor && isNccCadet && isCompetition ? [['Wing and rank', `${nccWing}, ${nccRank}`] as [string, string]] : []),
+    ...(track === 'warfare-drill' ? [['Contingent', contingentSize] as [string, string]] : []),
+    ...(notes ? [[track === 'warfare-drill' ? 'Members' : 'Notes', notes] as [string, string]] : []),
+  ];
+
+  const openProfile = () => {
+    onClose();
+    onOpenProfile?.();
+  };
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#252525]/85 backdrop-blur-sm"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-ink/80 sm:p-4"
       role="dialog"
       aria-modal="true"
       aria-labelledby="dce-modal-title"
     >
-      <div className="relative w-full max-w-3xl rounded-3xl bg-[#ffffff] text-[#252525] shadow-2xl border border-[#252525]/15 overflow-hidden max-h-[92vh] flex flex-col">
-        <DceAccentStripe heightClass="h-1.5" />
-
-        <div className="px-6 py-4 bg-[#252525] text-[#ffffff] flex items-center justify-between gap-4">
-          <div>
-            <span className="text-[10px] font-extrabold uppercase tracking-widest text-[#cc332e]">
-              Defence Career Expo 2027 · {EVENT_DATES}
-            </span>
-            <h3 id="dce-modal-title" className="text-xl font-black text-[#ffffff]">
-              DCE Registration &amp; Digital Pass
-            </h3>
+      <div className="relative flex h-[100dvh] w-full max-w-5xl overflow-hidden bg-white text-ink shadow-2xl sm:h-[min(92dvh,760px)] sm:rounded-xl">
+        {/* Side panel: progress and what you are paying for */}
+        <aside className="hidden w-72 shrink-0 flex-col bg-ink text-white md:flex">
+          <div className="flex items-center gap-3 p-6">
+            <DceLogoMark className="h-12 w-12" />
+            <p className="font-display text-xl font-bold leading-tight">
+              DCE 2027
+              <span className="block font-sans text-sm font-normal text-white/60">9 to 11 February</span>
+            </p>
           </div>
-          <button
-            type="button"
-            onClick={onClose}
-            aria-label="Close modal"
-            className="p-2 rounded-full text-white/70 hover:text-white hover:bg-white/10 transition-colors"
-          >
-            <X className="w-5 h-5" />
-          </button>
-        </div>
 
-        <div className="p-6 overflow-y-auto space-y-5">
-          {/* Mandatory Google Sign-In Gate First */}
-          {!authUser ? (
-            <div className="rounded-2xl bg-[#161616] text-[#ffffff] p-8 text-center space-y-4 border-2 border-[#cc332e]/50">
-              <div className="w-12 h-12 rounded-2xl bg-[#cc332e]/20 text-[#cc332e] flex items-center justify-center mx-auto">
-                <Lock className="w-6 h-6" />
-              </div>
-              <div className="space-y-1.5">
-                <div className="text-[11px] font-extrabold uppercase tracking-widest text-[#cc332e]">
-                  Step 1 Required
-                </div>
-                <h4 className="text-2xl font-black">Sign In With Google First</h4>
-                <p className="text-xs sm:text-sm text-white/75 max-w-md mx-auto leading-relaxed">
-                  Sign in with your Google account to unlock registration. Once registered, your unique <strong>Entry QR Code Pass</strong> is generated and saved permanently to your Profile Dashboard.
+          <ol className="space-y-1 px-6">
+            {stepNames.map((name, i) => (
+              <li key={name} aria-current={i === current ? 'step' : undefined} className="flex items-center gap-3 py-2">
+                <span
+                  className={`flex h-7 w-7 items-center justify-center rounded-full border-2 text-sm font-bold ${
+                    i === current
+                      ? 'border-red bg-red'
+                      : i < current
+                        ? 'border-white bg-white text-ink'
+                        : 'border-white/30 text-white/50'
+                  }`}
+                >
+                  {i < current ? <Check className="h-4 w-4" /> : i + 1}
+                </span>
+                <span className={i <= current ? 'font-semibold' : 'text-white/50'}>{name}</span>
+              </li>
+            ))}
+          </ol>
+
+          <div className="mt-auto border-t border-white/15 p-6">
+            <p className="text-white/70">{savedRef ? TRACK_LABELS[savedRef.track] : trackLabel}</p>
+            <p className="font-display text-5xl font-extrabold">
+              {savedRef ? (savedRef.track === 'sponsor' ? 'Enquiry' : savedRef.feeAmount ? `₹${savedRef.feeAmount}` : 'Free') : fee}
+            </p>
+            {!savedRef && !isSponsor && !isWarfare && <p className="text-sm text-white/60">{categoryLabel}</p>}
+          </div>
+          <DceAccentStripe heightClass="h-2" />
+        </aside>
+
+        <div className="flex min-w-0 flex-1 flex-col">
+          <header className="flex items-center justify-between gap-3 border-b border-ink/10 px-5 py-3 sm:px-8">
+            <div className="min-w-0">
+              <h2 id="dce-modal-title" className="text-2xl sm:text-3xl">
+                {!authUser ? 'Register' : savedRef && unlocked ? (savedRef.track === 'sponsor' ? 'Enquiry received' : 'Your entry pass') : stepNames[current]}
+              </h2>
+              {authUser && (
+                <p className="truncate text-sm text-ink/60">
+                  Signed in as {authUser.email}
                 </p>
-              </div>
-
-              {errorMsg && (
-                <div className="rounded-xl bg-[#cc332e]/20 border border-[#cc332e] p-3 text-xs text-[#ffffff]">
-                  {errorMsg}
-                </div>
               )}
-
-              <button
-                type="button"
-                onClick={handleGoogleSignIn}
-                disabled={signingIn}
-                className="btn-shine inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full bg-[#cc332e] hover:bg-[#b52b27] text-[#ffffff] text-sm font-extrabold transition-colors shadow-xl"
-              >
-                {signingIn ? (
-                  <>
-                    <Loader2 className="w-4 h-4 animate-spin" />
-                    <span>Signing in with Google...</span>
-                  </>
-                ) : (
-                  <>
-                    <UserIcon className="w-4 h-4" />
-                    <span>Sign In With Google to Register</span>
-                    <ArrowRight className="w-4 h-4" />
-                  </>
-                )}
-              </button>
             </div>
-          ) : (
-            <>
-              {/* Verified Google User Pill */}
-              <div className="rounded-2xl bg-[#252525]/[0.05] border border-[#252525]/15 px-4 py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs">
-                <div className="flex items-center gap-2.5 min-w-0">
-                  {authUser.photoURL ? (
-                    <img
-                      src={authUser.photoURL}
-                      alt={authUser.displayName || 'User'}
-                      referrerPolicy="no-referrer"
-                      className="w-7 h-7 rounded-full border border-[#cc332e]"
-                    />
-                  ) : (
-                    <UserIcon className="w-5 h-5 text-[#cc332e]" />
-                  )}
-                  <span className="font-bold truncate">
-                    Signed in as {authUser.displayName || authUser.email}
-                  </span>
-                  <span className="hidden sm:inline text-[#252525]/60 truncate">
-                    ({authUser.email})
-                  </span>
-                </div>
-                {onOpenProfile && (
-                  <button
-                    type="button"
-                    onClick={() => {
-                      onClose();
-                      onOpenProfile();
-                    }}
-                    className="font-extrabold text-[#cc332e] hover:underline"
-                  >
-                    Open Profile &amp; QR Passes →
-                  </button>
+            <button type="button" onClick={onClose} aria-label="Close" className="rounded-md p-2 hover:bg-ink hover:text-white">
+              <X className="h-6 w-6" />
+            </button>
+          </header>
+          {authUser && (
+            <div className="h-1 bg-ink/10 md:hidden">
+              <div className="h-full bg-red transition-all" style={{ width: `${((current + 1) / stepNames.length) * 100}%` }} />
+            </div>
+          )}
+
+          <div ref={scrollRef} className="flex-1 overflow-y-auto px-5 py-6 sm:px-8">
+            {errorMsg && (
+              <p role="alert" className="notice mb-5 flex gap-2">
+                <AlertCircle className="h-5 w-5 shrink-0 text-red" /> {errorMsg}
+              </p>
+            )}
+
+            {!authUser ? (
+              <div className="mx-auto max-w-sm space-y-5 py-10 text-center">
+                <Lock className="mx-auto h-10 w-10 text-red" />
+                <h3 className="text-3xl">Sign in to register</h3>
+                <p className="text-ink/70">
+                  Your entry pass is saved to your Google account, so you can open it again on any device.
+                </p>
+                <button type="button" onClick={handleGoogleSignIn} disabled={signingIn} className="btn-red w-full">
+                  {signingIn && <Loader2 className="h-5 w-5 animate-spin" />}
+                  {signingIn ? 'Signing in…' : 'Continue with Google'}
+                </button>
+              </div>
+            ) : savedRef ? (
+              <div className="mx-auto max-w-xl space-y-5">
+                {unlocked && savedRef.track === 'sponsor' ? (
+                  <div className="space-y-2 py-6 text-center">
+                    <h3 className="text-3xl">Thank you, {savedRef.fullName}</h3>
+                    <p>Your reference is <strong>{savedRef.referenceId}</strong>. The sponsorship lead will contact you.</p>
+                  </div>
+                ) : unlocked ? (
+                  <QrPassCard
+                    referenceId={savedRef.referenceId}
+                    fullName={savedRef.fullName}
+                    track={savedRef.track}
+                    trackLabel={TRACK_LABELS[savedRef.track]}
+                    feeLabel={savedRef.feeAmount ? savedRef.feeLabel : 'Free entry'}
+                    regimentNumber={savedRef.regimentNumber}
+                    organization={savedRef.organization}
+                    paymentStatus={savedRef.feeAmount ? savedRef.paymentStatus : undefined}
+                    qrPayload={savedRef.qrPayload}
+                  />
+                ) : (
+                  <PaymentConfirmationCard
+                    docId={savedRef.docId}
+                    uid={authUser.uid}
+                    referenceId={savedRef.referenceId}
+                    fullName={savedRef.fullName}
+                    track={savedRef.track}
+                    trackLabel={TRACK_LABELS[savedRef.track]}
+                    feeLabel={savedRef.feeLabel}
+                    regimentNumber={savedRef.regimentNumber}
+                    organization={savedRef.organization}
+                    onConfirmed={(nextPaymentStatus, nextQrPayload) =>
+                      setSavedRef((prev) =>
+                        prev ? { ...prev, paymentStatus: nextPaymentStatus, qrPayload: nextQrPayload } : prev
+                      )
+                    }
+                  />
                 )}
               </div>
-
-              {/* Event / Competition Selection */}
-              <div>
-                <div className="text-[11px] font-extrabold uppercase tracking-wider text-[#252525]/60 mb-2">
-                  Select Competition / Event
-                </div>
-                <div className="flex flex-wrap gap-2">
-                  {(Object.keys(TRACK_LABELS) as RegistrationTrack[]).map((key) => (
-                    <button
-                      key={key}
-                      type="button"
-                      onClick={() => handleTrackChange(key)}
-                      className={`px-3.5 py-2 rounded-full text-xs font-extrabold transition-colors border ${
-                        track === key
-                          ? 'bg-[#cc332e] text-[#ffffff] border-[#cc332e]'
-                          : 'bg-[#ffffff] text-[#252525] border-[#252525]/20 hover:border-[#cc332e]'
-                      }`}
-                    >
-                      {TRACK_LABELS[key]}
-                    </button>
-                  ))}
-                </div>
-              </div>
-
-              {isConclave && !savedRef && (
-                <div className="rounded-2xl bg-[#252525]/[0.04] border border-[#252525]/15 px-4 py-3 flex items-start gap-2.5 text-xs text-[#252525]/85">
-                  <Clock className="w-4 h-4 text-[#cc332e] shrink-0 mt-0.5" />
-                  <span>
-                    <strong>Defence Conclave &amp; Culturals ({EVENT_DATES}):</strong> Registration is open now for <strong>Working Professionals (₹500)</strong>, <strong>Civilians (₹250)</strong>, <strong>NCC Cadets (Free)</strong>, and <strong>School Students (Feb 11 · Free)</strong>. Speaker lineup will update soon.
-                  </span>
-                </div>
-              )}
-
-              {!isSponsor && !savedRef && (
-                <div className="rounded-2xl bg-[#252525] text-[#ffffff] p-4 space-y-3">
-                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                    <div>
-                      <div className="text-[10px] font-bold uppercase tracking-widest text-white/60">
-                        Participant Category
-                      </div>
-                      {isWarfare ? (
-                        <div className="text-xs font-bold text-white/90 mt-1 space-y-1">
-                          <div>
-                            NCC Cadets Only (Regiment Number, Unit, Wing &amp; Rank Required)
-                          </div>
-                          {track === 'warfare-drill' && (
-                            <div className="inline-block px-2.5 py-1 rounded-lg bg-[#cc332e]/25 border border-[#cc332e]/50 text-[#ffffff] text-[11px]">
-                              Note: Only 1 person (Contingent Commander) needs to register per contingent.
-                            </div>
-                          )}
-                        </div>
-                      ) : isConclave ? (
-                        <div className="mt-1.5 flex flex-wrap gap-1.5">
-                          {(
-                            [
-                              { id: 'working-professional', label: 'Working Professional (₹500)' },
-                              { id: 'common', label: 'Civilian / College (₹250)' },
-                              { id: 'ncc-cadet', label: 'NCC Cadet (Free)' },
-                              { id: 'school-student', label: 'School Student · Feb 11 (Free)' },
-                            ] as const
-                          ).map((cat) => (
-                            <button
-                              key={cat.id}
-                              type="button"
-                              onClick={() => setParticipantType(cat.id)}
-                              className={`px-3 py-1 rounded-full text-xs font-bold transition-colors ${
-                                effectiveParticipantType === cat.id
-                                  ? 'bg-[#cc332e] text-[#ffffff]'
-                                  : 'bg-white/10 text-white/80 hover:text-white'
-                              }`}
-                            >
-                              {cat.label}
-                            </button>
-                          ))}
-                        </div>
-                      ) : (
-                        <div className="mt-1.5 inline-flex rounded-full bg-white/10 p-1 gap-1">
-                          <button
-                            type="button"
-                            onClick={() => setParticipantType('ncc-cadet')}
-                            className={`px-3.5 py-1 rounded-full text-xs font-bold transition-colors ${
-                              isNccCadet
-                                ? 'bg-[#cc332e] text-[#ffffff]'
-                                : 'text-white/75 hover:text-white'
-                            }`}
-                          >
-                            NCC Cadet
-                          </button>
-                          <button
-                            type="button"
-                            onClick={() => setParticipantType('common')}
-                            className={`px-3.5 py-1 rounded-full text-xs font-bold transition-colors ${
-                              !isNccCadet
-                                ? 'bg-[#cc332e] text-[#ffffff]'
-                                : 'text-white/75 hover:text-white'
-                            }`}
-                          >
-                            Common Person
-                          </button>
-                        </div>
-                      )}
-                    </div>
-
-                    <div className="sm:text-right shrink-0">
-                      <div className="text-[10px] font-bold uppercase tracking-widest text-white/60">
-                        Registration Fee
-                      </div>
-                      <div className="text-2xl font-black text-[#cc332e]">{feeLabel}</div>
-                    </div>
+            ) : step === 'event' ? (
+              <form id="reg-step" onSubmit={goNext} className="space-y-7">
+                <fieldset>
+                  <legend className="label">What are you registering for?</legend>
+                  <div className="grid gap-3 sm:grid-cols-2">
+                    {(Object.keys(TRACK_INFO) as RegistrationTrack[]).map((key) => (
+                      <label
+                        key={key}
+                        className={`flex cursor-pointer items-start justify-between gap-3 rounded-lg border-2 p-4 focus-within:ring-2 focus-within:ring-red ${
+                          track === key ? 'border-red bg-red/5' : 'border-ink/15 hover:border-ink/50'
+                        }`}
+                      >
+                        <input type="radio" name="track" className="sr-only" checked={track === key} onChange={() => handleTrackChange(key)} />
+                        <span>
+                          <span className="block font-semibold leading-tight">{TRACK_LABELS[key]}</span>
+                          <span className="block text-sm text-ink/60">{TRACK_INFO[key].note}</span>
+                        </span>
+                        <span className="shrink-0 font-display text-xl font-bold text-red">{TRACK_INFO[key].fee}</span>
+                      </label>
+                    ))}
                   </div>
+                </fieldset>
 
-                  <div className="pt-2.5 border-t border-white/10 flex items-start gap-2.5 text-xs text-white/80">
-                    <CreditCard className="w-4 h-4 text-[#cc332e] shrink-0 mt-0.5" />
-                    <span>
-                      <strong className="text-[#ffffff]">QR Pass &amp; Fee Payment:</strong>{' '}
-                      {feeAmount > 0
-                        ? 'Submit your details first, complete fee payment on events.kumaraguru.in, and confirm your Transaction ID to generate your Entry QR Pass.'
-                        : 'Submit this registration form to generate your free Entry QR Pass immediately.'}
-                    </span>
-                  </div>
-                </div>
-              )}
+                {categories.length > 0 && (
+                  <fieldset>
+                    <legend className="label">You are a</legend>
+                    <div className="flex flex-wrap gap-2">
+                      {categories.map((c) => (
+                        <label
+                          key={c.id}
+                          className={`cursor-pointer rounded-md border-2 px-4 py-2 font-semibold focus-within:ring-2 focus-within:ring-red ${
+                            effectiveParticipantType === c.id ? 'border-ink bg-ink text-white' : 'border-ink/15 hover:border-ink/50'
+                          }`}
+                        >
+                          <input type="radio" name="category" className="sr-only" checked={effectiveParticipantType === c.id} onChange={() => setParticipantType(c.id)} />
+                          {c.label}
+                        </label>
+                      ))}
+                    </div>
+                  </fieldset>
+                )}
 
-              {errorMsg && (
-                <div className="rounded-2xl bg-[#cc332e]/10 border border-[#cc332e]/30 p-4 flex items-start gap-3 text-xs sm:text-sm text-[#cc332e] font-medium">
-                  <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" />
-                  <span>{errorMsg}</span>
-                </div>
-              )}
-
-              {savedRef ? (
-                <div className="space-y-4">
-                  {isPaymentQrUnlocked({
-                    feeAmount: savedRef.feeAmount,
-                    track: savedRef.track,
-                    paymentStatus: savedRef.paymentStatus,
-                    qrPayload: savedRef.qrPayload,
-                  }) ? (
+                {isWarfare && (
+                  <p className="notice">
+                    For NCC cadets only. Keep your regiment number ready.
+                    {track === 'warfare-drill' && ' The contingent commander registers once for the whole team.'}
+                  </p>
+                )}
+              </form>
+            ) : step === 'details' ? (
+              <form id="reg-step" onSubmit={goNext} className="space-y-8">
+                <fieldset className="grid gap-4 sm:grid-cols-2">
+                  <legend className="mb-3 font-display text-2xl font-bold">
+                    {isSponsor ? 'Contact person' : track === 'warfare-drill' ? 'Contingent commander' : 'About you'}
+                  </legend>
+                  <label>
+                    <span className="label">Full name</span>
+                    <input className="field" required maxLength={120} autoComplete="name" value={fullName} onChange={(e) => setFullName(e.target.value)} />
+                  </label>
+                  <label>
+                    <span className="label">Email</span>
+                    <input className="field" type="email" required maxLength={160} autoComplete="email" value={email} onChange={(e) => setEmail(e.target.value)} />
+                  </label>
+                  <label>
+                    <span className="label">Phone / WhatsApp</span>
+                    <input className="field" type="tel" required maxLength={20} pattern={PHONE_PATTERN} title="Enter at least 10 digits" autoComplete="tel" placeholder="10-digit mobile number" value={phone} onChange={(e) => setPhone(e.target.value)} />
+                  </label>
+                  {!isSponsor && (
                     <>
-                      <div className="rounded-2xl bg-[#252525]/[0.04] border border-[#252525]/15 p-4 flex items-center gap-3">
-                        <CheckCircle2 className="w-7 h-7 text-[#cc332e] shrink-0" />
-                        <div>
-                          <div className="text-sm font-black text-[#252525]">
-                            Payment Confirmed &amp; Entry QR Generated
-                          </div>
-                          <div className="text-xs text-[#252525]/70">
-                            Present this QR Pass at check-in. It is saved permanently to your Profile Dashboard.
-                          </div>
-                        </div>
-                      </div>
-
-                      <QrPassCard
-                        referenceId={savedRef.referenceId}
-                        fullName={savedRef.fullName}
-                        track={savedRef.track}
-                        trackLabel={TRACK_LABELS[savedRef.track] || savedRef.track}
-                        feeLabel={savedRef.feeLabel}
-                        regimentNumber={savedRef.regimentNumber}
-                        organization={savedRef.organization}
-                        paymentStatus={savedRef.paymentStatus}
-                        qrPayload={savedRef.qrPayload}
-                      />
+                      <label>
+                        <span className="label">Emergency contact</span>
+                        <input className="field" type="tel" required maxLength={20} pattern={PHONE_PATTERN} title="Enter at least 10 digits" placeholder="Parent or guardian" value={alternatePhone} onChange={(e) => setAlternatePhone(e.target.value)} />
+                      </label>
+                      <label>
+                        <span className="label">Gender</span>
+                        <select className="field" value={gender} onChange={(e) => setGender(e.target.value)}>
+                          <option>Male</option>
+                          <option>Female</option>
+                          <option>Other</option>
+                        </select>
+                      </label>
                     </>
-                  ) : (
-                    <PaymentConfirmationCard
-                      docId={savedRef.docId}
-                      uid={authUser.uid}
-                      referenceId={savedRef.referenceId}
-                      fullName={savedRef.fullName}
-                      track={savedRef.track}
-                      trackLabel={TRACK_LABELS[savedRef.track] || savedRef.track}
-                      feeLabel={savedRef.feeLabel}
-                      regimentNumber={savedRef.regimentNumber}
-                      organization={savedRef.organization}
-                      onConfirmed={(nextPaymentStatus, nextQrPayload) => {
-                        setSavedRef((prev) =>
-                          prev
-                            ? {
-                                ...prev,
-                                paymentStatus: nextPaymentStatus,
-                                qrPayload: nextQrPayload,
-                              }
-                            : prev
-                        );
-                      }}
-                    />
                   )}
+                </fieldset>
 
-                  <div className="flex flex-wrap items-center justify-center gap-3 pt-1">
-                        {onOpenProfile && (
-                          <button
-                            type="button"
-                            onClick={() => {
-                              onClose();
-                              onOpenProfile();
-                            }}
-                            className="px-6 py-2.5 rounded-full bg-[#252525] hover:bg-[#cc332e] text-[#ffffff] text-xs font-bold transition-colors"
-                          >
-                            View in Profile Dashboard
-                          </button>
-                        )}
-                        <button
-                          type="button"
-                          onClick={onClose}
-                          className="px-5 py-2.5 rounded-full border border-[#252525]/25 text-xs font-bold text-[#252525]"
-                        >
-                          Done
-                        </button>
-                      </div>
+                <fieldset className="grid gap-4 sm:grid-cols-2">
+                  <legend className="mb-3 font-display text-2xl font-bold">{isSponsor ? 'Organisation' : 'Where you are from'}</legend>
+                  <label>
+                    <span className="label">{orgLabel}</span>
+                    <input className="field" required maxLength={160} value={organization} onChange={(e) => setOrganization(e.target.value)} placeholder={isNccCadet && !isSponsor ? '4 TN BN NCC, KCT' : ''} />
+                  </label>
+                  {isSponsor ? (
+                    <label>
+                      <span className="label">Package</span>
+                      <select className="field" value={sponsorCategory} onChange={(e) => setSponsorCategory(e.target.value)}>
+                        {[
+                          'Title Sponsor',
+                          'Diamond Sponsor (₹1,00,000)',
+                          'Gold Sponsor (₹70,000)',
+                          'Silver Sponsor (₹35,000)',
+                          'Takeaway Sponsorship',
+                          'Stall Exhibitor — 1 Day Stall (₹8,000)',
+                          'Stall Exhibitor — 2 Days Stall (₹12,000)',
+                          'Stall Exhibitor — 3 Days Stall (₹15,000)',
+                          'SSB Coaching Institution',
+                          'Defence Start-up',
+                        ].map((o) => (
+                          <option key={o}>{o}</option>
+                        ))}
+                      </select>
+                    </label>
+                  ) : (
+                    <label>
+                      <span className="label">{deptLabel}</span>
+                      <input className="field" required maxLength={100} value={departmentYear} onChange={(e) => setDepartmentYear(e.target.value)} />
+                    </label>
+                  )}
+                </fieldset>
+
+                {!isSponsor && isNccCadet && (
+                  <fieldset className="grid gap-4 sm:grid-cols-3">
+                    <legend className="mb-3 font-display text-2xl font-bold">NCC details</legend>
+                    <label>
+                      <span className="label">Regiment number</span>
+                      <input className="field" required maxLength={60} autoCapitalize="characters" placeholder="TN20SDA123456" value={regimentNumber} onChange={(e) => setRegimentNumber(e.target.value)} />
+                    </label>
+                    <label>
+                      <span className="label">Wing</span>
+                      <select
+                        className="field"
+                        value={nccWing}
+                        onChange={(e) => {
+                          const nextWing = normalizeNccWing(e.target.value);
+                          setNccWing(nextWing);
+                          setNccRank((prev) => normalizeRankForWing(nextWing, prev));
+                        }}
+                      >
+                        {NCC_WINGS.map((w) => (
+                          <option key={w}>{w}</option>
+                        ))}
+                      </select>
+                    </label>
+                    <label>
+                      <span className="label">Rank</span>
+                      <select className="field" value={nccRank} onChange={(e) => setNccRank(e.target.value)}>
+                        {getRanksForWing(nccWing).map((r) => (
+                          <option key={r}>{r}</option>
+                        ))}
+                      </select>
+                    </label>
+                  </fieldset>
+                )}
+
+                {track === 'warfare-drill' && (
+                  <label className="block">
+                    <span className="label">Team strength</span>
+                    <select className="field" required value={contingentSize} onChange={(e) => setContingentSize(e.target.value)}>
+                      <option value="">Choose one</option>
+                      <option value="9 + 1">9 cadets + 1 squad commander</option>
+                      <option value="12 + 1">12 cadets + 1 squad commander</option>
+                    </select>
+                  </label>
+                )}
+
+                <label className="block">
+                  <span className="label">
+                    {track === 'warfare-drill' ? 'Cadet names and regiment numbers' : 'Anything we should know? (optional)'}
+                  </span>
+                  <textarea className="field" rows={track === 'warfare-drill' ? 6 : 2} required={track === 'warfare-drill'} maxLength={700} placeholder={track === 'warfare-drill' ? 'One cadet per line' : ''} value={notes} onChange={(e) => setNotes(e.target.value)} />
+                </label>
+              </form>
+            ) : (
+              <form id="reg-step" onSubmit={handleSubmit} className="mx-auto max-w-2xl space-y-5">
+                <dl className="divide-y divide-ink/10 border-y border-ink/10">
+                  {review.map(([term, value]) => (
+                    <div key={term} className="grid gap-1 py-2.5 sm:grid-cols-3">
+                      <dt className="text-ink/60">{term}</dt>
+                      <dd className="whitespace-pre-line break-words font-semibold sm:col-span-2">{value}</dd>
                     </div>
+                  ))}
+                </dl>
+                <div className="flex items-center justify-between rounded-md bg-ink px-4 py-3 text-white">
+                  <span>{isSponsor ? 'Registration type' : 'Fee to pay'}</span>
+                  <span className="font-display text-3xl font-extrabold">{fee}</span>
+                </div>
+                {isCompetition && (
+                  <label className="flex cursor-pointer items-start gap-2.5">
+                    <input type="checkbox" required checked={declarationAccepted} onChange={(e) => setDeclarationAccepted(e.target.checked)} className="mt-1 h-4 w-4 accent-red" />
+                    <span>These details are correct and I will follow the competition rules and safety instructions.</span>
+                  </label>
+                )}
+              </form>
+            )}
+          </div>
+
+          {authUser && (
+            <footer className="flex items-center justify-between gap-3 border-t border-ink/10 px-5 py-3 sm:px-8">
+              {savedRef ? (
+                <>
+                  {onOpenProfile ? (
+                    <button type="button" onClick={openProfile} className="btn-line btn-sm">My passes</button>
+                  ) : <span />}
+                  <button type="button" onClick={onClose} className="btn-ink btn-sm">
+                    {unlocked ? 'Done' : 'Pay later'}
+                  </button>
+                </>
+              ) : (
+                <>
+                  {step === 'event' ? (
+                    <span className="font-display text-2xl font-bold md:invisible">{fee}</span>
                   ) : (
-                    <form onSubmit={handleSubmit} className="space-y-4">
-                      <div className="grid sm:grid-cols-2 gap-4">
-                        <div>
-                          <label className="block text-xs font-bold text-[#252525] mb-1">
-                            {isSponsor
-                              ? 'Contact Person Name *'
-                              : track === 'warfare-drill'
-                                ? 'Contingent Commander Full Name *'
-                                : 'Full Name *'}
-                          </label>
-                          <input
-                            type="text"
-                            required
-                            maxLength={120}
-                            value={fullName}
-                            onChange={(e) => setFullName(e.target.value)}
-                            placeholder="e.g. Karthik Subramanian"
-                            className="w-full px-3.5 py-2.5 rounded-xl border border-[#252525]/20 text-sm focus:outline-none focus:ring-2 focus:ring-[#cc332e]"
-                          />
-                        </div>
-                        <div>
-                          <label className="block text-xs font-bold text-[#252525] mb-1">
-                            Email Address *
-                          </label>
-                          <input
-                            type="email"
-                            required
-                            maxLength={160}
-                            value={email}
-                            onChange={(e) => setEmail(e.target.value)}
-                            placeholder="you@institution.edu"
-                            className="w-full px-3.5 py-2.5 rounded-xl border border-[#252525]/20 text-sm focus:outline-none focus:ring-2 focus:ring-[#cc332e]"
-                          />
-                        </div>
-                      </div>
-
-                      <div className="grid sm:grid-cols-3 gap-4">
-                        <div>
-                          <label className="block text-xs font-bold text-[#252525] mb-1">
-                            Phone / WhatsApp *
-                          </label>
-                          <input
-                            type="tel"
-                            required
-                            minLength={6}
-                            maxLength={30}
-                            value={phone}
-                            onChange={(e) => setPhone(e.target.value)}
-                            placeholder="+91 98XXX XXXXX"
-                            className="w-full px-3.5 py-2.5 rounded-xl border border-[#252525]/20 text-sm focus:outline-none focus:ring-2 focus:ring-[#cc332e]"
-                          />
-                        </div>
-
-                        {!isSponsor && (
-                          <>
-                            <div>
-                              <label className="block text-xs font-bold text-[#252525] mb-1">
-                                Alternate / Emergency Contact *
-                              </label>
-                              <input
-                                type="tel"
-                                required
-                                minLength={6}
-                                maxLength={30}
-                                value={alternatePhone}
-                                onChange={(e) => setAlternatePhone(e.target.value)}
-                                placeholder="+91 97XXX XXXXX"
-                                className="w-full px-3.5 py-2.5 rounded-xl border border-[#252525]/20 text-sm focus:outline-none focus:ring-2 focus:ring-[#cc332e]"
-                              />
-                            </div>
-                            <div>
-                              <label className="block text-xs font-bold text-[#252525] mb-1">
-                                Gender *
-                              </label>
-                              <select
-                                required
-                                value={gender}
-                                onChange={(e) => setGender(e.target.value)}
-                                className="w-full px-3.5 py-2.5 rounded-xl border border-[#252525]/20 bg-[#ffffff] text-sm focus:outline-none focus:ring-2 focus:ring-[#cc332e]"
-                              >
-                                <option value="Male">Male</option>
-                                <option value="Female">Female</option>
-                                <option value="Other">Other</option>
-                              </select>
-                            </div>
-                          </>
-                        )}
-                      </div>
-
-                      <div className="grid sm:grid-cols-2 gap-4">
-                        <div>
-                          <label className="block text-xs font-bold text-[#252525] mb-1">
-                            {isSponsor || effectiveParticipantType === 'working-professional'
-                              ? 'Company / Organization Name *'
-                              : effectiveParticipantType === 'school-student'
-                                ? 'School Name *'
-                                : isWarfare || isNccCadet
-                                  ? 'NCC Unit / Battalion & College *'
-                                  : 'College / University / Institution *'}
-                          </label>
-                          <input
-                            type="text"
-                            required
-                            maxLength={160}
-                            value={organization}
-                            onChange={(e) => setOrganization(e.target.value)}
-                            placeholder={
-                              isSponsor
-                                ? 'e.g. SSB Coaching Academy / Defence Start-up'
-                                : effectiveParticipantType === 'working-professional'
-                                  ? 'e.g. L&T Defence / Infosys / DRDO'
-                                  : effectiveParticipantType === 'school-student'
-                                    ? 'e.g. Kumaraguru Academy / Kendriya Vidyalaya'
-                                    : isWarfare || isNccCadet
-                                      ? 'e.g. 4 TN BN NCC · KCT'
-                                      : 'e.g. Kumaraguru College of Technology'
-                            }
-                            className="w-full px-3.5 py-2.5 rounded-xl border border-[#252525]/20 text-sm focus:outline-none focus:ring-2 focus:ring-[#cc332e]"
-                          />
-                        </div>
-
-                        {!isSponsor && (
-                          <div>
-                            <label className="block text-xs font-bold text-[#252525] mb-1">
-                              {effectiveParticipantType === 'working-professional'
-                                ? 'Designation / Role & Experience *'
-                                : effectiveParticipantType === 'school-student'
-                                  ? 'Class / Standard (or JD / JW Unit) *'
-                                  : 'Degree / Department & Year of Study *'}
-                            </label>
-                            <input
-                              type="text"
-                              required
-                              maxLength={100}
-                              value={departmentYear}
-                              onChange={(e) => setDepartmentYear(e.target.value)}
-                              placeholder={
-                                effectiveParticipantType === 'working-professional'
-                                  ? 'e.g. Senior Systems Engineer · 4 Years'
-                                  : effectiveParticipantType === 'school-student'
-                                    ? 'e.g. Class 11 · School Student'
-                                    : 'e.g. B.E. Mechanical · 2nd Year'
-                              }
-                              className="w-full px-3.5 py-2.5 rounded-xl border border-[#252525]/20 text-sm focus:outline-none focus:ring-2 focus:ring-[#cc332e]"
-                            />
-                          </div>
-                        )}
-                      </div>
-
-                      {!isSponsor && (
-                        <div className="grid sm:grid-cols-3 gap-4">
-                          <div className={isNccCadet ? '' : 'sm:col-span-3'}>
-                            <label className="block text-xs font-bold text-[#252525] mb-1">
-                              Regiment Number {isNccCadet ? '*' : '(For NCC Cadets Only — Optional)'}
-                            </label>
-                            <input
-                              type="text"
-                              required={isNccCadet}
-                              maxLength={60}
-                              value={regimentNumber}
-                              onChange={(e) => setRegimentNumber(e.target.value)}
-                              placeholder={
-                                isNccCadet
-                                  ? 'e.g. TN20SDA123456'
-                                  : 'Leave blank if not an NCC Cadet'
-                              }
-                              className="w-full px-3.5 py-2.5 rounded-xl border border-[#252525]/20 text-sm font-mono focus:outline-none focus:ring-2 focus:ring-[#cc332e]"
-                            />
-                          </div>
-
-                          {isNccCadet && (
-                            <>
-                              <div>
-                                <label className="block text-xs font-bold text-[#252525] mb-1">
-                                  NCC Wing *
-                                </label>
-                                <select
-                                  required
-                                  value={nccWing}
-                                  onChange={(e) => {
-                                    const nextWing = normalizeNccWing(e.target.value);
-                                    setNccWing(nextWing);
-                                    setNccRank((prev) => normalizeRankForWing(nextWing, prev));
-                                  }}
-                                  className="w-full px-3.5 py-2.5 rounded-xl border border-[#252525]/20 bg-[#ffffff] text-sm focus:outline-none focus:ring-2 focus:ring-[#cc332e]"
-                                >
-                                  {NCC_WINGS.map((w) => (
-                                    <option key={w} value={w}>
-                                      {w}
-                                    </option>
-                                  ))}
-                                </select>
-                              </div>
-                              <div>
-                                <label className="block text-xs font-bold text-[#252525] mb-1">
-                                  NCC Rank *
-                                </label>
-                                <select
-                                  required
-                                  value={nccRank}
-                                  onChange={(e) => setNccRank(e.target.value)}
-                                  className="w-full px-3.5 py-2.5 rounded-xl border border-[#252525]/20 bg-[#ffffff] text-sm focus:outline-none focus:ring-2 focus:ring-[#cc332e]"
-                                >
-                                  {getRanksForWing(nccWing).map((r) => (
-                                    <option key={r} value={r}>
-                                      {r}
-                                    </option>
-                                  ))}
-                                </select>
-                              </div>
-                            </>
-                          )}
-                        </div>
-                      )}
-
-                      {track === 'warfare-drill' && (
-                        <div>
-                          <label className="block text-xs font-bold text-[#252525] mb-1">
-                            Contingent / Squad Size *
-                          </label>
-                          <input
-                            type="text"
-                            required
-                            maxLength={40}
-                            value={contingentSize}
-                            onChange={(e) => setContingentSize(e.target.value)}
-                            placeholder="e.g. 13 Cadets (12 Cadets + 1 Squad Commander)"
-                            className="w-full px-3.5 py-2.5 rounded-xl border border-[#252525]/20 text-sm focus:outline-none focus:ring-2 focus:ring-[#cc332e]"
-                          />
-                        </div>
-                      )}
-
-                      {isSponsor && (
-                        <div className="p-4 rounded-2xl bg-[#252525]/[0.04] border border-[#252525]/15">
-                          <label className="block text-xs font-bold text-[#252525] mb-1">
-                            Partner / Stall Category
-                          </label>
-                          <select
-                            value={sponsorCategory}
-                            onChange={(e) => setSponsorCategory(e.target.value)}
-                            className="w-full px-3 py-2.5 rounded-xl border border-[#252525]/20 bg-[#ffffff] text-sm focus:outline-none focus:ring-2 focus:ring-[#cc332e]"
-                          >
-                            <option value="Title Sponsor">Title Sponsor</option>
-                            <option value="Diamond Sponsor (₹1,00,000)">Diamond Sponsor (₹1,00,000)</option>
-                            <option value="Gold Sponsor (₹70,000)">Gold Sponsor (₹70,000)</option>
-                            <option value="Silver Sponsor (₹35,000)">Silver Sponsor (₹35,000)</option>
-                            <option value="Takeaway Sponsorship">Takeaway Sponsorship</option>
-                            <option value="Stall Exhibitor — 1 Day Stall (₹8,000)">Stall Exhibitor — 1 Day Stall (₹8,000)</option>
-                            <option value="Stall Exhibitor — 2 Days Stall (₹12,000)">Stall Exhibitor — 2 Days Stall (₹12,000)</option>
-                            <option value="Stall Exhibitor — 3 Days Stall (₹15,000)">Stall Exhibitor — 3 Days Stall (₹15,000)</option>
-                            <option value="SSB Coaching Institution">SSB Coaching Institution</option>
-                            <option value="Defence Start-up">Defence Start-up</option>
-                          </select>
-                        </div>
-                      )}
-
-                      <div>
-                        <label className="block text-xs font-bold text-[#252525] mb-1">
-                          {track === 'warfare-drill'
-                            ? 'Contingent Members (Names & Regiment Numbers) *'
-                            : 'Additional Competition Details / Notes (Optional)'}
-                        </label>
-                        <textarea
-                          rows={2}
-                          required={track === 'warfare-drill'}
-                          maxLength={700}
-                          value={notes}
-                          onChange={(e) => setNotes(e.target.value)}
-                          placeholder={
-                            track === 'warfare-drill'
-                              ? 'List squad cadet names & regiment numbers or unit notes'
-                              : 'Optional: achievements, SSB attempt history, or special notes'
-                          }
-                          className="w-full px-3.5 py-2 rounded-xl border border-[#252525]/20 text-sm focus:outline-none focus:ring-2 focus:ring-[#cc332e]"
-                        />
-                      </div>
-
-                      {isCompetition && (
-                        <label className="flex items-start gap-2.5 rounded-2xl border border-[#252525]/15 bg-[#252525]/[0.02] p-3.5 text-xs text-[#252525]/85 cursor-pointer">
-                          <input
-                            type="checkbox"
-                            required
-                            checked={declarationAccepted}
-                            onChange={(e) => setDeclarationAccepted(e.target.checked)}
-                            className="mt-0.5 accent-[#cc332e]"
-                          />
-                          <span>
-                            I confirm that all entered details (including Regiment Number &amp; Unit where applicable) are accurate, I have read the competition rules, and I am medically fit to participate.
-                          </span>
-                        </label>
-                      )}
-
-                      <div className="flex flex-wrap items-center justify-between gap-4 pt-2">
-                        <div className="inline-flex items-center gap-1.5 text-[11px] text-[#252525]/65">
-                          <ShieldCheck className="w-4 h-4 text-[#cc332e] shrink-0" />
-                          <span>Linked to your Google Profile &amp; Entry QR</span>
-                        </div>
-                        <button
-                          type="submit"
-                          disabled={submitting}
-                          className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#cc332e] hover:bg-[#b52b27] disabled:opacity-60 text-[#ffffff] text-xs font-extrabold transition-colors"
-                        >
-                          {submitting ? (
-                            <>
-                              <Loader2 className="w-4 h-4 animate-spin" />
-                              <span>
-                                {!isSponsor && feeAmount > 0
-                                  ? 'Saving Registration...'
-                                  : 'Generating QR...'}
-                              </span>
-                            </>
-                          ) : (
-                            <>
-                              <span>
-                                {!isSponsor && feeAmount > 0
-                                  ? `Save & Proceed to Pay (${feeLabel})`
-                                  : `Submit ${trackLabel.split('(')[0].trim()} (${feeLabel})`}
-                              </span>
-                              <ArrowRight className="w-4 h-4" />
-                            </>
-                          )}
-                        </button>
-                      </div>
-                    </form>
+                    <button type="button" onClick={() => setStep(step === 'review' ? 'details' : 'event')} className="btn-line">
+                      <ArrowLeft className="h-4 w-4" /> Back
+                    </button>
                   )}
-            </>
+                  <button type="submit" form="reg-step" disabled={submitting} className="btn-red">
+                    {submitting && <Loader2 className="h-5 w-5 animate-spin" />}
+                    {step !== 'review'
+                      ? 'Continue'
+                      : submitting
+                        ? 'Saving…'
+                        : isSponsor
+                          ? 'Send enquiry'
+                          : feeAmount > 0
+                            ? 'Continue to payment'
+                            : 'Get my entry pass'}
+                  </button>
+                </>
+              )}
+            </footer>
           )}
         </div>
       </div>

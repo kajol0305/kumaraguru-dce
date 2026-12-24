@@ -1,333 +1,204 @@
-import React, { useEffect, useRef, useState } from 'react';
-import {
-  ArrowDown,
-  ArrowRight,
-  Award,
-  Calendar,
-  Compass,
-  Image as ImageIcon,
-  MapPin,
-  Shield,
-  Store,
-  Trophy,
-} from 'lucide-react';
+import React from 'react';
+import { ArrowRight, MapPin } from 'lucide-react';
 import { ContactLeadCard } from './ContactLeadCard';
-import {
-  DCE_CONTACTS,
-  DceRoute,
-  EVENT_DATES,
-  EXECUTIVE_SUMMARY,
-  THEME_CONTENT,
-} from '../data/dceData';
-import { RegistrationTrack } from '../types/registration';
 import { CountdownTimer } from './CountdownTimer';
+import { DCE_CONTACTS, DceRoute, EVENT_PAGES, EXECUTIVE_SUMMARY } from '../data/dceData';
+import { RegistrationTrack } from '../types/registration';
 
 interface DceOverviewPageProps {
   onNavigate: (route: DceRoute, hash?: string) => void;
   onOpenModal: (track?: RegistrationTrack, sponsorPreset?: string) => void;
 }
 
-const EXPLORE_ROUTES: {
-  label: string;
-  sub: string;
-  route: DceRoute;
-  icon: React.FC<{ className?: string }>;
-}[] = [
+const DAYS = [
   {
-    label: 'Competitions',
-    sub: 'Warfare (Drill · OT · Fitness) & TriQuest',
-    route: '/competitions',
-    icon: Trophy,
+    date: '9',
+    weekday: 'Tuesday',
+    who: 'NCC SD and SW cadets, civilians and working professionals',
+    what: 'Defence Conclave and culturals',
   },
   {
-    label: 'Defence Conclave',
-    sub: 'Army · Navy · Air Force · Coast Guard · Paramilitary',
-    route: '/events/sessions',
-    icon: Compass,
+    date: '10',
+    weekday: 'Wednesday',
+    who: 'NCC SD and SW cadets, civilians and working professionals',
+    what: 'Defence Conclave and culturals',
   },
   {
-    label: 'Title Sponsor & Partners',
-    sub: 'Title · Diamond · Gold · Silver · Takeaway',
-    route: '/sponsors',
-    icon: Award,
-  },
-  {
-    label: 'Stall Exhibitor',
-    sub: '1 Day · 2 Days · 3 Days Exhibition Stalls',
-    route: '/exhibitors',
-    icon: Store,
-  },
-  {
-    label: 'Photo Gallery',
-    sub: 'Highlights from Kumaraguru DCE',
-    route: '/gallery',
-    icon: ImageIcon,
+    date: '11',
+    weekday: 'Thursday',
+    who: 'School JD and JW cadets and school students',
+    what: 'Defence Conclave and culturals, no registration fee',
   },
 ];
 
-export const DceOverviewPage: React.FC<DceOverviewPageProps> = ({
-  onNavigate,
-  onOpenModal,
-}) => {
-  const trackRef = useRef<HTMLDivElement | null>(null);
-  const [scrollProgress, setScrollProgress] = useState(0);
-
-  useEffect(() => {
-    let raf = 0;
-    const handleScroll = () => {
-      cancelAnimationFrame(raf);
-      raf = requestAnimationFrame(() => {
-        const el = trackRef.current;
-        if (!el) return;
-        const rect = el.getBoundingClientRect();
-        const scrollable = Math.max(1, el.offsetHeight - window.innerHeight);
-        const travelled = Math.min(scrollable, Math.max(0, -rect.top));
-        setScrollProgress(travelled / scrollable);
-      });
-    };
-
-    handleScroll();
-    window.addEventListener('scroll', handleScroll, { passive: true });
-    window.addEventListener('resize', handleScroll, { passive: true });
-    return () => {
-      cancelAnimationFrame(raf);
-      window.removeEventListener('scroll', handleScroll);
-      window.removeEventListener('resize', handleScroll);
-    };
-  }, []);
-
-  const textFade = Math.min(1, scrollProgress / 0.45);
-  const backdropReveal = Math.min(1, Math.max(0, (scrollProgress - 0.05) / 0.65));
+export const DceOverviewPage: React.FC<DceOverviewPageProps> = ({ onNavigate, onOpenModal }) => {
+  const competitions = EVENT_PAGES.filter((p) => p.category === 'Competition');
 
   return (
-    <div className="bg-[#1b1d1f] text-[#ffffff] overflow-x-clip">
-      {/* SCROLL STAGE: Sticky Hero with Custom Tri-Service Officers & DCE 2027 Shield Artwork */}
-      <div ref={trackRef} className="relative h-[155vh] sm:h-[190vh]">
-        <section className="sticky top-0 h-[100dvh] w-full overflow-hidden flex flex-col items-center justify-center px-4 sm:px-6 lg:px-20 pt-16 pb-20 lg:pb-0 bg-[#1c1f21]">
-          {/* Custom DCE 2027 Hero Artwork (Tri-Service Officers · Artillery · Radar · DCE Shield) */}
-          <div
-            className="pointer-events-none absolute inset-0 flex items-center md:items-end justify-center transition-transform duration-75"
-            style={{
-              transform: `scale(${1.05 - backdropReveal * 0.05})`,
-              filter: `brightness(${0.48 + backdropReveal * 0.52}) contrast(${1.06})`,
-            }}
-            aria-hidden="true"
-          >
-            <div className="relative w-full h-full flex items-center md:items-end justify-center overflow-hidden">
-              <img
-                src="/assets/hero-dce-2027.jpg"
-                alt="Defence Career Expo 2027 Tri-Service Officers"
-                className="w-[138%] max-w-none md:w-full md:max-w-[1260px] h-auto md:h-full object-contain object-center md:object-bottom mx-auto select-none [mask-image:linear-gradient(to_bottom,transparent_0%,black_14%,black_84%,transparent_91%)] md:[mask-image:none]"
-              />
-            </div>
+    <>
+      {/* Hero: the artwork has a white background, so it sits directly on the page */}
+      <section className="mx-auto grid max-w-7xl items-center lg:grid-cols-[5fr_6fr]">
+        <div className="order-2 px-5 pb-10 pt-6 sm:px-8 lg:order-1 lg:py-16">
+          <h1 className="font-display text-[clamp(3.25rem,7vw,5.75rem)] font-extrabold leading-[0.9]">
+            Defence Career Expo 2027
+          </h1>
+          <p className="mt-5 font-display text-2xl font-semibold text-red sm:text-3xl">
+            Vanguard: towards a stronger strategic horizon
+          </p>
+          <p className="mt-4 max-w-xl text-lg text-ink/75">{EXECUTIVE_SUMMARY.intro}</p>
+          <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+            <button type="button" onClick={() => onOpenModal('visitor')} className="btn-red">
+              Register now
+            </button>
+            <button type="button" onClick={() => onNavigate('/competitions')} className="btn-line">
+              See competitions
+            </button>
           </div>
-
-          {/* Smoky Dark Overlay — clears cleanly as you scroll down */}
-          <div
-            className="pointer-events-none absolute inset-0"
-            style={{
-              background: `radial-gradient(circle at 50% 42%, rgba(18,20,22,${
-                0.52 - backdropReveal * 0.48
-              }) 0%, rgba(14,16,18,${0.82 - backdropReveal * 0.68}) 100%)`,
-            }}
-            aria-hidden="true"
+        </div>
+        <div className="order-1 overflow-hidden lg:order-2">
+          <img
+            src="/assets/hero-dce-2027.jpg"
+            alt="Officers of the Indian Army, Navy and Air Force with the Defence Career Expo 2027 shield"
+            className="hero-art w-full"
           />
+        </div>
+      </section>
 
-          {/* White bottom transition once hero reveals fully on desktop, blending cleanly with bottom band */}
-          <div
-            className="pointer-events-none hidden md:block absolute inset-x-0 bottom-0 h-10 bg-gradient-to-t from-[#f4f5f7] to-transparent transition-opacity duration-150"
-            style={{ opacity: Math.max(0, (backdropReveal - 0.55) / 0.45) }}
-            aria-hidden="true"
-          />
-
-          {/* Foreground Hero Content — Fits mobile viewport cleanly & blurs/fades on scroll */}
-          <div
-            className="relative z-20 max-w-5xl w-full mx-auto text-center space-y-3 sm:space-y-5 will-change-transform pb-2 sm:pb-6 lg:pb-8"
-            style={{
-              opacity: Math.max(0, 1 - textFade * 1.25),
-              filter: `blur(${textFade * 14}px)`,
-              transform: `scale(${1 + textFade * 0.1}) translateY(${-textFade * 20}px)`,
-              pointerEvents: textFade > 0.55 ? 'none' : 'auto',
-            }}
-          >
-            <div className="animate-hero-1 inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-black/60 border border-white/20 backdrop-blur-md text-[10px] sm:text-xs font-extrabold uppercase tracking-[0.22em] text-[#ffffff]">
-              <span className="w-2 h-2 rounded-full bg-[#cc332e]" />
-              <span>7th Edition of DCE · {THEME_CONTENT.title}</span>
-            </div>
-
-            <h1 className="animate-hero-2 text-4xl sm:text-6xl md:text-7xl lg:text-[82px] font-black tracking-tight uppercase leading-[0.95] text-[#ffffff] drop-shadow-[0_8px_30px_rgba(0,0,0,0.85)]">
-              DEFENCE CAREER
-              <span className="block">
-                EXPO <span className="text-[#cc332e]">2027</span>
-              </span>
-            </h1>
-
-            <div className="animate-hero-3 grid grid-cols-2 gap-3 max-w-md mx-auto pt-1">
-              <div className="rounded-2xl bg-black/65 backdrop-blur-md border border-white/20 px-3 sm:px-4 py-2.5 text-center shadow-xl">
-                <div className="text-[9px] sm:text-[10px] font-bold uppercase tracking-[0.2em] text-white/60">
-                  DATES
-                </div>
-                <div className="mt-0.5 text-xs sm:text-sm font-black text-[#cc332e]">
-                  Feb 9, 10 &amp; 11, 2027
-                </div>
-              </div>
-
-              <div className="rounded-2xl bg-black/65 backdrop-blur-md border border-white/20 px-3 sm:px-4 py-2.5 text-center shadow-xl">
-                <div className="text-[9px] sm:text-[10px] font-bold uppercase tracking-[0.2em] text-white/60">
-                  VENUE
-                </div>
-                <div className="mt-0.5 text-xs sm:text-sm font-black text-[#ffffff]">
-                  Kumaraguru Campus
-                </div>
-              </div>
-            </div>
-
-            <div className="animate-hero-3 pt-0.5">
-              <CountdownTimer />
-            </div>
-
-            <div className="animate-hero-4 flex flex-col sm:flex-row items-center justify-center gap-2.5 sm:gap-3 pt-1">
-              <button
-                type="button"
-                onClick={() => onNavigate('/competitions')}
-                className="btn-shine w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3 rounded-full bg-[#cc332e] hover:bg-[#b52b27] text-[#ffffff] text-xs sm:text-sm font-extrabold shadow-xl transition-all"
-              >
-                <span>Explore Competitions</span>
-                <ArrowRight className="w-4 h-4" />
-              </button>
-              <button
-                type="button"
-                onClick={() => onOpenModal('triquest')}
-                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3 rounded-full bg-[#ffffff] hover:bg-white/90 text-[#252525] text-xs sm:text-sm font-extrabold shadow-xl transition-all"
-              >
-                <span>Register Now</span>
-              </button>
-            </div>
-
-            <div className="pt-1 hidden sm:flex justify-center">
-              <a
-                href="#dce-summary"
-                className="inline-flex flex-col items-center gap-1.5 text-[10px] font-extrabold uppercase tracking-[0.28em] text-white/80 hover:text-[#cc332e] transition-colors"
-              >
-                <span>SCROLL TO EXPLORE</span>
-                <span className="w-7 h-7 rounded-full bg-white/15 border border-white/25 flex items-center justify-center">
-                  <ArrowDown className="w-3.5 h-3.5 text-[#ffffff]" />
-                </span>
-              </a>
-            </div>
+      <section className="bg-red text-white">
+        <div className="wrap flex flex-col gap-6 py-6 md:flex-row md:items-center md:justify-between">
+          <div>
+            <p className="font-display text-3xl font-bold">9, 10 and 11 February 2027</p>
+            <p className="mt-1 flex items-start gap-2 text-white/90">
+              <MapPin className="mt-1 h-4 w-4 shrink-0" />
+              Ramanandha Adigalar Auditorium, Kumaraguru Institutions
+            </p>
           </div>
-        </section>
-      </div>
+          <CountdownTimer />
+        </div>
+      </section>
 
-      {/* BOTTOM CLEAN SUMMARY CURTAIN */}
-      <section
-        id="dce-summary"
-        className="relative z-30 bg-[#f4f5f7] text-[#252525] py-12 sm:py-16 px-4 sm:px-6 lg:px-20 border-t-4 border-[#cc332e] shadow-[0_-20px_60px_rgba(0,0,0,0.4)]"
-      >
-        <div className="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-          {/* Left 8 Cols: Crisp Event Overview Card + Event Contact (Uthra M K) */}
-          <div className="lg:col-span-8 min-w-0 w-full rounded-3xl bg-[#ffffff] border border-[#252525]/10 p-5 sm:p-8 shadow-lg space-y-6">
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-              <div className="space-y-2.5">
-                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#cc332e]/10 text-[#cc332e] text-[11px] font-extrabold uppercase tracking-wider">
-                  <Shield className="w-3.5 h-3.5" />
-                  <span>7th Edition · Defence · Vanguard</span>
-                </span>
-                <h2 className="text-2xl sm:text-4xl font-black tracking-tight text-[#252525]">
-                  Defence Career Expo 2027
-                </h2>
-                <div className="flex flex-wrap items-center gap-x-5 gap-y-1.5 text-xs sm:text-sm font-semibold text-[#252525]/70">
-                  <span className="inline-flex items-center gap-1.5">
-                    <Calendar className="w-4 h-4 text-[#cc332e]" />
-                    <span>{EVENT_DATES}</span>
-                  </span>
-                  <span className="inline-flex items-center gap-1.5">
-                    <MapPin className="w-4 h-4 text-[#cc332e]" />
-                    <span>Kumaraguru Campus</span>
-                  </span>
-                </div>
-              </div>
-
-              <button
-                type="button"
-                onClick={() => onOpenModal('triquest')}
-                className="btn-shine shrink-0 px-6 py-3 rounded-xl bg-[#cc332e] hover:bg-[#b52b27] text-[#ffffff] text-sm font-extrabold shadow-md transition-colors"
-              >
-                Register / Sign In
-              </button>
+      <section className="wrap py-16">
+        <h2 className="h-section">Which day is yours?</h2>
+        <div className="mt-8 grid gap-px overflow-hidden rounded-lg border border-ink/15 bg-ink/15 md:grid-cols-3">
+          {DAYS.map((d) => (
+            <div key={d.date} className={`p-6 ${d.date === '11' ? 'bg-ink text-white' : 'bg-white'}`}>
+              <p className="font-display text-7xl font-extrabold leading-none text-red">{d.date}</p>
+              <p className="font-semibold">{d.weekday}, February</p>
+              <p className="mt-4 text-lg font-semibold leading-snug">{d.who}</p>
+              <p className="mt-1 opacity-70">{d.what}</p>
             </div>
+          ))}
+        </div>
+        <p className="mt-3 text-sm text-ink/60">Culturals are subject to availability.</p>
+      </section>
 
-            <div className="border-t border-[#252525]/10 pt-5">
-              <p className="text-sm sm:text-base text-[#252525]/85 leading-relaxed">
-                {EXECUTIVE_SUMMARY.intro}
-              </p>
-            </div>
-
-            <div className="grid sm:grid-cols-2 gap-3 pt-1">
-              <div className="rounded-2xl bg-[#f4f5f7] border border-[#252525]/10 p-4">
-                <div className="text-[11px] font-extrabold uppercase tracking-wider text-[#cc332e]">
-                  {EXECUTIVE_SUMMARY.schedule[0].days}
-                </div>
-                <div className="mt-1 text-xs sm:text-sm font-bold text-[#252525]">
-                  {EXECUTIVE_SUMMARY.schedule[0].audience}
-                </div>
-              </div>
-              <div className="rounded-2xl bg-[#f4f5f7] border border-[#252525]/10 p-4">
-                <div className="text-[11px] font-extrabold uppercase tracking-wider text-[#cc332e]">
-                  {EXECUTIVE_SUMMARY.schedule[1].days}
-                </div>
-                <div className="mt-1 text-xs sm:text-sm font-bold text-[#252525]">
-                  {EXECUTIVE_SUMMARY.schedule[1].audience}
-                </div>
-              </div>
-            </div>
-
-            {/* Front Page Event Contact — Uthra M K (Event Lead) */}
-            <ContactLeadCard
-              title="Event Contact"
-              leads={[DCE_CONTACTS.overall]}
-              compactSidebar
-            />
+      <section className="border-t border-ink/10 py-16">
+        <div className="wrap">
+          <div className="flex flex-wrap items-end justify-between gap-4">
+            <h2 className="h-section">Compete</h2>
+            <button type="button" onClick={() => onNavigate('/competitions')} className="btn-line btn-sm">
+              Compare all four
+            </button>
           </div>
+          <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            {competitions.map((c) => (
+              <button
+                key={c.id}
+                type="button"
+                onClick={() => onNavigate(c.route)}
+                className="group relative aspect-[3/4] overflow-hidden rounded-lg bg-ink text-left text-white"
+              >
+                <img src={c.image} alt="" loading="lazy" className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" />
+                <span className="absolute inset-0 bg-gradient-to-t from-ink via-ink/40 to-transparent" />
+                <span className="absolute inset-x-0 bottom-0 p-5">
+                  <span className="block font-display text-3xl font-bold leading-none">
+                    {c.title.replace('Warfare — ', '').replace(' — Defence Career Competition', '').replace(' (OT)', '')}
+                  </span>
+                  <span className="mt-3 flex items-center justify-between">
+                    <span className="rounded bg-red px-2 py-0.5 font-semibold">{c.feeSummary}</span>
+                    <ArrowRight className="h-5 w-5" />
+                  </span>
+                </span>
+              </button>
+            ))}
+          </div>
+        </div>
+      </section>
 
-          {/* Right 4 Cols: Crimson Accent Header Navigation Card */}
-          <div className="lg:col-span-4 min-w-0 w-full rounded-3xl bg-[#ffffff] border border-[#252525]/10 overflow-hidden shadow-lg">
-            <div className="bg-[#cc332e] text-[#ffffff] px-6 py-4 text-center">
-              <div className="text-xs font-extrabold uppercase tracking-widest text-white/80">
-                Explore Sections
-              </div>
-              <div className="text-lg font-black">DCE 2027 Directory</div>
-            </div>
-
-            <div className="p-4 space-y-2">
-              {EXPLORE_ROUTES.map((item) => {
-                const Icon = item.icon;
-                return (
-                  <button
-                    key={item.route}
-                    type="button"
-                    onClick={() => onNavigate(item.route)}
-                    className="w-full text-left px-3.5 py-3 rounded-2xl bg-[#f4f5f7] hover:bg-[#252525] hover:text-[#ffffff] border border-[#252525]/10 flex items-center justify-between gap-3 transition-colors group"
-                  >
-                    <div className="flex items-center gap-3 min-w-0">
-                      <span className="w-8 h-8 rounded-xl bg-[#ffffff] group-hover:bg-[#cc332e] text-[#cc332e] group-hover:text-[#ffffff] flex items-center justify-center shrink-0 transition-colors">
-                        <Icon className="w-4 h-4" />
-                      </span>
-                      <div className="min-w-0">
-                        <div className="text-xs sm:text-sm font-black truncate">
-                          {item.label}
-                        </div>
-                        <div className="text-[11px] opacity-70 truncate">{item.sub}</div>
-                      </div>
-                    </div>
-                    <ArrowRight className="w-4 h-4 text-[#cc332e] shrink-0" />
-                  </button>
-                );
-              })}
+      <section className="bg-ink text-white">
+        <div className="wrap grid items-center gap-10 py-16 lg:grid-cols-2">
+          <img src="/assets/DSC01575.jpg" alt="Senior officers and guests at a previous Defence Career Expo" loading="lazy" className="w-full rounded-lg" />
+          <div>
+            <h2 className="h-section">Meet serving officers</h2>
+            <p className="mt-4 text-lg text-white/80">
+              Talk directly with senior officers of the Army, Navy, Air Force, Coast Guard and Paramilitary Forces at the
+              Defence Conclave.
+            </p>
+            <dl className="mt-6 divide-y divide-white/15 border-y border-white/15">
+              {[
+                ['Working professionals', '₹500'],
+                ['Civilians and college students', '₹250'],
+                ['NCC SD and SW cadets', 'Free'],
+                ['School students, 11 February', 'Free'],
+              ].map(([who, price]) => (
+                <div key={who} className="flex justify-between gap-4 py-3">
+                  <dt>{who}</dt>
+                  <dd className="font-display text-2xl font-bold">{price}</dd>
+                </div>
+              ))}
+            </dl>
+            <div className="mt-7 flex flex-col gap-3 sm:flex-row">
+              <button type="button" onClick={() => onOpenModal('visitor')} className="btn-red hover:border-white hover:bg-white hover:text-ink">
+                Book your seat
+              </button>
+              <button type="button" onClick={() => onNavigate('/events/sessions')} className="btn-line-light">
+                Conclave details
+              </button>
             </div>
           </div>
         </div>
       </section>
-    </div>
+
+      <section className="wrap py-16">
+        <div className="grid gap-8 md:grid-cols-3">
+          {[
+            ['2,000+', 'visitors last year, from 25+ colleges'],
+            ['5,000+', 'visitors expected in 2027'],
+            ['3', 'days of sessions, stalls and competitions'],
+          ].map(([n, text]) => (
+            <div key={n} className="border-t-4 border-red pt-4">
+              <p className="font-display text-6xl font-extrabold">{n}</p>
+              <p className="text-ink/70">{text}</p>
+            </div>
+          ))}
+        </div>
+        <div className="mt-10 grid grid-cols-2 gap-3 md:grid-cols-4">
+          {['IMG_0029', 'DSC01634', 'DSC03126', 'conclave-culturals'].map((n) => (
+            <img key={n} src={`/assets/${n}.jpg`} alt="Scene from a previous Defence Career Expo" loading="lazy" className="aspect-[4/3] w-full rounded-md object-cover" />
+          ))}
+        </div>
+        <button type="button" onClick={() => onNavigate('/gallery')} className="btn-line btn-sm mt-5">
+          Open the gallery
+        </button>
+      </section>
+
+      <section className="wrap grid gap-6 pb-16 lg:grid-cols-2">
+        <div className="rounded-lg bg-red p-6 text-white sm:p-8">
+          <h2 className="text-3xl">Partner with the expo</h2>
+          <p className="mt-2 max-w-md text-white/90">
+            Put your brand in front of students, cadets and aspirants with a sponsorship or an exhibition stall.
+          </p>
+          <div className="mt-6 flex flex-col gap-3 sm:flex-row">
+            <button type="button" onClick={() => onNavigate('/sponsors')} className="btn-light hover:border-ink hover:bg-ink">
+              Sponsorship packages
+            </button>
+            <button type="button" onClick={() => onNavigate('/exhibitors')} className="btn-line-light">
+              Book a stall
+            </button>
+          </div>
+        </div>
+        <ContactLeadCard title="Questions?" subtitle="Call the event lead." leads={[DCE_CONTACTS.overall]} />
+      </section>
+    </>
   );
 };

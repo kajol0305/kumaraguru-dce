@@ -9,59 +9,24 @@ interface ContactLeadCardProps {
   compactSidebar?: boolean;
 }
 
-export const ContactLeadCard: React.FC<ContactLeadCardProps> = ({
-  title,
-  subtitle,
-  leads,
-  compactSidebar = false,
-}) => {
-  return (
-    <div
-      className={`rounded-3xl bg-[#222222] border border-white/15 shadow-xl ${
-        compactSidebar ? 'p-5 space-y-3' : 'p-6 sm:p-8 space-y-5'
-      }`}
-    >
-      <div className="space-y-1">
-        <div className="text-[11px] font-extrabold uppercase tracking-widest text-[#cc332e]">
-          {title}
-        </div>
-        {subtitle && (
-          <p className="text-xs sm:text-sm text-white/70">{subtitle}</p>
-        )}
-      </div>
-
-      <div
-        className={
-          compactSidebar
-            ? 'grid grid-cols-1 gap-3'
-            : leads.length > 1
-              ? 'grid grid-cols-1 sm:grid-cols-2 gap-3.5'
-              : 'grid grid-cols-1 gap-3.5'
-        }
-      >
-        {leads.map((lead) => (
-          <a
-            key={lead.phone}
-            href={`tel:+91${lead.phone}`}
-            className="flex items-center justify-between gap-4 px-5 py-4 rounded-2xl bg-black/45 border border-white/15 hover:border-[#cc332e] transition-colors group"
-          >
-            <div className="min-w-0">
-              <div className="text-[11px] font-extrabold uppercase tracking-wider text-[#cc332e]">
-                {lead.role}
-              </div>
-              <div className="text-base font-black text-[#ffffff] leading-snug mt-0.5 truncate">
-                {lead.name}
-              </div>
-              <div className="text-xs sm:text-sm font-mono font-bold text-white/80 mt-0.5">
-                +91 {lead.phone}
-              </div>
-            </div>
-            <span className="w-9 h-9 rounded-full bg-[#cc332e] group-hover:bg-[#b52b27] text-[#ffffff] flex items-center justify-center shrink-0 transition-colors">
-              <Phone className="w-4 h-4" />
+export const ContactLeadCard: React.FC<ContactLeadCardProps> = ({ title, subtitle, leads, compactSidebar = false }) => (
+  <div className={`panel text-ink ${compactSidebar ? 'p-5' : 'p-6 sm:p-8'}`}>
+    <h2 className={`font-display font-bold ${compactSidebar ? 'text-2xl' : 'text-3xl'}`}>{title}</h2>
+    {subtitle && <p className="mt-1 text-ink/70">{subtitle}</p>}
+    <div className={`mt-4 grid gap-3 ${!compactSidebar && leads.length > 1 ? 'sm:grid-cols-2' : ''}`}>
+      {leads.map((lead) => (
+        <a key={lead.phone} href={`tel:+91${lead.phone}`} className="group flex items-center gap-3 rounded-md border border-ink/15 p-3 hover:border-red">
+          <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-md bg-red text-white group-hover:bg-ink">
+            <Phone className="h-5 w-5" />
+          </span>
+          <span className="min-w-0">
+            <span className="block font-semibold leading-tight">{lead.name}</span>
+            <span className="block text-sm text-ink/60">
+              {lead.role}, +91 {lead.phone}
             </span>
-          </a>
-        ))}
-      </div>
+          </span>
+        </a>
+      ))}
     </div>
-  );
-};
+  </div>
+);

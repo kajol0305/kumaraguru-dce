@@ -71,14 +71,14 @@ export function App() {
   const showFooter = route !== '/registrations-excel';
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#141414] text-[#ffffff]">
+    <div className="flex min-h-screen flex-col">
       <Navbar
         currentRoute={route}
         onNavigate={navigate}
         onOpenModal={handleOpenModal}
       />
 
-      <main className="flex-1">
+      <main className="flex-1 pt-16">
         {route === '/competitions' || route === '/competitions/warfare' ? (
           <CompetitionsHubPage
             onNavigate={navigate}
@@ -110,7 +110,7 @@ export function App() {
             onOpenModal={handleOpenModal}
           />
         ) : (
-          <div key="/" className="animate-page-enter">
+          <div key="/">
             <DceOverviewPage onNavigate={navigate} onOpenModal={handleOpenModal} />
           </div>
         )}

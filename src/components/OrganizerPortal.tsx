@@ -423,7 +423,7 @@ export const OrganizerPortal: React.FC<OrganizerPortalProps> = ({ isOpen, onClos
                   type="button"
                   onClick={handleExportCsv}
                   disabled={filteredRecords.length === 0}
-                  className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#cc332e] hover:bg-[#b52b27] disabled:opacity-50 text-xs font-bold text-[#ffffff]"
+                  className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#cc332e] hover:bg-[#252525] disabled:opacity-50 text-xs font-bold text-[#ffffff]"
                 >
                   <Download className="w-3.5 h-3.5" />
                   <span>Export CSV</span>

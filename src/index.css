@@ -5,179 +5,72 @@
 @layer base {
   html {
     scroll-behavior: smooth;
-    font-family: 'DM Sans', 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
-    max-width: 100%;
     overflow-x: clip;
   }
-
-  h1,
-  h2,
-  h3,
-  h4 {
-    font-family: 'Plus Jakarta Sans', 'DM Sans', system-ui, -apple-system, sans-serif;
-    letter-spacing: -0.02em;
-  }
-
   body {
-    background-color: #ffffff;
-    color: #252525;
-    max-width: 100%;
+    @apply bg-white font-sans text-ink;
     overflow-x: clip;
   }
-}
-
-.dce-grid-dark {
-  background-image:
-    linear-gradient(to right, rgba(255, 255, 255, 0.045) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(255, 255, 255, 0.045) 1px, transparent 1px);
-  background-size: 38px 38px;
-}
-
-.dce-grid-light {
-  background-image:
-    linear-gradient(to right, rgba(37, 37, 37, 0.04) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(37, 37, 37, 0.04) 1px, transparent 1px);
-  background-size: 38px 38px;
-}
-
-.dce-hazard-stripe {
-  background: repeating-linear-gradient(
-    -45deg,
-    #cc332e,
-    #cc332e 14px,
-    #252525 14px,
-    #252525 28px
-  );
-  background-size: 40px 40px;
-  animation: hazardMove 2.5s linear infinite;
-}
-
-@keyframes hazardMove {
-  from {
-    background-position: 0 0;
+  h1, h2, h3 {
+    @apply font-display font-bold;
+    line-height: 1.02;
   }
-  to {
-    background-position: 40px 0;
+  :focus-visible {
+    outline: 3px solid #cc332e;
+    outline-offset: 2px;
+  }
+  ::selection {
+    background: #cc332e;
+    color: #ffffff;
   }
 }
 
-.reveal-up {
-  opacity: 0;
-  transform: translateY(22px);
-  transition: opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1), transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+@layer components {
+  .wrap { @apply mx-auto w-full max-w-6xl px-5 sm:px-8; }
+  .h-page { @apply font-display text-5xl font-extrabold sm:text-7xl; line-height: 0.95; }
+  .h-section { @apply font-display text-4xl font-bold sm:text-5xl; }
+
+  .btn { @apply inline-flex items-center justify-center gap-2 rounded-md border-2 px-6 py-3 text-base font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-50; }
+  .btn-sm { @apply px-4 py-2 text-sm; }
+  .btn-red { @apply btn border-red bg-red text-white hover:border-ink hover:bg-ink; }
+  .btn-ink { @apply btn border-ink bg-ink text-white hover:border-red hover:bg-red; }
+  .btn-line { @apply btn border-ink/25 text-ink hover:border-ink; }
+  .btn-light { @apply btn border-white bg-white text-ink hover:border-red hover:bg-red hover:text-white; }
+  .btn-line-light { @apply btn border-white/40 text-white hover:border-white; }
+
+  .label { @apply mb-1.5 block text-sm font-semibold text-ink; }
+  .field { @apply w-full rounded-md border border-ink/25 bg-white px-3.5 py-3 text-base text-ink placeholder:text-ink/40 hover:border-ink/50 focus:border-red focus:outline-none focus:ring-2 focus:ring-red/30; }
+
+  .panel { @apply rounded-lg border border-ink/15 bg-white; }
+  .notice { @apply rounded-md border-l-4 border-red bg-red/5 px-4 py-3 text-sm text-ink; }
 }
 
-.reveal-up.is-visible {
-  opacity: 1;
-  transform: translateY(0);
+/* Feather the artwork's grey smoke into the white page, and trim its left border line */
+.hero-art {
+  clip-path: inset(0 0 0 4px);
+  mask-image: linear-gradient(to right, transparent 0, black 14%, black 86%, transparent),
+    linear-gradient(to bottom, transparent 0, black 16%);
+  mask-composite: intersect;
 }
 
-@keyframes heroFadeUp {
-  0% {
-    opacity: 0;
-    transform: translateY(20px);
+/* Perforated tear line used on the entry pass */
+.tear {
+  background-image: linear-gradient(to right, rgba(37, 37, 37, 0.35) 50%, transparent 50%);
+  background-size: 12px 2px;
+  background-repeat: repeat-x;
+  height: 2px;
+}
+
+@keyframes passIn {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: none; }
+}
+.pass-in { animation: passIn 0.4s ease-out both; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
   }
-  100% {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-.animate-hero-1 {
-  animation: heroFadeUp 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
-}
-
-.animate-hero-2 {
-  animation: heroFadeUp 0.55s cubic-bezier(0.22, 1, 0.36, 1) 0.08s both;
-}
-
-.animate-hero-3 {
-  animation: heroFadeUp 0.55s cubic-bezier(0.22, 1, 0.36, 1) 0.16s both;
-}
-
-.animate-hero-4 {
-  animation: heroFadeUp 0.55s cubic-bezier(0.22, 1, 0.36, 1) 0.24s both;
-}
-
-@keyframes floatSlow {
-  0%,
-  100% {
-    transform: translateY(0px);
-  }
-  50% {
-    transform: translateY(-8px);
-  }
-}
-
-.animate-float-slow {
-  animation: floatSlow 5.5s ease-in-out infinite;
-}
-
-@keyframes radarPing {
-  0% {
-    transform: scale(0.85);
-    opacity: 0.7;
-  }
-  100% {
-    transform: scale(1.35);
-    opacity: 0;
-  }
-}
-
-.animate-radar {
-  animation: radarPing 2.4s cubic-bezier(0, 0, 0.2, 1) infinite;
-}
-
-@keyframes marqueeScroll {
-  0% {
-    transform: translateX(0);
-  }
-  100% {
-    transform: translateX(-50%);
-  }
-}
-
-.animate-marquee {
-  display: flex;
-  width: max-content;
-  animation: marqueeScroll 30s linear infinite;
-}
-
-.marquee-wrapper:hover .animate-marquee {
-  animation-play-state: paused;
-}
-
-@keyframes pageEnter {
-  0% {
-    opacity: 0;
-    transform: translateY(10px);
-  }
-  100% {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-.animate-page-enter {
-  animation: pageEnter 0.35s cubic-bezier(0.22, 1, 0.36, 1) both;
-}
-
-.btn-shine {
-  position: relative;
-  overflow: hidden;
-}
-
-.btn-shine::after {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: -120%;
-  width: 60%;
-  height: 100%;
-  background: linear-gradient(120deg, transparent, rgba(255, 255, 255, 0.3), transparent);
-  transition: left 0.55s ease;
-}
-
-.btn-shine:hover::after {
-  left: 140%;
 }

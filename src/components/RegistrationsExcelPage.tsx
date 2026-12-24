@@ -316,7 +316,7 @@ export const RegistrationsExcelPage: React.FC<RegistrationsExcelPageProps> = ({
   };
 
   return (
-    <div className="min-h-screen bg-[#181818] text-[#ffffff] pt-24 pb-16 px-4 sm:px-6 lg:px-16">
+    <div className="min-h-screen bg-[#252525] text-[#ffffff] pt-24 pb-16 px-4 sm:px-6 lg:px-16">
       <div className="max-w-7xl mx-auto space-y-6">
         <div className="rounded-3xl bg-[#252525] border border-white/15 p-6 flex flex-wrap items-center justify-between gap-4 shadow-2xl">
           <div className="flex items-center gap-3.5">
@@ -347,7 +347,7 @@ export const RegistrationsExcelPage: React.FC<RegistrationsExcelPageProps> = ({
                   type="button"
                   onClick={handleDownloadXlsx}
                   disabled={!records.length}
-                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#cc332e] hover:bg-[#b52b27] disabled:opacity-50 text-[#ffffff] text-xs font-extrabold transition-colors shadow-lg"
+                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#cc332e] hover:bg-[#252525] disabled:opacity-50 text-[#ffffff] text-xs font-extrabold transition-colors shadow-lg"
                 >
                   <Download className="w-4 h-4" />
                   <span>Download Excel (.xlsx)</span>
@@ -382,7 +382,7 @@ export const RegistrationsExcelPage: React.FC<RegistrationsExcelPageProps> = ({
             <button
               type="button"
               onClick={handleGoogleSignIn}
-              className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#cc332e] hover:bg-[#b52b27] text-[#ffffff] text-sm font-extrabold transition-colors"
+              className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#cc332e] hover:bg-[#252525] text-[#ffffff] text-sm font-extrabold transition-colors"
             >
               <FileSpreadsheet className="w-4 h-4" />
               <span>Sign In With Google</span>

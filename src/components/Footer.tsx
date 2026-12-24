@@ -1,4 +1,5 @@
 import React from 'react';
+import { Instagram, Linkedin, Mail } from 'lucide-react';
 import { DceRoute, EVENT_DATES } from '../data/dceData';
 import { DceAccentStripe, DceLogoMark } from './BrandMarks';
 
@@ -6,95 +7,62 @@ interface FooterProps {
   onNavigate: (route: DceRoute) => void;
 }
 
-export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
-  return (
-    <footer className="bg-[#1b1b1b] text-[#ffffff] border-t border-white/10 pb-20 lg:pb-0">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 text-center space-y-5">
-        <div className="text-xs font-bold uppercase tracking-[0.22em] text-[#cc332e]">
-          Vanguard · Towards a Stronger Strategic Horizon
-        </div>
+const LINKS: [string, DceRoute][] = [
+  ['Home', '/'],
+  ['Competitions', '/competitions'],
+  ['Defence Conclave', '/events/sessions'],
+  ['Sponsors', '/sponsors'],
+  ['Stall exhibitors', '/exhibitors'],
+  ['Gallery', '/gallery'],
+  ['My passes', '/profile'],
+];
 
-        <div className="flex flex-wrap items-center justify-center gap-4">
-          <DceLogoMark className="w-10 h-10" />
-          <div className="h-7 w-px bg-white/20" />
-          <div className="px-3 py-1.5 rounded-xl bg-white/95">
-            <img
-              src="/assets/ncc-ki-logo.png"
-              alt="NCC of Kumaraguru Institutions"
-              className="h-8 w-auto object-contain"
-            />
-          </div>
-          <div className="h-7 w-px bg-white/20" />
-          <div className="px-3 py-1.5 rounded-xl bg-white/95">
-            <img
-              src="/assets/ki-logo.png"
-              alt="Kumaraguru Institutions"
-              className="h-6 w-auto object-contain"
-            />
-          </div>
-        </div>
+const SOCIAL = [
+  { href: 'https://www.instagram.com/ncc_of_kumaraguru/', label: 'Instagram', Icon: Instagram },
+  { href: 'https://www.linkedin.com/company/nccofkumaraguru/', label: 'LinkedIn', Icon: Linkedin },
+  { href: 'mailto:ncc@kct.ac.in', label: 'Email ncc@kct.ac.in', Icon: Mail },
+];
 
-        <p className="text-xs sm:text-sm text-white/75 max-w-2xl mx-auto">
-          Defence Career Expo 2027 · {EVENT_DATES} · Ramanandha Adigalar Auditorium, Kumaraguru Institutions ·{' '}
-          <a href="mailto:ncc@kct.ac.in" className="text-[#ffffff] underline decoration-[#cc332e]">
-            ncc@kct.ac.in
-          </a>
+export const Footer: React.FC<FooterProps> = ({ onNavigate }) => (
+  <footer className="bg-ink text-white">
+    <div className="wrap grid gap-10 py-12 md:grid-cols-12">
+      <div className="space-y-4 md:col-span-5">
+        <div className="flex items-center gap-3">
+          <DceLogoMark className="h-14 w-14" />
+          <p className="font-display text-3xl font-extrabold leading-none">
+            Defence Career
+            <br />
+            Expo 2027
+          </p>
+        </div>
+        <p className="max-w-sm text-white/70">
+          {EVENT_DATES}. Ramanandha Adigalar Auditorium, Kumaraguru Institutions.
         </p>
-
-        <div className="flex flex-wrap items-center justify-center gap-5 text-xs font-bold text-white/80">
-          <button type="button" onClick={() => onNavigate('/')} className="hover:text-[#cc332e] transition-colors">
-            Front Page
-          </button>
-          <button
-            type="button"
-            onClick={() => onNavigate('/competitions')}
-            className="hover:text-[#cc332e] transition-colors"
-          >
-            Competitions
-          </button>
-          <button
-            type="button"
-            onClick={() => onNavigate('/events/sessions')}
-            className="hover:text-[#cc332e] transition-colors"
-          >
-            Defence Conclave
-          </button>
-          <button
-            type="button"
-            onClick={() => onNavigate('/sponsors')}
-            className="hover:text-[#cc332e] transition-colors"
-          >
-            Title Sponsor
-          </button>
-          <button
-            type="button"
-            onClick={() => onNavigate('/exhibitors')}
-            className="hover:text-[#cc332e] transition-colors"
-          >
-            Stall Exhibitor
-          </button>
-          <button
-            type="button"
-            onClick={() => onNavigate('/gallery')}
-            className="hover:text-[#cc332e] transition-colors"
-          >
-            Gallery
-          </button>
-          <button
-            type="button"
-            onClick={() => onNavigate('/profile')}
-            className="hover:text-[#cc332e] transition-colors"
-          >
-            Profile &amp; QR Passes
-          </button>
-        </div>
-
-        <div className="border-t border-white/10 pt-4 text-xs text-white/55">
-          <p>© Defence Career Expo 2027 · Kumaraguru Institutions. All rights reserved.</p>
+        <div className="flex w-fit items-center gap-4 rounded-md bg-white px-4 py-2">
+          <img src="/assets/ncc-ki-logo.png" alt="NCC of Kumaraguru Institutions" className="h-9 w-auto" />
+          <img src="/assets/ki-logo.png" alt="Kumaraguru Institutions" className="h-6 w-auto" />
         </div>
       </div>
 
-      <DceAccentStripe heightClass="h-2" />
-    </footer>
-  );
-};
+      <nav className="grid grid-cols-2 content-start gap-x-6 gap-y-3 md:col-span-5" aria-label="Footer">
+        {LINKS.map(([label, route]) => (
+          <button key={route} type="button" onClick={() => onNavigate(route)} className="text-left text-white/80 hover:text-white hover:underline">
+            {label}
+          </button>
+        ))}
+      </nav>
+
+      <div className="flex gap-2 md:col-span-2 md:justify-end">
+        {SOCIAL.map(({ href, label, Icon }) => (
+          <a key={label} href={href} target="_blank" rel="noreferrer" aria-label={label} className="flex h-10 w-10 items-center justify-center rounded-md border border-white/30 hover:border-red hover:bg-red">
+            <Icon className="h-5 w-5" />
+          </a>
+        ))}
+      </div>
+    </div>
+    <p className="wrap border-t border-white/15 py-4 text-sm text-white/60">
+      © 2027 Defence Career Expo, Kumaraguru Institutions
+    </p>
+    <DceAccentStripe heightClass="h-2" />
+  </footer>
+);

@@ -4,16 +4,14 @@ export default {
   theme: {
     extend: {
       fontFamily: {
-        sans: ['"DM Sans"', '"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
-        display: ['"Plus Jakarta Sans"', '"DM Sans"', 'system-ui', 'sans-serif'],
-        mono: ['"Plus Jakarta Sans"', '"DM Sans"', 'system-ui', 'sans-serif'],
+        sans: ['Barlow', 'system-ui', 'sans-serif'],
+        display: ['"Barlow Condensed"', 'Barlow', 'system-ui', 'sans-serif'],
       },
+      // The whole site uses only these three colours (plus their opacities).
       colors: {
-        dce: {
-          red: '#cc332e',
-          white: '#ffffff',
-          dark: '#252525',
-        },
+        red: '#cc332e',
+        ink: '#252525',
+        white: '#ffffff',
       },
     },
   },

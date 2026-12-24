@@ -12,21 +12,15 @@ import {
 } from 'firebase/firestore';
 import {
   AlertCircle,
-  ArrowLeft,
-  CheckCircle2,
   Loader2,
   LogOut,
   Plus,
   QrCode,
   RefreshCw,
-  Save,
-  ShieldCheck,
-  User as UserIcon,
 } from 'lucide-react';
 import {
   calculateRegistrationFee,
   DceRoute,
-  EVENT_DATES,
   formatFee,
   formatParticipantTypeLabel,
   getRanksForWing,
@@ -53,16 +47,15 @@ interface ProfileDashboardPageProps {
 }
 
 const TRACK_LABELS: Record<RegistrationTrack, string> = {
-  'warfare-drill': 'Warfare: Drill (₹450)',
-  'warfare-ot': 'Warfare: OT (₹200)',
-  'warfare-fitness': 'Warfare: Fitness Challenge (₹250)',
-  triquest: 'TriQuest · Max 50 Entries (₹500)',
+  'warfare-drill': 'Warfare: Drill',
+  'warfare-ot': 'Warfare: Obstacle Training',
+  'warfare-fitness': 'Warfare: Fitness Challenge',
+  triquest: 'TriQuest',
   visitor: 'Defence Conclave',
-  sponsor: 'Sponsor / Stall Exhibitor',
+  sponsor: 'Sponsor or stall',
 };
 
 export const ProfileDashboardPage: React.FC<ProfileDashboardPageProps> = ({
-  onNavigate,
   onOpenModal,
 }) => {
   const [user, setUser] = useState<User | null>(auth.currentUser);
@@ -238,369 +231,88 @@ export const ProfileDashboardPage: React.FC<ProfileDashboardPageProps> = ({
   };
 
   return (
-    <div className="animate-page-enter bg-[#161616] text-[#ffffff] min-h-screen w-full overflow-x-clip pt-20 sm:pt-24 pb-24 lg:pb-16">
-      <div className="max-w-6xl w-full mx-auto px-4 sm:px-6 lg:px-20 space-y-8">
-        {/* Top Bar */}
-        <div className="flex flex-wrap items-center justify-between gap-3">
-          <button
-            type="button"
-            onClick={() => onNavigate('/')}
-            className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/10 hover:bg-[#cc332e] border border-white/20 text-xs font-bold text-[#ffffff] transition-colors"
-          >
-            <ArrowLeft className="w-3.5 h-3.5" />
-            <span>Back to Front Page</span>
-          </button>
-
+    <>
+      <header className="bg-ink text-white">
+        <div className="wrap flex flex-wrap items-end justify-between gap-4 py-10">
+          <div className="min-w-0">
+            <h1 className="h-page">My passes</h1>
+            {user && <p className="mt-2 break-all text-white/70">{user.displayName} ({user.email})</p>}
+          </div>
           {user && (
-            <div className="flex items-center gap-2">
-              <button
-                type="button"
-                onClick={() => loadDashboardData(user)}
-                disabled={loadingData}
-                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-white/10 hover:bg-white/20 text-xs font-bold transition-colors"
-              >
-                <RefreshCw className={`w-3.5 h-3.5 ${loadingData ? 'animate-spin' : ''}`} />
-                <span>Refresh Passes</span>
+            <div className="flex flex-wrap gap-2">
+              <button type="button" onClick={() => loadDashboardData(user)} disabled={loadingData} className="btn-line-light btn-sm">
+                <RefreshCw className={`h-4 w-4 ${loadingData ? 'animate-spin' : ''}`} /> Refresh
               </button>
-              <button
-                type="button"
-                onClick={() => signOut(auth)}
-                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full border border-white/20 hover:border-[#cc332e] text-xs font-bold transition-colors"
-              >
-                <LogOut className="w-3.5 h-3.5 text-[#cc332e]" />
-                <span>Sign Out</span>
+              <button type="button" onClick={() => signOut(auth)} className="btn-line-light btn-sm">
+                <LogOut className="h-4 w-4" /> Sign out
               </button>
             </div>
           )}
         </div>
+        <div className="h-2 bg-red" />
+      </header>
+
+      <div className="wrap py-10">
+        {errorMsg && (
+          <p role="alert" className="notice mb-6 flex gap-2">
+            <AlertCircle className="h-5 w-5 shrink-0 text-red" /> {errorMsg}
+          </p>
+        )}
 
         {!user ? (
-          <div className="rounded-3xl bg-[#ffffff] text-[#252525] p-10 text-center max-w-lg mx-auto space-y-5 shadow-2xl border-2 border-[#cc332e]/20">
-            <div className="w-14 h-14 rounded-2xl bg-[#cc332e]/10 text-[#cc332e] flex items-center justify-center mx-auto">
-              <UserIcon className="w-7 h-7" />
-            </div>
-            <div className="space-y-2">
-              <div className="text-[11px] font-extrabold uppercase tracking-widest text-[#cc332e]">
-                Kumaraguru DCE 2027 · {EVENT_DATES}
-              </div>
-              <h1 className="text-3xl font-black">Profile Dashboard</h1>
-              <p className="text-sm text-[#252525]/75 leading-relaxed">
-                Sign in with Google to view your stored Digital Registration QR Passes, download entry passes, and manage your cadet or participant profile.
-              </p>
-            </div>
-
-            {errorMsg && (
-              <div className="rounded-xl bg-[#cc332e]/10 border border-[#cc332e]/30 p-3 text-xs text-[#cc332e] font-semibold">
-                {errorMsg}
-              </div>
-            )}
-
-            <button
-              type="button"
-              onClick={handleGoogleSignIn}
-              disabled={authLoading}
-              className="btn-shine inline-flex items-center justify-center gap-2.5 w-full py-3.5 rounded-full bg-[#cc332e] hover:bg-[#b52b27] text-[#ffffff] text-sm font-extrabold transition-colors shadow-lg"
-            >
-              {authLoading ? (
-                <>
-                  <Loader2 className="w-4 h-4 animate-spin" />
-                  <span>Signing in...</span>
-                </>
-              ) : (
-                <>
-                  <QrCode className="w-4 h-4" />
-                  <span>Continue with Google</span>
-                </>
-              )}
+          <div className="panel mx-auto max-w-md space-y-4 p-8 text-center">
+            <QrCode className="mx-auto h-10 w-10 text-red" />
+            <h2 className="text-3xl">Sign in to see your passes</h2>
+            <p className="text-ink/70">Use the same Google account you registered with.</p>
+            <button type="button" onClick={handleGoogleSignIn} disabled={authLoading} className="btn-red w-full">
+              {authLoading && <Loader2 className="h-5 w-5 animate-spin" />}
+              {authLoading ? 'Signing in…' : 'Continue with Google'}
             </button>
           </div>
         ) : (
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-            {/* Left 5 cols: Google User & Saved Info */}
-            <div className="lg:col-span-5 min-w-0 w-full rounded-3xl bg-[#ffffff] text-[#252525] p-5 sm:p-7 shadow-2xl space-y-5">
-              <div className="flex items-center gap-4 pb-5 border-b border-[#252525]/10">
-                {user.photoURL ? (
-                  <img
-                    src={user.photoURL}
-                    alt={user.displayName || 'Profile'}
-                    referrerPolicy="no-referrer"
-                    className="w-14 h-14 rounded-2xl border-2 border-[#cc332e] object-cover"
-                  />
-                ) : (
-                  <div className="w-14 h-14 rounded-2xl bg-[#252525] text-[#ffffff] flex items-center justify-center text-xl font-black">
-                    {(user.displayName || user.email || 'U').charAt(0).toUpperCase()}
-                  </div>
-                )}
-                <div className="min-w-0">
-                  <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-[#cc332e]/10 text-[#cc332e] text-[10px] font-extrabold uppercase">
-                    <ShieldCheck className="w-3 h-3" />
-                    <span>Google Verified</span>
-                  </span>
-                  <h1 className="text-xl font-black truncate mt-0.5">
-                    {user.displayName || 'DCE Participant'}
-                  </h1>
-                  <p className="text-xs text-[#252525]/65 truncate">{user.email}</p>
-                </div>
-              </div>
-
-              {errorMsg && (
-                <div className="rounded-xl bg-[#cc332e]/10 border border-[#cc332e]/30 p-3 flex items-start gap-2 text-xs text-[#cc332e] font-semibold">
-                  <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" />
-                  <span>{errorMsg}</span>
-                </div>
-              )}
-
-              {profileSavedMsg && (
-                <div className="rounded-xl bg-[#252525] text-[#ffffff] p-3 flex items-center gap-2 text-xs font-bold">
-                  <CheckCircle2 className="w-4 h-4 text-[#cc332e] shrink-0" />
-                  <span>{profileSavedMsg}</span>
-                </div>
-              )}
-
-              <form onSubmit={handleSaveProfile} className="space-y-3.5">
-                <div className="text-xs font-extrabold uppercase tracking-wider text-[#252525]/60">
-                  Participant / Cadet Profile Info
-                </div>
-
-                <div className="flex flex-wrap rounded-2xl bg-[#252525]/10 p-1 gap-1">
-                  {(
-                    [
-                      'ncc-cadet',
-                      'common',
-                      'working-professional',
-                      'school-student',
-                    ] as ParticipantType[]
-                  ).map((pType) => (
-                    <button
-                      key={pType}
-                      type="button"
-                      onClick={() => setParticipantType(pType)}
-                      className={`px-3 py-1 rounded-full text-xs font-bold transition-colors ${
-                        participantType === pType
-                          ? 'bg-[#cc332e] text-[#ffffff]'
-                          : 'text-[#252525]/70'
-                      }`}
-                    >
-                      {formatParticipantTypeLabel(pType)}
-                    </button>
-                  ))}
-                </div>
-
-                <div>
-                  <label className="block text-xs font-bold mb-1">Phone / WhatsApp</label>
-                  <input
-                    type="tel"
-                    maxLength={30}
-                    value={phone}
-                    onChange={(e) => setPhone(e.target.value)}
-                    placeholder="+91 98XXX XXXXX"
-                    className="w-full px-3.5 py-2 rounded-xl border border-[#252525]/20 text-sm focus:outline-none focus:ring-2 focus:ring-[#cc332e]"
-                  />
-                </div>
-
-                <div>
-                  <label className="block text-xs font-bold mb-1">
-                    {participantType === 'ncc-cadet'
-                      ? 'NCC Unit / Battalion & College'
-                      : 'College / School / Organization'}
-                  </label>
-                  <input
-                    type="text"
-                    maxLength={160}
-                    value={organization}
-                    onChange={(e) => setOrganization(e.target.value)}
-                    placeholder="e.g. 4 TN BN NCC · Kumaraguru"
-                    className="w-full px-3.5 py-2 rounded-xl border border-[#252525]/20 text-sm focus:outline-none focus:ring-2 focus:ring-[#cc332e]"
-                  />
-                </div>
-
-                <div>
-                  <label className="block text-xs font-bold mb-1">Department &amp; Year</label>
-                  <input
-                    type="text"
-                    maxLength={100}
-                    value={departmentYear}
-                    onChange={(e) => setDepartmentYear(e.target.value)}
-                    placeholder="e.g. B.E. CSE · 3rd Year"
-                    className="w-full px-3.5 py-2 rounded-xl border border-[#252525]/20 text-sm focus:outline-none focus:ring-2 focus:ring-[#cc332e]"
-                  />
-                </div>
-
-                {participantType === 'ncc-cadet' && (
-                  <>
-                    <div>
-                      <label className="block text-xs font-bold mb-1">Regiment Number</label>
-                      <input
-                        type="text"
-                        maxLength={60}
-                        value={regimentNumber}
-                        onChange={(e) => setRegimentNumber(e.target.value)}
-                        placeholder="e.g. TN20SDA123456"
-                        className="w-full px-3.5 py-2 rounded-xl border border-[#252525]/20 text-sm font-mono focus:outline-none focus:ring-2 focus:ring-[#cc332e]"
-                      />
-                    </div>
-
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                      <div>
-                        <label className="block text-xs font-bold mb-1">NCC Wing</label>
-                        <select
-                          value={nccWing}
-                          onChange={(e) => {
-                            const nextWing = normalizeNccWing(e.target.value);
-                            setNccWing(nextWing);
-                            setNccRank((prev) => normalizeRankForWing(nextWing, prev));
-                          }}
-                          className="w-full px-3 py-2 rounded-xl border border-[#252525]/20 bg-[#ffffff] text-sm"
-                        >
-                          {NCC_WINGS.map((w) => (
-                            <option key={w} value={w}>
-                              {w}
-                            </option>
-                          ))}
-                        </select>
-                      </div>
-                      <div>
-                        <label className="block text-xs font-bold mb-1">NCC Rank</label>
-                        <select
-                          value={nccRank}
-                          onChange={(e) => setNccRank(e.target.value)}
-                          className="w-full px-3 py-2 rounded-xl border border-[#252525]/20 bg-[#ffffff] text-sm"
-                        >
-                          {getRanksForWing(nccWing).map((r) => (
-                            <option key={r} value={r}>
-                              {r}
-                            </option>
-                          ))}
-                        </select>
-                      </div>
-                    </div>
-                  </>
-                )}
-
-                <button
-                  type="submit"
-                  disabled={savingProfile}
-                  className="w-full inline-flex items-center justify-center gap-2 py-3 rounded-xl bg-[#252525] hover:bg-[#cc332e] text-[#ffffff] text-xs font-extrabold uppercase tracking-wider transition-colors"
-                >
-                  {savingProfile ? (
-                    <>
-                      <Loader2 className="w-4 h-4 animate-spin" />
-                      <span>Saving Profile...</span>
-                    </>
-                  ) : (
-                    <>
-                      <Save className="w-4 h-4 text-[#cc332e]" />
-                      <span>Save Profile Info</span>
-                    </>
-                  )}
-                </button>
-              </form>
-            </div>
-
-            {/* Right 7 cols: Stored Registration QR Passes */}
-            <div className="lg:col-span-7 min-w-0 w-full space-y-5">
-              <div className="rounded-3xl bg-[#222222] border border-white/15 p-5 sm:p-6 flex flex-wrap items-center justify-between gap-4">
-                <div>
-                  <div className="text-[11px] font-extrabold uppercase tracking-widest text-[#cc332e]">
-                    Stored Entry Credentials
-                  </div>
-                  <h2 className="text-2xl font-black">
-                    My Registration QR Passes ({registrations.length})
-                  </h2>
-                </div>
-                <button
-                  type="button"
-                  onClick={() => onOpenModal('triquest')}
-                  className="btn-shine inline-flex items-center gap-1.5 px-5 py-2.5 rounded-full bg-[#cc332e] hover:bg-[#b52b27] text-[#ffffff] text-xs font-extrabold transition-colors"
-                >
-                  <Plus className="w-4 h-4" />
-                  <span>New Registration</span>
+          <div className="grid gap-10 lg:grid-cols-12">
+            <section className="min-w-0 space-y-6 lg:col-span-7">
+              <div className="flex items-center justify-between gap-3">
+                <h2 className="text-3xl">Registrations ({registrations.length})</h2>
+                <button type="button" onClick={() => onOpenModal('triquest')} className="btn-red btn-sm">
+                  <Plus className="h-4 w-4" /> Register
                 </button>
               </div>
 
               {loadingData ? (
-                <div className="rounded-3xl bg-[#222222] border border-white/15 p-12 text-center space-y-3">
-                  <Loader2 className="w-8 h-8 animate-spin text-[#cc332e] mx-auto" />
-                  <p className="text-xs text-white/70">Loading your stored QR passes...</p>
-                </div>
+                <p className="flex items-center gap-2 py-10 text-ink/60">
+                  <Loader2 className="h-5 w-5 animate-spin text-red" /> Loading your passes…
+                </p>
               ) : registrations.length === 0 ? (
-                <div className="rounded-3xl bg-[#222222] border border-white/15 p-10 text-center space-y-4">
-                  <QrCode className="w-12 h-12 text-[#cc332e] mx-auto" />
-                  <h3 className="text-xl font-black">No Registrations Stored Yet</h3>
-                  <p className="text-sm text-white/70 max-w-md mx-auto">
-                    Register for Warfare, TriQuest, or a Sponsorship/Stall to automatically generate and store your unique DCE 2027 entry QR Pass here.
-                  </p>
-                  <button
-                    type="button"
-                    onClick={() => onOpenModal('triquest')}
-                    className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#cc332e] hover:bg-[#b52b27] text-[#ffffff] text-xs font-extrabold"
-                  >
-                    <span>Register Now</span>
-                  </button>
+                <div className="rounded-lg border-2 border-dashed border-ink/20 p-10 text-center">
+                  <p className="text-lg font-semibold">No registrations yet</p>
+                  <p className="text-ink/60">Register for an event and your entry pass appears here.</p>
                 </div>
               ) : (
-                <div className="space-y-4">
-                  {registrations.map((reg) => {
-                    if (reg.status === 'Rejected') {
-                      return (
-                        <div
-                          key={reg.id}
-                          className="rounded-2xl bg-[#222222] border border-[#cc332e]/60 p-5 space-y-1.5"
-                        >
-                          <div className="text-xs font-mono font-bold text-[#cc332e]">
-                            {reg.referenceId}
-                          </div>
-                          <div className="text-base font-black text-white">
-                            {TRACK_LABELS[reg.track] || reg.track} — Rejected
-                          </div>
-                          <p className="text-xs text-white/70">
-                            This registration or payment verification was declined by the organising team. QR Pass is unavailable.
-                          </p>
-                        </div>
-                      );
-                    }
-
-                    const unlocked = isPaymentQrUnlocked({
-                      feeAmount: reg.feeAmount,
-                      track: reg.track,
-                      paymentStatus: reg.paymentStatus,
-                      status: reg.status,
-                      qrPayload: reg.qrPayload,
-                    });
-
-                    if (!unlocked) {
-                      return (
-                        <PaymentConfirmationCard
-                          key={reg.id}
-                          docId={reg.id}
-                          uid={user.uid}
-                          referenceId={reg.referenceId}
-                          fullName={reg.fullName}
-                          track={reg.track}
-                          trackLabel={TRACK_LABELS[reg.track] || reg.track}
-                          feeLabel={formatFee(reg.feeAmount, reg.track)}
-                          regimentNumber={reg.regimentNumber}
-                          organization={reg.organization}
-                          onConfirmed={(nextPaymentStatus, nextQrPayload) => {
-                            setRegistrations((prev) =>
-                              prev.map((item) =>
-                                item.id === reg.id
-                                  ? {
-                                      ...item,
-                                      paymentStatus: nextPaymentStatus,
-                                      qrPayload: nextQrPayload,
-                                    }
-                                  : item
-                              )
-                            );
-                          }}
-                        />
-                      );
-                    }
-
+                registrations.map((reg) => {
+                  if (reg.status === 'Rejected') {
                     return (
-                      <QrPassCard
+                      <div key={reg.id} className="notice">
+                        <p className="font-semibold">
+                          {TRACK_LABELS[reg.track]}, {reg.referenceId}: rejected
+                        </p>
+                        <p>The organising team declined this registration or payment. Call the event lead for help.</p>
+                      </div>
+                    );
+                  }
+                  const unlocked = isPaymentQrUnlocked({
+                    feeAmount: reg.feeAmount,
+                    track: reg.track,
+                    paymentStatus: reg.paymentStatus,
+                    status: reg.status,
+                    qrPayload: reg.qrPayload,
+                  });
+                  if (!unlocked) {
+                    return (
+                      <PaymentConfirmationCard
                         key={reg.id}
+                        docId={reg.id}
+                        uid={user.uid}
                         referenceId={reg.referenceId}
                         fullName={reg.fullName}
                         track={reg.track}
@@ -608,18 +320,101 @@ export const ProfileDashboardPage: React.FC<ProfileDashboardPageProps> = ({
                         feeLabel={formatFee(reg.feeAmount, reg.track)}
                         regimentNumber={reg.regimentNumber}
                         organization={reg.organization}
-                        paymentStatus={reg.paymentStatus}
-                        status={reg.status}
-                        qrPayload={reg.qrPayload}
+                        onConfirmed={(nextPaymentStatus, nextQrPayload) =>
+                          setRegistrations((prev) =>
+                            prev.map((item) =>
+                              item.id === reg.id
+                                ? { ...item, paymentStatus: nextPaymentStatus, qrPayload: nextQrPayload }
+                                : item
+                            )
+                          )
+                        }
                       />
                     );
-                  })}
-                </div>
+                  }
+                  return (
+                    <QrPassCard
+                      key={reg.id}
+                      referenceId={reg.referenceId}
+                      fullName={reg.fullName}
+                      track={reg.track}
+                      trackLabel={TRACK_LABELS[reg.track] || reg.track}
+                      feeLabel={reg.feeAmount ? formatFee(reg.feeAmount, reg.track) : 'Free entry'}
+                      regimentNumber={reg.regimentNumber}
+                      organization={reg.organization}
+                      paymentStatus={reg.feeAmount ? reg.paymentStatus : undefined}
+                      status={reg.status}
+                      qrPayload={reg.qrPayload}
+                    />
+                  );
+                })
               )}
-            </div>
+            </section>
+
+            <form onSubmit={handleSaveProfile} className="panel h-fit space-y-4 p-6 lg:col-span-5">
+              <div>
+                <h2 className="text-3xl">Saved details</h2>
+                <p className="text-sm text-ink/60">Used to fill in your next registration.</p>
+              </div>
+              {profileSavedMsg && <p role="status" className="notice">{profileSavedMsg}</p>}
+              <label className="block">
+                <span className="label">You are a</span>
+                <select className="field" value={participantType} onChange={(e) => setParticipantType(e.target.value as ParticipantType)}>
+                  {(['ncc-cadet', 'common', 'working-professional', 'school-student'] as ParticipantType[]).map((t) => (
+                    <option key={t} value={t}>{formatParticipantTypeLabel(t)}</option>
+                  ))}
+                </select>
+              </label>
+              <label className="block">
+                <span className="label">Phone / WhatsApp</span>
+                <input className="field" type="tel" maxLength={30} value={phone} onChange={(e) => setPhone(e.target.value)} />
+              </label>
+              <label className="block">
+                <span className="label">{participantType === 'ncc-cadet' ? 'NCC unit and college' : 'College, school or organisation'}</span>
+                <input className="field" maxLength={160} value={organization} onChange={(e) => setOrganization(e.target.value)} />
+              </label>
+              <label className="block">
+                <span className="label">Department and year</span>
+                <input className="field" maxLength={100} value={departmentYear} onChange={(e) => setDepartmentYear(e.target.value)} />
+              </label>
+              {participantType === 'ncc-cadet' && (
+                <>
+                  <label className="block">
+                    <span className="label">Regiment number</span>
+                    <input className="field" maxLength={60} value={regimentNumber} onChange={(e) => setRegimentNumber(e.target.value)} />
+                  </label>
+                  <div className="grid gap-4 sm:grid-cols-2">
+                    <label>
+                      <span className="label">Wing</span>
+                      <select
+                        className="field"
+                        value={nccWing}
+                        onChange={(e) => {
+                          const nextWing = normalizeNccWing(e.target.value);
+                          setNccWing(nextWing);
+                          setNccRank((prev) => normalizeRankForWing(nextWing, prev));
+                        }}
+                      >
+                        {NCC_WINGS.map((w) => <option key={w}>{w}</option>)}
+                      </select>
+                    </label>
+                    <label>
+                      <span className="label">Rank</span>
+                      <select className="field" value={nccRank} onChange={(e) => setNccRank(e.target.value)}>
+                        {getRanksForWing(nccWing).map((r) => <option key={r}>{r}</option>)}
+                      </select>
+                    </label>
+                  </div>
+                </>
+              )}
+              <button type="submit" disabled={savingProfile} className="btn-ink w-full">
+                {savingProfile && <Loader2 className="h-5 w-5 animate-spin" />}
+                {savingProfile ? 'Saving…' : 'Save details'}
+              </button>
+            </form>
           </div>
         )}
       </div>
-    </div>
+    </>
   );
 };

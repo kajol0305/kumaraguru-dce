@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { doc, updateDoc } from 'firebase/firestore';
 import {
   AlertCircle,
-  CheckCircle2,
+  Copy,
   CreditCard,
   ExternalLink,
   Loader2,
@@ -40,7 +40,7 @@ export const PaymentConfirmationCard: React.FC<PaymentConfirmationCardProps> = (
   onConfirmed,
 }) => {
   const [txnId, setTxnId] = useState('');
-  const [openedGateway, setOpenedGateway] = useState(false);
+  const [copied, setCopied] = useState(false);
   const [confirmedCheck, setConfirmedCheck] = useState(false);
   const [submitting, setSubmitting] = useState(false);
   const [err, setErr] = useState<string | null>(null);
@@ -50,12 +50,12 @@ export const PaymentConfirmationCard: React.FC<PaymentConfirmationCardProps> = (
   const handleConfirm = async (e: React.FormEvent) => {
     e.preventDefault();
     const cleaned = txnId.trim();
-    if (cleaned.length < 4 || cleaned.length > 45) {
-      setErr('Please enter a valid Payment Transaction / Receipt ID (4–45 characters).');
+    if (!/^(?=.*\d)[A-Za-z0-9/_-]{6,45}$/.test(cleaned)) {
+      setErr('Enter the ID exactly as on your receipt: 6 to 45 letters and numbers, no spaces.');
       return;
     }
     if (!confirmedCheck) {
-      setErr('Please tick the payment completion confirmation checkbox.');
+      setErr('Tick the box to confirm you have paid.');
       return;
     }
 
@@ -104,133 +104,82 @@ export const PaymentConfirmationCard: React.FC<PaymentConfirmationCardProps> = (
     }
   };
 
+  const copyReference = () => {
+    navigator.clipboard?.writeText(referenceId).then(() => setCopied(true), () => setCopied(false));
+  };
+
   return (
-    <div className="rounded-2xl bg-[#1b1b1b] text-[#ffffff] border-2 border-[#cc332e]/70 overflow-hidden shadow-xl">
-      <div className="px-4 py-2.5 bg-[#252525] border-b border-white/10 flex flex-wrap items-center justify-between gap-2">
-        <div className="flex items-center gap-1.5 text-[11px] font-extrabold uppercase tracking-wider text-[#cc332e]">
-          <Lock className="w-3.5 h-3.5" />
-          <span>QR Locked · Complete Payment &amp; Confirm</span>
+    <div className="panel overflow-hidden text-ink">
+      <div className="flex flex-wrap items-center justify-between gap-4 bg-ink p-5 text-white">
+        <div className="min-w-0">
+          <p className="flex items-center gap-2 text-sm text-white/75">
+            <Lock className="h-4 w-4" /> Pass locked until payment
+          </p>
+          <h3 className="mt-1 text-2xl">{trackLabel.split(' (')[0]}</h3>
+          <p className="break-words text-sm text-white/75">
+            {fullName}
+            {organization ? `, ${organization}` : ''}
+          </p>
         </div>
-        <span className="px-2.5 py-0.5 rounded-full bg-[#cc332e]/20 text-[#cc332e] text-[10px] font-extrabold uppercase">
-          Awaiting Payment
-        </span>
+        <p className="font-display text-5xl font-extrabold">{feeLabel}</p>
       </div>
 
-      <div className="p-4 sm:p-5 space-y-4">
-        <div className="flex flex-wrap items-start justify-between gap-3">
-          <div className="space-y-1">
-            <div className="text-[11px] font-mono font-extrabold tracking-widest text-[#cc332e]">
-              {referenceId}
-            </div>
-            <div className="text-base font-black text-[#ffffff]">{trackLabel}</div>
-            <div className="text-xs text-white/75">
-              <strong>{fullName}</strong>
-              {organization ? ` · ${organization}` : ''}
-            </div>
+      <ol className="divide-y divide-ink/10">
+        <li className="space-y-3 p-5">
+          <h4 className="font-display text-xl font-bold">1. Pay on the Kumaraguru portal</h4>
+          <div className="flex flex-wrap items-center justify-between gap-2 rounded-md border border-dashed border-ink/30 px-3 py-2">
+            <span className="text-sm">
+              Your reference <strong className="font-semibold">{referenceId}</strong>
+            </span>
+            <button type="button" onClick={copyReference} className="inline-flex items-center gap-1 text-sm font-semibold text-red">
+              <Copy className="h-4 w-4" /> {copied ? 'Copied' : 'Copy'}
+            </button>
           </div>
-
-          <div className="sm:text-right">
-            <div className="text-[10px] font-bold uppercase tracking-widest text-white/60">
-              Fee Due
-            </div>
-            <div className="text-2xl font-black text-[#cc332e]">{feeLabel}</div>
-          </div>
-        </div>
-
-        {/* Step 1: Pay at Kumaraguru Gateway */}
-        <div className="rounded-xl bg-white/5 border border-white/10 p-3.5 space-y-2.5">
-          <div className="text-xs font-extrabold uppercase tracking-wider text-white/90">
-            Step 1: Complete Payment on Official Portal
-          </div>
-          <p className="text-xs text-white/70 leading-relaxed">
-            Your Entry QR Pass will be generated only after fee payment is completed and confirmed below.
-          </p>
           {paymentUrl && (
-            <a
-              href={paymentUrl}
-              target="_blank"
-              rel="noreferrer"
-              onClick={() => setOpenedGateway(true)}
-              className="btn-shine inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-[#cc332e] hover:bg-[#b52b27] text-[#ffffff] text-xs font-extrabold transition-colors"
-            >
-              <CreditCard className="w-4 h-4" />
-              <span>Proceed to Payment ({feeLabel})</span>
-              <ExternalLink className="w-3.5 h-3.5" />
+            <a href={paymentUrl} target="_blank" rel="noreferrer" className="btn-red w-full">
+              <CreditCard className="h-5 w-5" /> Pay {feeLabel} <ExternalLink className="h-4 w-4" />
             </a>
           )}
-          {openedGateway && (
-            <div className="inline-flex items-center gap-1.5 text-[11px] text-emerald-400 font-semibold ml-0 sm:ml-3">
-              <CheckCircle2 className="w-3.5 h-3.5" />
-              <span>Payment portal opened — enter receipt ID below once paid.</span>
-            </div>
-          )}
-        </div>
+          <p className="text-sm text-ink/60">Opens events.kumaraguru.in in a new tab. Come back here after paying.</p>
+        </li>
 
-        {/* Step 2: Enter Transaction ID & Confirm */}
-        <form
-          onSubmit={handleConfirm}
-          className="rounded-xl bg-white/5 border border-white/15 p-3.5 space-y-3"
-        >
-          <div className="text-xs font-extrabold uppercase tracking-wider text-white/90">
-            Step 2: Confirm Payment to Generate QR Pass
-          </div>
-
-          {err && (
-            <div className="rounded-xl bg-[#cc332e]/20 border border-[#cc332e] p-2.5 flex items-start gap-2 text-xs text-white">
-              <AlertCircle className="w-4 h-4 text-[#cc332e] shrink-0 mt-0.5" />
-              <span>{err}</span>
-            </div>
-          )}
-
-          <div>
-            <label className="block text-[11px] font-bold text-white/80 mb-1">
-              Payment Transaction ID / Receipt / UTR Number *
-            </label>
-            <input
-              type="text"
-              required
-              minLength={4}
-              maxLength={45}
-              value={txnId}
-              onChange={(e) => setTxnId(e.target.value)}
-              placeholder="e.g. TXN84920174 or UPI Ref No."
-              className="w-full px-3.5 py-2.5 rounded-xl bg-[#121212] border border-white/20 text-sm font-mono text-[#ffffff] placeholder:text-white/40 focus:outline-none focus:ring-2 focus:ring-[#cc332e]"
-            />
-          </div>
-
-          <label className="flex items-start gap-2 text-xs text-white/80 cursor-pointer">
-            <input
-              type="checkbox"
-              required
-              checked={confirmedCheck}
-              onChange={(e) => setConfirmedCheck(e.target.checked)}
-              className="mt-0.5 accent-[#cc332e]"
-            />
-            <span>
-              I confirm that I have completed the {feeLabel} payment on{' '}
-              <span className="font-mono text-white">events.kumaraguru.in</span> and entered the valid Transaction ID.
-            </span>
-          </label>
-
-          <button
-            type="submit"
-            disabled={submitting}
-            className="w-full inline-flex items-center justify-center gap-2 py-2.5 px-5 rounded-xl bg-[#ffffff] hover:bg-[#cc332e] text-[#252525] hover:text-[#ffffff] disabled:opacity-60 text-xs font-extrabold uppercase tracking-wider transition-colors"
-          >
-            {submitting ? (
-              <>
-                <Loader2 className="w-4 h-4 animate-spin" />
-                <span>Confirming Payment &amp; Generating QR...</span>
-              </>
-            ) : (
-              <>
-                <QrCode className="w-4 h-4" />
-                <span>Confirm Payment &amp; Generate QR Pass</span>
-              </>
+        <li className="p-5">
+          <form onSubmit={handleConfirm} className="space-y-3">
+            <h4 className="font-display text-xl font-bold">2. Enter your payment ID</h4>
+            {err && (
+              <p role="alert" className="notice flex gap-2">
+                <AlertCircle className="h-4 w-4 shrink-0 text-red" /> {err}
+              </p>
             )}
-          </button>
-        </form>
-      </div>
+            <label className="block">
+              <span className="label">Transaction ID, receipt number or UTR</span>
+              <input
+                type="text"
+                required
+                maxLength={45}
+                value={txnId}
+                onChange={(e) => setTxnId(e.target.value)}
+                autoComplete="off"
+                className="field"
+              />
+            </label>
+            <label className="flex cursor-pointer items-start gap-2.5 text-sm">
+              <input
+                type="checkbox"
+                required
+                checked={confirmedCheck}
+                onChange={(e) => setConfirmedCheck(e.target.checked)}
+                className="mt-1 h-4 w-4 accent-red"
+              />
+              <span>I have paid {feeLabel} and this ID is from my own receipt.</span>
+            </label>
+            <button type="submit" disabled={submitting} className="btn-ink w-full">
+              {submitting ? <Loader2 className="h-5 w-5 animate-spin" /> : <QrCode className="h-5 w-5" />}
+              {submitting ? 'Creating your pass…' : 'Get my entry pass'}
+            </button>
+          </form>
+        </li>
+      </ol>
     </div>
   );
 };
