@@ -114,7 +114,7 @@ export const CompetitionsHubPage: React.FC<CompetitionsHubPageProps> = ({
                     className="py-2.5 px-3 rounded-xl border border-white/25 hover:border-[#ffffff] text-xs font-extrabold uppercase tracking-wider text-[#ffffff] transition-colors inline-flex items-center justify-center gap-1.5"
                   >
                     <BookOpen className="w-3.5 h-3.5 text-[#cc332e]" />
-                    <span>Rules</span>
+                    <span>{comp.rulebookPdfUrl ? 'Rules' : 'Details'}</span>
                   </button>
                   <button
                     type="button"
@@ -127,7 +127,7 @@ export const CompetitionsHubPage: React.FC<CompetitionsHubPageProps> = ({
 
                 <div className="px-5 py-3 bg-black/50 border-t border-white/10 flex items-center justify-between text-xs font-bold">
                   <span className="text-white/60 uppercase tracking-wider">Fee: <strong className="text-[#cc332e]">{comp.feeSummary}</strong></span>
-                  {comp.rulebookPdfUrl && (
+                  {comp.rulebookPdfUrl ? (
                     <a
                       href={comp.rulebookPdfUrl}
                       download
@@ -136,6 +136,10 @@ export const CompetitionsHubPage: React.FC<CompetitionsHubPageProps> = ({
                       <Download className="w-3.5 h-3.5 text-[#cc332e]" />
                       <span>Rulebook PDF</span>
                     </a>
+                  ) : (
+                    <span className="text-[11px] font-semibold text-white/65">
+                      Rules Shared On Spot
+                    </span>
                   )}
                 </div>
               </div>

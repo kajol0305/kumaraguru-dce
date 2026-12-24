@@ -21,7 +21,6 @@ import {
   EventPageSpec,
   RULEBOOK_TRIQUEST,
   TRIQUEST_ENTRY_RULES,
-  WARFARE_FITNESS_STANDARDS,
   WARFARE_OBSTACLES,
 } from '../data/dceData';
 import { RegistrationTrack } from '../types/registration';
@@ -112,7 +111,12 @@ export const EventDetailPage: React.FC<EventDetailPageProps> = ({
               <div className="px-4 sm:px-8 pt-3 bg-[#f5f5f5] border-b border-[#252525]/10 flex flex-wrap sm:flex-nowrap gap-1.5 max-w-full">
                 {(spec.category === 'Competition'
                   ? [
-                      { id: 'rules', label: 'Rulebook PDF & Format' },
+                      {
+                        id: 'rules',
+                        label: spec.rulebookPdfUrl
+                          ? 'Rulebook PDF & Format'
+                          : 'On-Spot Format',
+                      },
                       { id: 'about', label: 'Key Highlights' },
                       { id: 'schedule', label: 'Dates & Venue' },
                     ]
@@ -271,25 +275,17 @@ export const EventDetailPage: React.FC<EventDetailPageProps> = ({
                     )}
 
                     {spec.id === 'warfare-fitness' && (
-                      <div className="overflow-hidden rounded-2xl border border-[#252525]/15">
-                        <table className="w-full text-left text-sm">
-                          <thead className="bg-[#252525] text-[#ffffff] text-xs uppercase">
-                            <tr>
-                              <th className="py-3 px-4">Challenge</th>
-                              <th className="py-3 px-4">Male Standard</th>
-                              <th className="py-3 px-4">Female Standard</th>
-                            </tr>
-                          </thead>
-                          <tbody className="divide-y divide-[#252525]/10">
-                            {WARFARE_FITNESS_STANDARDS.map((r) => (
-                              <tr key={r.challenge}>
-                                <td className="py-3 px-4 font-bold">{r.challenge}</td>
-                                <td className="py-3 px-4 font-black text-[#cc332e]">{r.male}</td>
-                                <td className="py-3 px-4 font-black text-[#cc332e]">{r.female}</td>
-                              </tr>
-                            ))}
-                          </tbody>
-                        </table>
+                      <div className="rounded-2xl bg-[#252525] text-[#ffffff] p-5 sm:p-6 border-2 border-[#cc332e]/70 shadow-lg space-y-2.5">
+                        <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#cc332e] text-[#ffffff] text-[10px] font-extrabold uppercase tracking-wider">
+                          <Clock className="w-3.5 h-3.5" />
+                          <span>On-Spot Event Briefing</span>
+                        </div>
+                        <h3 className="text-lg sm:text-xl font-black text-[#ffffff]">
+                          All Challenges &amp; Rules Shared On Spot
+                        </h3>
+                        <p className="text-xs sm:text-sm text-white/80 leading-relaxed">
+                          All physical challenges, tasks, and official competition rules will be shared directly on the spot at the event.
+                        </p>
                       </div>
                     )}
                   </div>

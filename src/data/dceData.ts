@@ -444,12 +444,6 @@ export const WARFARE_OBSTACLES = [
   'Straight Balance (Final Balance)',
 ];
 
-export const WARFARE_FITNESS_STANDARDS = [
-  { challenge: 'Push-ups', male: '30', female: '20' },
-  { challenge: 'Pull-ups', male: '10', female: '5' },
-  { challenge: 'Endurance Run', male: '1.6 km', female: '1.6 km' },
-];
-
 export const RULEBOOK_WARFARE = {
   drill: [
     'Entry cap: Maximum 25 teams (contingents) only on a first-come registration basis.',
@@ -466,9 +460,8 @@ export const RULEBOOK_WARFARE = {
     'Skipping an obstacle or unsafe conduct may result in a penalty or disqualification.',
   ],
   fitness: [
-    'Every participant must attempt all three challenges: push-ups, pull-ups, and 1.6 km endurance run.',
-    'Only correctly performed repetitions will be counted; run timings will be recorded.',
-    'Separate male and female winners will be selected based on overall performance.',
+    'All challenges and rules will be shared on the spot at the event.',
+    'Participants must report at the venue on time and follow all instructions of event officials.',
   ],
 };
 
@@ -640,36 +633,30 @@ export const EVENT_PAGES: EventPageSpec[] = [
     route: '/competitions/warfare-fitness',
     category: 'Competition',
     title: 'Warfare — Military Physical Fitness Challenge',
-    subtitle: 'Push-ups · Pull-ups · 1.6 km Endurance Run · ₹250',
-    audience: 'NCC Cadets (Male & Female Categories)',
+    subtitle: 'On-Spot Challenges & Rules · ₹250',
+    audience: 'NCC Cadets (Regiment Number Required)',
     feeSummary: '₹250',
     image: '/assets/DSC03520.jpg',
     overviewDesc:
-      'Three-part physical endurance and strength challenge: Push-ups (30M / 20F), Pull-ups (10M / 5F), and 1.6 km Endurance Run.',
+      'All challenges, tasks, and competition rules will be shared on the spot at the event.',
     registerTrack: 'warfare-fitness',
-    rulebookPdfUrl: '/rulebooks/DCE-2027-Warfare-Fitness-Rulebook.pdf',
     highlights: [
-      'Push-ups standard: Male 30 · Female 20',
-      'Pull-ups standard: Male 10 · Female 5',
-      'Endurance Run: 1.6 km for both Male & Female categories',
-      'Registration fee: ₹250 · Separate male and female winners',
+      'All fitness challenges will be shared on the spot at the event',
+      'All competition rules and evaluation guidelines will be shared on the spot at the event',
+      'NCC Cadets eligible (Regiment Number required during registration)',
+      'Registration fee: ₹250 · Entry QR Pass generates after payment confirmation',
     ],
     details: [
       {
-        heading: 'Fitness Standards & Scoring',
-        points: [
-          'Push-ups: Male 30 reps · Female 20 reps.',
-          'Pull-ups: Male 10 reps · Female 5 reps.',
-          'Endurance Run: 1.6 km for both Male and Female categories.',
-          ...RULEBOOK_WARFARE.fitness,
-        ],
+        heading: 'On-Spot Briefing',
+        points: RULEBOOK_WARFARE.fitness,
       },
     ],
     feeBreakdown: [
       {
         label: 'Military Physical Fitness Challenge',
         fee: '₹250',
-        note: 'Every participant must attempt all three challenges. Payment button unlocks after submitting registration.',
+        note: 'All challenges and rules will be shared on the spot at the event. Entry QR Pass generates after payment confirmation.',
       },
     ],
   },
