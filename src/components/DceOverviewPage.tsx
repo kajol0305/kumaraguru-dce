@@ -8,8 +8,6 @@ import {
   DCE_CONTACTS,
   DceRoute,
   EVENT_LOCATION,
-  EVENT_MAP_URL,
-  EVENT_VENUE,
   EVENT_VENUE_MAP_URL,
   EXECUTIVE_SUMMARY,
   NO_ON_SPOT,
@@ -129,16 +127,9 @@ export const DceOverviewPage: React.FC<DceOverviewPageProps> = ({ onNavigate, on
               </p>
               <div className="flex items-center gap-2 rounded-2xl border border-white/15 bg-ink/70 px-3 py-2 sm:px-4 sm:py-2.5 backdrop-blur-md">
                 <MapPin className="h-5 w-5 shrink-0 text-red" />
-                <p className="leading-snug">
-                  {[
-                    [EVENT_VENUE, EVENT_VENUE_MAP_URL],
-                    [EVENT_LOCATION, EVENT_MAP_URL],
-                  ].map(([place, url]) => (
-                    <a key={place} href={url} target="_blank" rel="noreferrer" aria-label={`${place}, open in Google Maps`} className="link block py-0.5">
-                      {place}
-                    </a>
-                  ))}
-                </p>
+                <a href={EVENT_VENUE_MAP_URL} target="_blank" rel="noreferrer" aria-label={`${EVENT_LOCATION}, open in Google Maps`} className="link">
+                  {EVENT_LOCATION}
+                </a>
               </div>
             </div>
             <div className="mt-4 sm:mt-5">
