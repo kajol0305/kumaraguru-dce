@@ -14,7 +14,6 @@ import {
   CheckCircle2,
   Clock,
   CreditCard,
-  ExternalLink,
   Loader2,
   Lock,
   ShieldCheck,
@@ -26,10 +25,10 @@ import {
   EVENT_DATES,
   formatFee,
   getRanksForWing,
+  isPaymentQrUnlocked,
   NCC_WINGS,
   normalizeNccWing,
   normalizeRankForWing,
-  PAYMENT_LINKS,
 } from '../data/dceData';
 import { auth, db, googleProvider } from '../lib/firebase';
 import {
@@ -39,6 +38,7 @@ import {
   UserProfile,
 } from '../types/registration';
 import { DceAccentStripe } from './BrandMarks';
+import { PaymentConfirmationCard } from './PaymentConfirmationCard';
 import { buildRegistrationQrPayload, QrPassCard } from './QrPassCard';
 
 interface RegistrationModalProps {
@@ -102,11 +102,13 @@ export const RegistrationModal: React.FC<RegistrationModalProps> = ({
   const [submitting, setSubmitting] = useState(false);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
   const [savedRef, setSavedRef] = useState<{
+    docId: string;
     referenceId: string;
     fullName: string;
     track: RegistrationTrack;
     feeAmount: number;
     feeLabel: string;
+    paymentStatus: string;
     regimentNumber: string;
     organization: string;
     qrPayload: string;
@@ -178,7 +180,6 @@ export const RegistrationModal: React.FC<RegistrationModalProps> = ({
   const isNccCadet = effectiveParticipantType === 'ncc-cadet';
   const feeAmount = calculateRegistrationFee(track, effectiveParticipantType);
   const feeLabel = formatFee(feeAmount, track);
-  const paymentUrl = PAYMENT_LINKS[track];
 
   const handleTrackChange = (next: RegistrationTrack) => {
     setTrack(next);
@@ -231,21 +232,22 @@ export const RegistrationModal: React.FC<RegistrationModalProps> = ({
     const trimmedRank = isCompetition && isNccCadet ? nccRank : '';
     const trimmedContingent = track === 'warfare-drill' ? contingentSize.trim() : '';
     const trimmedNotes = notes.trim();
+    const isPaidTrack = !isSponsor && feeAmount > 0;
     const paymentStatus = isSponsor
       ? 'Not Applicable'
       : feeAmount === 0
         ? 'Free Pass (No Fee)'
-        : paymentUrl
-          ? 'Payment Link Provided'
-          : 'Payment Link Pending';
+        : 'Awaiting Payment';
     const nowIso = new Date().toISOString();
-    const qrPayload = buildRegistrationQrPayload({
-      referenceId,
-      track,
-      fullName: trimmedName,
-      regimentNumber: trimmedRegiment,
-      organization: trimmedOrg,
-    });
+    const qrPayload = isPaidTrack
+      ? 'PAYMENT_PENDING'
+      : buildRegistrationQrPayload({
+          referenceId,
+          track,
+          fullName: trimmedName,
+          regimentNumber: trimmedRegiment,
+          organization: trimmedOrg,
+        });
 
     const fullPayload = {
       referenceId,
@@ -314,11 +316,13 @@ export const RegistrationModal: React.FC<RegistrationModalProps> = ({
       }
 
       setSavedRef({
+        docId: docRef.id,
         referenceId,
         fullName: trimmedName,
         track,
         feeAmount,
         feeLabel,
+        paymentStatus,
         regimentNumber: trimmedRegiment,
         organization: trimmedOrg,
         qrPayload,
@@ -562,7 +566,7 @@ export const RegistrationModal: React.FC<RegistrationModalProps> = ({
                     <span>
                       <strong className="text-[#ffffff]">QR Pass &amp; Fee Payment:</strong>{' '}
                       {feeAmount > 0
-                        ? 'Submit this registration form first. Your unique Entry QR Pass and official payment button will appear immediately after registering.'
+                        ? 'Submit your details first, complete fee payment on events.kumaraguru.in, and confirm your Transaction ID to generate your Entry QR Pass.'
                         : 'Submit this registration form to generate your free Entry QR Pass immediately.'}
                     </span>
                   </div>
@@ -578,42 +582,63 @@ export const RegistrationModal: React.FC<RegistrationModalProps> = ({
 
               {savedRef ? (
                 <div className="space-y-4">
-                  <div className="rounded-2xl bg-[#252525]/[0.04] border border-[#252525]/15 p-4 flex items-center gap-3">
-                    <CheckCircle2 className="w-7 h-7 text-[#cc332e] shrink-0" />
-                    <div>
-                      <div className="text-sm font-black text-[#252525]">
-                        Registration Confirmed &amp; QR Saved to Profile Dashboard
+                  {isPaymentQrUnlocked({
+                    feeAmount: savedRef.feeAmount,
+                    track: savedRef.track,
+                    paymentStatus: savedRef.paymentStatus,
+                    qrPayload: savedRef.qrPayload,
+                  }) ? (
+                    <>
+                      <div className="rounded-2xl bg-[#252525]/[0.04] border border-[#252525]/15 p-4 flex items-center gap-3">
+                        <CheckCircle2 className="w-7 h-7 text-[#cc332e] shrink-0" />
+                        <div>
+                          <div className="text-sm font-black text-[#252525]">
+                            Payment Confirmed &amp; Entry QR Generated
+                          </div>
+                          <div className="text-xs text-[#252525]/70">
+                            Present this QR Pass at check-in. It is saved permanently to your Profile Dashboard.
+                          </div>
+                        </div>
                       </div>
-                      <div className="text-xs text-[#252525]/70">
-                        Present this QR Pass at check-in. You can access it anytime from your Profile Dashboard.
-                      </div>
-                    </div>
-                  </div>
 
-                  <QrPassCard
-                    referenceId={savedRef.referenceId}
-                    fullName={savedRef.fullName}
-                    track={savedRef.track}
-                    trackLabel={TRACK_LABELS[savedRef.track] || savedRef.track}
-                    feeLabel={savedRef.feeLabel}
-                    regimentNumber={savedRef.regimentNumber}
-                    organization={savedRef.organization}
-                    qrPayload={savedRef.qrPayload}
-                  />
+                      <QrPassCard
+                        referenceId={savedRef.referenceId}
+                        fullName={savedRef.fullName}
+                        track={savedRef.track}
+                        trackLabel={TRACK_LABELS[savedRef.track] || savedRef.track}
+                        feeLabel={savedRef.feeLabel}
+                        regimentNumber={savedRef.regimentNumber}
+                        organization={savedRef.organization}
+                        paymentStatus={savedRef.paymentStatus}
+                        qrPayload={savedRef.qrPayload}
+                      />
+                    </>
+                  ) : (
+                    <PaymentConfirmationCard
+                      docId={savedRef.docId}
+                      uid={authUser.uid}
+                      referenceId={savedRef.referenceId}
+                      fullName={savedRef.fullName}
+                      track={savedRef.track}
+                      trackLabel={TRACK_LABELS[savedRef.track] || savedRef.track}
+                      feeLabel={savedRef.feeLabel}
+                      regimentNumber={savedRef.regimentNumber}
+                      organization={savedRef.organization}
+                      onConfirmed={(nextPaymentStatus, nextQrPayload) => {
+                        setSavedRef((prev) =>
+                          prev
+                            ? {
+                                ...prev,
+                                paymentStatus: nextPaymentStatus,
+                                qrPayload: nextQrPayload,
+                              }
+                            : prev
+                        );
+                      }}
+                    />
+                  )}
 
                   <div className="flex flex-wrap items-center justify-center gap-3 pt-1">
-                    {PAYMENT_LINKS[savedRef.track] && savedRef.feeAmount > 0 && (
-                      <a
-                        href={PAYMENT_LINKS[savedRef.track]}
-                        target="_blank"
-                        rel="noreferrer"
-                        className="inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-[#cc332e] hover:bg-[#b52b27] text-[#ffffff] text-xs font-extrabold transition-colors"
-                      >
-                        <CreditCard className="w-4 h-4" />
-                        <span>Proceed to Payment ({savedRef.feeLabel})</span>
-                        <ExternalLink className="w-3.5 h-3.5" />
-                      </a>
-                    )}
                         {onOpenProfile && (
                           <button
                             type="button"
@@ -941,12 +966,18 @@ export const RegistrationModal: React.FC<RegistrationModalProps> = ({
                           {submitting ? (
                             <>
                               <Loader2 className="w-4 h-4 animate-spin" />
-                              <span>Generating QR...</span>
+                              <span>
+                                {!isSponsor && feeAmount > 0
+                                  ? 'Saving Registration...'
+                                  : 'Generating QR...'}
+                              </span>
                             </>
                           ) : (
                             <>
                               <span>
-                                Submit {trackLabel.split('(')[0].trim()} ({feeLabel})
+                                {!isSponsor && feeAmount > 0
+                                  ? `Save & Proceed to Pay (${feeLabel})`
+                                  : `Submit ${trackLabel.split('(')[0].trim()} (${feeLabel})`}
                               </span>
                               <ArrowRight className="w-4 h-4" />
                             </>

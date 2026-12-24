@@ -30,6 +30,7 @@ import {
   formatFee,
   formatParticipantTypeLabel,
   getRanksForWing,
+  isPaymentQrUnlocked,
   NCC_WINGS,
   normalizeNccWing,
   normalizeParticipantType,
@@ -43,6 +44,7 @@ import {
   RegistrationTrack,
   UserProfile,
 } from '../types/registration';
+import { PaymentConfirmationCard } from './PaymentConfirmationCard';
 import { QrPassCard } from './QrPassCard';
 
 interface ProfileDashboardPageProps {
@@ -236,8 +238,8 @@ export const ProfileDashboardPage: React.FC<ProfileDashboardPageProps> = ({
   };
 
   return (
-    <div className="animate-page-enter bg-[#161616] text-[#ffffff] min-h-screen pt-20 sm:pt-24 pb-24 lg:pb-16">
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-20 space-y-8">
+    <div className="animate-page-enter bg-[#161616] text-[#ffffff] min-h-screen w-full overflow-x-clip pt-20 sm:pt-24 pb-24 lg:pb-16">
+      <div className="max-w-6xl w-full mx-auto px-4 sm:px-6 lg:px-20 space-y-8">
         {/* Top Bar */}
         <div className="flex flex-wrap items-center justify-between gap-3">
           <button
@@ -313,9 +315,9 @@ export const ProfileDashboardPage: React.FC<ProfileDashboardPageProps> = ({
             </button>
           </div>
         ) : (
-          <div className="grid lg:grid-cols-12 gap-8 items-start">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
             {/* Left 5 cols: Google User & Saved Info */}
-            <div className="lg:col-span-5 rounded-3xl bg-[#ffffff] text-[#252525] p-6 sm:p-7 shadow-2xl space-y-5">
+            <div className="lg:col-span-5 min-w-0 w-full rounded-3xl bg-[#ffffff] text-[#252525] p-5 sm:p-7 shadow-2xl space-y-5">
               <div className="flex items-center gap-4 pb-5 border-b border-[#252525]/10">
                 {user.photoURL ? (
                   <img
@@ -496,8 +498,8 @@ export const ProfileDashboardPage: React.FC<ProfileDashboardPageProps> = ({
             </div>
 
             {/* Right 7 cols: Stored Registration QR Passes */}
-            <div className="lg:col-span-7 space-y-5">
-              <div className="rounded-3xl bg-[#222222] border border-white/15 p-6 flex flex-wrap items-center justify-between gap-4">
+            <div className="lg:col-span-7 min-w-0 w-full space-y-5">
+              <div className="rounded-3xl bg-[#222222] border border-white/15 p-5 sm:p-6 flex flex-wrap items-center justify-between gap-4">
                 <div>
                   <div className="text-[11px] font-extrabold uppercase tracking-widest text-[#cc332e]">
                     Stored Entry Credentials
@@ -538,20 +540,80 @@ export const ProfileDashboardPage: React.FC<ProfileDashboardPageProps> = ({
                 </div>
               ) : (
                 <div className="space-y-4">
-                  {registrations.map((reg) => (
-                    <QrPassCard
-                      key={reg.id}
-                      referenceId={reg.referenceId}
-                      fullName={reg.fullName}
-                      track={reg.track}
-                      trackLabel={TRACK_LABELS[reg.track] || reg.track}
-                      feeLabel={formatFee(reg.feeAmount, reg.track)}
-                      regimentNumber={reg.regimentNumber}
-                      organization={reg.organization}
-                      status={reg.status}
-                      qrPayload={reg.qrPayload}
-                    />
-                  ))}
+                  {registrations.map((reg) => {
+                    if (reg.status === 'Rejected') {
+                      return (
+                        <div
+                          key={reg.id}
+                          className="rounded-2xl bg-[#222222] border border-[#cc332e]/60 p-5 space-y-1.5"
+                        >
+                          <div className="text-xs font-mono font-bold text-[#cc332e]">
+                            {reg.referenceId}
+                          </div>
+                          <div className="text-base font-black text-white">
+                            {TRACK_LABELS[reg.track] || reg.track} — Rejected
+                          </div>
+                          <p className="text-xs text-white/70">
+                            This registration or payment verification was declined by the organising team. QR Pass is unavailable.
+                          </p>
+                        </div>
+                      );
+                    }
+
+                    const unlocked = isPaymentQrUnlocked({
+                      feeAmount: reg.feeAmount,
+                      track: reg.track,
+                      paymentStatus: reg.paymentStatus,
+                      status: reg.status,
+                      qrPayload: reg.qrPayload,
+                    });
+
+                    if (!unlocked) {
+                      return (
+                        <PaymentConfirmationCard
+                          key={reg.id}
+                          docId={reg.id}
+                          uid={user.uid}
+                          referenceId={reg.referenceId}
+                          fullName={reg.fullName}
+                          track={reg.track}
+                          trackLabel={TRACK_LABELS[reg.track] || reg.track}
+                          feeLabel={formatFee(reg.feeAmount, reg.track)}
+                          regimentNumber={reg.regimentNumber}
+                          organization={reg.organization}
+                          onConfirmed={(nextPaymentStatus, nextQrPayload) => {
+                            setRegistrations((prev) =>
+                              prev.map((item) =>
+                                item.id === reg.id
+                                  ? {
+                                      ...item,
+                                      paymentStatus: nextPaymentStatus,
+                                      qrPayload: nextQrPayload,
+                                    }
+                                  : item
+                              )
+                            );
+                          }}
+                        />
+                      );
+                    }
+
+                    return (
+                      <QrPassCard
+                        key={reg.id}
+                        referenceId={reg.referenceId}
+                        fullName={reg.fullName}
+                        track={reg.track}
+                        trackLabel={TRACK_LABELS[reg.track] || reg.track}
+                        feeLabel={formatFee(reg.feeAmount, reg.track)}
+                        regimentNumber={reg.regimentNumber}
+                        organization={reg.organization}
+                        paymentStatus={reg.paymentStatus}
+                        status={reg.status}
+                        qrPayload={reg.qrPayload}
+                      />
+                    );
+                  })}
                 </div>
               )}
             </div>

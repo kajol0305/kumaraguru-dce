@@ -6,6 +6,8 @@
   html {
     scroll-behavior: smooth;
     font-family: 'DM Sans', 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    max-width: 100%;
+    overflow-x: clip;
   }
 
   h1,
@@ -19,7 +21,8 @@
   body {
     background-color: #ffffff;
     color: #252525;
-    overflow-x: hidden;
+    max-width: 100%;
+    overflow-x: clip;
   }
 }
 

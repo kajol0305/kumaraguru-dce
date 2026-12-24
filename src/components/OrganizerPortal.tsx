@@ -34,6 +34,7 @@ import {
   RegistrationTrack,
 } from '../types/registration';
 import { DceAccentStripe } from './BrandMarks';
+import { buildRegistrationQrPayload } from './QrPassCard';
 
 interface OrganizerPortalProps {
   isOpen: boolean;
@@ -235,6 +236,38 @@ export const OrganizerPortal: React.FC<OrganizerPortalProps> = ({ isOpen, onClos
       setRecords((prev) => prev.map((r) => (r.id === id ? { ...r, status } : r)));
     } catch (err) {
       setAuthError(err instanceof Error ? err.message : 'Could not update status.');
+    }
+  };
+
+  const handleConfirmPayment = async (item: RegistrationRecord) => {
+    const nextPaymentStatus = `Paid · Ref: ORG-${item.referenceId.slice(-6)}`;
+    const nextQrPayload = buildRegistrationQrPayload({
+      referenceId: item.referenceId,
+      track: item.track,
+      fullName: item.fullName,
+      regimentNumber: item.regimentNumber,
+      organization: item.organization,
+    });
+    try {
+      await updateDoc(doc(db, 'registrations', item.id), {
+        paymentStatus: nextPaymentStatus,
+        qrPayload: nextQrPayload,
+        status: 'Approved',
+      });
+      setRecords((prev) =>
+        prev.map((r) =>
+          r.id === item.id
+            ? {
+                ...r,
+                paymentStatus: nextPaymentStatus,
+                qrPayload: nextQrPayload,
+                status: 'Approved',
+              }
+            : r
+        )
+      );
+    } catch (err) {
+      setAuthError(err instanceof Error ? err.message : 'Could not confirm payment.');
     }
   };
 
@@ -608,6 +641,17 @@ export const OrganizerPortal: React.FC<OrganizerPortalProps> = ({ isOpen, onClos
                               {formatFee(item.feeAmount, item.track)}
                             </div>
                             <div className="text-[11px] text-[#252525]/60">{item.paymentStatus}</div>
+                            {item.feeAmount > 0 &&
+                              item.track !== 'sponsor' &&
+                              !item.paymentStatus.toLowerCase().startsWith('paid') && (
+                                <button
+                                  type="button"
+                                  onClick={() => handleConfirmPayment(item)}
+                                  className="mt-1 px-2.5 py-1 rounded-full bg-[#252525] hover:bg-[#cc332e] text-white text-[10px] font-bold transition-colors"
+                                >
+                                  Confirm Paid &amp; Unlock QR
+                                </button>
+                              )}
                             {item.sponsorCategory && (
                               <div>
                                 <strong>Category:</strong> {item.sponsorCategory}

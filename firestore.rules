@@ -14,7 +14,7 @@ service cloud.firestore {
     // Fields:
     //   - referenceId: string (required, immutable, 6..40 chars) - generated registration reference code
     //   - uid: string (required, immutable, 1..128 chars, must equal request.auth.uid on create) - Firebase Auth UID of registrant
-    //   - qrPayload: string (required, immutable, 10..600 chars) - QR verification payload for pass/entry
+    //   - qrPayload: string (required, 10..600 chars; mutable once by owner on payment confirmation or by organizer) - QR verification payload for pass/entry
     //   - track: string (required, immutable, enum: 'triquest' | 'warfare-ot' | 'warfare-drill' | 'warfare-fitness' | 'visitor' | 'sponsor')
     //   - participantType: string (required, immutable, enum: 'ncc-cadet' | 'common' | 'working-professional' | 'school-student')
     //   - regimentNumber: string (required, immutable, 0..60 chars) - NCC regimental number (empty or N/A if not applicable)
@@ -30,7 +30,7 @@ service cloud.firestore {
     //   - nccRank: string (required, immutable, 0..40 chars) - NCC rank
     //   - contingentSize: string (required, immutable, 0..60 chars) - contingent/squad size
     //   - sponsorCategory: string (required, immutable, 0..120 chars) - sponsor category (empty if N/A)
-    //   - paymentStatus: string (required, immutable, 0..60 chars) - payment workflow state label
+    //   - paymentStatus: string (required, 0..60 chars; mutable once by owner from 'Awaiting Payment' to '^Paid · Ref: .{4,45}$', or by organizer) - payment workflow state label
     //   - notes: string (required, mutable by organizer, 0..1000 chars) - submission or review notes
     //   - status: string (required, 'Pending' on create, mutable by organizer in ['Pending', 'Approved', 'Waitlisted', 'Rejected'])
     //   - createdAt: timestamp (required, immutable, must equal request.time on create)
@@ -194,11 +194,15 @@ service cloud.firestore {
     }
 
     function isValidRegistrationUpdate() {
-      return request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status', 'notes']) &&
+      return request.resource.data.diff(resource.data).affectedKeys().hasOnly([
+          'status',
+          'notes',
+          'paymentStatus',
+          'qrPayload'
+        ]) &&
         areImmutableFieldsUnchanged([
           'referenceId',
           'uid',
-          'qrPayload',
           'track',
           'participantType',
           'regimentNumber',
@@ -214,10 +218,47 @@ service cloud.firestore {
           'nccRank',
           'contingentSize',
           'sponsorCategory',
-          'paymentStatus',
           'createdAt',
           'createdAtIso'
         ]);
+    }
+
+    function isOwnerPaymentConfirmation() {
+      return request.resource.data.diff(resource.data).affectedKeys().hasOnly([
+          'paymentStatus',
+          'qrPayload'
+        ]) &&
+        areImmutableFieldsUnchanged([
+          'referenceId',
+          'uid',
+          'track',
+          'participantType',
+          'regimentNumber',
+          'feeAmount',
+          'fullName',
+          'email',
+          'phone',
+          'alternatePhone',
+          'gender',
+          'organization',
+          'departmentYear',
+          'nccWing',
+          'nccRank',
+          'contingentSize',
+          'sponsorCategory',
+          'notes',
+          'status',
+          'createdAt',
+          'createdAtIso'
+        ]) &&
+        uidNotModified() &&
+        'paymentStatus' in resource.data &&
+        resource.data.paymentStatus == 'Awaiting Payment' &&
+        'status' in resource.data &&
+        resource.data.status != 'Rejected' &&
+        request.resource.data.paymentStatus is string &&
+        request.resource.data.paymentStatus.matches('^Paid · Ref: .{4,45}$') &&
+        request.resource.data.qrPayload != 'PAYMENT_PENDING';
     }
 
     function profileFields() {
@@ -273,10 +314,12 @@ service cloud.firestore {
         request.resource.data.createdAt == request.time &&
         isValidRegistration(request.resource.data);
 
-      // Only authorized organizers may update status and/or notes while preserving all other fields
-      allow update: if isOrganizer() &&
-        isValidRegistration(request.resource.data) &&
-        isValidRegistrationUpdate();
+      // Organizers may update status, notes, paymentStatus, and/or qrPayload;
+      // Document owners may confirm payment ONCE from 'Awaiting Payment' to 'Paid · Ref: ...'
+      allow update: if isValidRegistration(request.resource.data) && (
+        (isOrganizer() && isValidRegistrationUpdate()) ||
+        (isDocOwner() && isOwnerPaymentConfirmation())
+      );
 
       // Only authorized organizers may delete a registration
       allow delete: if isOrganizer();

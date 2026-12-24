@@ -22,7 +22,7 @@ export const CompetitionsHubPage: React.FC<CompetitionsHubPageProps> = ({
   const triquestEvent = EVENT_PAGES.find((p) => p.route === '/competitions/triquest')!;
 
   return (
-    <div className="animate-page-enter bg-[#161616] text-[#ffffff] min-h-screen pb-24 lg:pb-16">
+    <div className="animate-page-enter bg-[#161616] text-[#ffffff] min-h-screen pb-24 lg:pb-16 overflow-x-clip w-full">
       {/* Clean Competitions Header */}
       <section className="relative pt-28 pb-12 overflow-hidden border-b border-white/10">
         <div
@@ -52,7 +52,7 @@ export const CompetitionsHubPage: React.FC<CompetitionsHubPageProps> = ({
               COMPETITIONS
             </h1>
             <p className="text-sm sm:text-base text-white/75 max-w-2xl mx-auto">
-              Open to College NCC SD &amp; SW Cadets and Defence Aspirants (no competitions for school students — school students attend Defence Conclave &amp; Culturals on Feb 11). Select any competition below to inspect its rulebook PDF, format, and fee.
+              Open to NCC SD &amp; SW Cadets and Defence Aspirants. Select any competition below to inspect its rulebook PDF, entry cap, format, and fee.
             </p>
           </div>
         </div>
@@ -70,7 +70,7 @@ export const CompetitionsHubPage: React.FC<CompetitionsHubPageProps> = ({
             </h2>
           </div>
           <span className="text-xs text-white/70 font-semibold">
-            Drill (9+1 or 12+1) · OT (Men 10 / Women 6) · Fitness · TriQuest (Max 50)
+            Drill (25 Teams · 9+1/12+1) · OT (60 Cadets · 10M/6W) · Fitness · TriQuest (50 Entries)
           </span>
         </div>
 
@@ -160,8 +160,8 @@ export const CompetitionsHubPage: React.FC<CompetitionsHubPageProps> = ({
           </span>
         </div>
 
-        <div className="rounded-2xl bg-[#222222] border border-white/15 hover:border-[#cc332e] overflow-hidden shadow-xl grid md:grid-cols-12 transition-all">
-          <div className="md:col-span-5 relative min-h-[220px] sm:min-h-[240px]">
+        <div className="rounded-2xl bg-[#222222] border border-white/15 hover:border-[#cc332e] overflow-hidden shadow-xl grid grid-cols-1 md:grid-cols-12 transition-all">
+          <div className="md:col-span-5 min-w-0 relative min-h-[220px] sm:min-h-[240px]">
             <img
               src={triquestEvent.image}
               alt={triquestEvent.title}
@@ -170,7 +170,7 @@ export const CompetitionsHubPage: React.FC<CompetitionsHubPageProps> = ({
             <div className="absolute inset-0 bg-gradient-to-r from-transparent to-[#222222]/80 hidden md:block" />
           </div>
 
-          <div className="md:col-span-7 p-6 sm:p-8 flex flex-col justify-between space-y-5">
+          <div className="md:col-span-7 min-w-0 p-5 sm:p-8 flex flex-col justify-between space-y-5">
             <div className="space-y-3">
               <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#cc332e] text-[#ffffff] text-xs font-extrabold uppercase tracking-wider">
                 <Trophy className="w-3.5 h-3.5" />

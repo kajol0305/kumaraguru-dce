@@ -1,7 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import QRCode from 'qrcode';
-import { CreditCard, Download, ExternalLink, QrCode } from 'lucide-react';
-import { PAYMENT_LINKS } from '../data/dceData';
+import { CheckCircle2, Download, QrCode } from 'lucide-react';
 import { RegistrationStatus, RegistrationTrack } from '../types/registration';
 
 interface QrPassCardProps {
@@ -12,6 +11,7 @@ interface QrPassCardProps {
   feeLabel: string;
   regimentNumber?: string;
   organization?: string;
+  paymentStatus?: string;
   status?: RegistrationStatus;
   qrPayload?: string;
   compact?: boolean;
@@ -42,6 +42,7 @@ export const QrPassCard: React.FC<QrPassCardProps> = ({
   feeLabel,
   regimentNumber,
   organization,
+  paymentStatus,
   status = 'Pending',
   qrPayload,
   compact = false,
@@ -89,8 +90,6 @@ export const QrPassCard: React.FC<QrPassCardProps> = ({
     a.remove();
   };
 
-  const paymentUrl = PAYMENT_LINKS[track];
-
   return (
     <div className="rounded-2xl bg-[#1b1b1b] text-[#ffffff] border-2 border-[#cc332e]/60 overflow-hidden shadow-xl">
       <div className="px-4 py-2.5 bg-[#cc332e] text-[#ffffff] flex items-center justify-between gap-2">
@@ -122,26 +121,32 @@ export const QrPassCard: React.FC<QrPassCardProps> = ({
           )}
         </div>
 
-        <div className={`flex-1 space-y-2 ${compact ? 'text-center' : 'text-center sm:text-left'}`}>
-          <div className="text-[11px] font-mono font-extrabold tracking-widest text-[#cc332e]">
+        <div className={`flex-1 min-w-0 space-y-2 ${compact ? 'text-center' : 'text-center sm:text-left'}`}>
+          <div className="text-[11px] font-mono font-extrabold tracking-widest text-[#cc332e] break-all">
             {referenceId}
           </div>
           <div className="text-base font-black text-[#ffffff] leading-tight">
             {trackLabel}
           </div>
           <div className="text-xs text-white/80 space-y-0.5">
-            <div>
+            <div className="break-words">
               <strong className="text-[#ffffff]">{fullName}</strong>
               {organization ? ` · ${organization}` : ''}
             </div>
             {regimentNumber && regimentNumber !== 'N/A' && regimentNumber !== '-' && (
-              <div className="font-mono text-[11px] text-white/75">
+              <div className="font-mono text-[11px] text-white/75 break-all">
                 Regiment No: <strong className="text-[#ffffff]">{regimentNumber}</strong>
               </div>
             )}
             <div className="text-[11px] text-white/70">
               Fee: <strong className="text-[#ffffff]">{feeLabel}</strong>
             </div>
+            {paymentStatus && (
+              <div className="inline-flex items-center gap-1 text-[11px] font-bold text-emerald-400 pt-0.5 break-all">
+                <CheckCircle2 className="w-3.5 h-3.5 shrink-0" />
+                <span>{paymentStatus}</span>
+              </div>
+            )}
           </div>
 
           <div
@@ -158,19 +163,6 @@ export const QrPassCard: React.FC<QrPassCardProps> = ({
               <Download className="w-3.5 h-3.5 text-[#cc332e]" />
               <span>Save QR Pass</span>
             </button>
-
-            {paymentUrl && (
-              <a
-                href={paymentUrl}
-                target="_blank"
-                rel="noreferrer"
-                className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-[#cc332e] hover:bg-[#b52b27] text-[#ffffff] text-[11px] font-extrabold transition-colors"
-              >
-                <CreditCard className="w-3.5 h-3.5" />
-                <span>Pay {feeLabel}</span>
-                <ExternalLink className="w-3 h-3" />
-              </a>
-            )}
           </div>
         </div>
       </div>

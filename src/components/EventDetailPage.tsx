@@ -51,9 +51,9 @@ export const EventDetailPage: React.FC<EventDetailPageProps> = ({
   return (
     <div
       key={spec.route}
-      className="animate-page-enter bg-[#161616] text-[#ffffff] min-h-screen pt-20 sm:pt-24 pb-24 lg:pb-16"
+      className="animate-page-enter bg-[#161616] text-[#ffffff] min-h-screen w-full overflow-x-clip pt-20 sm:pt-24 pb-24 lg:pb-16"
     >
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-20 space-y-8">
+      <div className="max-w-6xl w-full mx-auto px-4 sm:px-6 lg:px-20 space-y-6 sm:space-y-8">
         {/* Top Back Navigation */}
         <div className="flex flex-wrap items-center justify-between gap-3">
           <button
@@ -78,15 +78,15 @@ export const EventDetailPage: React.FC<EventDetailPageProps> = ({
         </div>
 
         {/* 2-Column Detail Layout */}
-        <div className="grid lg:grid-cols-12 gap-8 items-start">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start">
           {/* Left 8 cols */}
-          <div className="lg:col-span-8 space-y-6">
-            <div className="rounded-3xl bg-[#ffffff] text-[#252525] border-2 border-white/20 overflow-hidden shadow-2xl">
-              <div className="p-6 sm:p-8 border-b border-[#252525]/10 space-y-3">
-                <div className="text-xs font-extrabold uppercase tracking-[0.2em] text-[#cc332e]">
+          <div className="lg:col-span-8 min-w-0 w-full space-y-6">
+            <div className="rounded-3xl bg-[#ffffff] text-[#252525] border-2 border-white/20 overflow-hidden shadow-2xl w-full">
+              <div className="p-4 sm:p-8 border-b border-[#252525]/10 space-y-3">
+                <div className="text-[11px] sm:text-xs font-extrabold uppercase tracking-[0.16em] sm:tracking-[0.2em] text-[#cc332e] break-words">
                   {spec.subtitle}
                 </div>
-                <h1 className="text-2xl sm:text-4xl font-black text-[#252525]">
+                <h1 className="text-2xl sm:text-4xl font-black text-[#252525] break-words">
                   {spec.title}
                 </h1>
                 {spec.id === 'sessions' ? (
@@ -109,7 +109,7 @@ export const EventDetailPage: React.FC<EventDetailPageProps> = ({
               </div>
 
               {/* Tabs */}
-              <div className="px-6 sm:px-8 pt-3 bg-[#f5f5f5] border-b border-[#252525]/10 flex overflow-x-auto gap-1.5">
+              <div className="px-4 sm:px-8 pt-3 bg-[#f5f5f5] border-b border-[#252525]/10 flex flex-wrap sm:flex-nowrap gap-1.5 max-w-full">
                 {(spec.category === 'Competition'
                   ? [
                       { id: 'rules', label: 'Rulebook PDF & Format' },
@@ -125,7 +125,7 @@ export const EventDetailPage: React.FC<EventDetailPageProps> = ({
                     key={t.id}
                     type="button"
                     onClick={() => setActiveTab(t.id as DetailTab)}
-                    className={`px-4 py-2.5 rounded-t-xl text-xs font-extrabold whitespace-nowrap transition-colors ${
+                    className={`px-3 sm:px-4 py-2 sm:py-2.5 rounded-t-xl text-[11px] sm:text-xs font-extrabold whitespace-nowrap transition-colors ${
                       activeTab === t.id
                         ? 'bg-[#ffffff] text-[#cc332e] border-t-2 border-x border-[#252525]/15'
                         : 'text-[#252525]/65 hover:text-[#252525]'
@@ -137,7 +137,7 @@ export const EventDetailPage: React.FC<EventDetailPageProps> = ({
               </div>
 
               {/* Tab Content */}
-              <div className="p-6 sm:p-8 space-y-6">
+              <div className="p-4 sm:p-8 space-y-6">
                 {spec.comingSoon && (
                   <div className="rounded-2xl bg-[#252525] text-[#ffffff] p-5 flex items-start gap-3 border-l-4 border-[#cc332e]">
                     <Clock className="w-5 h-5 text-[#cc332e] shrink-0 mt-0.5" />
@@ -154,16 +154,16 @@ export const EventDetailPage: React.FC<EventDetailPageProps> = ({
                   <div className="space-y-6 animate-page-enter">
                     {/* Separate Downloadable PDF Rulebook Card */}
                     {spec.rulebookPdfUrl && (
-                      <div className="rounded-2xl bg-[#252525] text-[#ffffff] p-6 border-2 border-[#cc332e]/70 shadow-lg flex flex-col sm:flex-row sm:items-center justify-between gap-5">
-                        <div className="flex items-start gap-4">
-                          <div className="w-12 h-12 rounded-2xl bg-[#cc332e] text-[#ffffff] flex items-center justify-center shrink-0">
-                            <FileText className="w-6 h-6" />
+                      <div className="rounded-2xl bg-[#252525] text-[#ffffff] p-4 sm:p-6 border-2 border-[#cc332e]/70 shadow-lg flex flex-col sm:flex-row sm:items-center justify-between gap-4 sm:gap-5 min-w-0">
+                        <div className="flex items-start gap-3 sm:gap-4 min-w-0">
+                          <div className="w-11 h-11 sm:w-12 sm:h-12 rounded-2xl bg-[#cc332e] text-[#ffffff] flex items-center justify-center shrink-0">
+                            <FileText className="w-5 h-5 sm:w-6 sm:h-6" />
                           </div>
-                          <div>
+                          <div className="min-w-0">
                             <div className="text-[11px] font-extrabold uppercase tracking-widest text-[#cc332e]">
                               Official Rulebook (PDF)
                             </div>
-                            <h2 className="text-lg sm:text-xl font-black text-[#ffffff] mt-0.5">
+                            <h2 className="text-base sm:text-xl font-black text-[#ffffff] mt-0.5 break-words">
                               {spec.title} Rulebook
                             </h2>
                             <p className="text-xs text-white/75 mt-1">
@@ -229,16 +229,16 @@ export const EventDetailPage: React.FC<EventDetailPageProps> = ({
                     )}
 
                     {spec.id === 'warfare-drill' && (
-                      <div className="rounded-2xl bg-[#f4f5f7] border border-[#252525]/10 p-5 space-y-2">
+                      <div className="rounded-2xl bg-[#f4f5f7] border border-[#252525]/10 p-4 sm:p-5 space-y-2">
                         <div className="text-xs font-extrabold uppercase tracking-wider text-[#cc332e]">
                           Quick Format Snapshot
                         </div>
                         <div className="grid sm:grid-cols-2 gap-3 text-sm font-bold text-[#252525]">
                           <div className="p-3 rounded-xl bg-[#ffffff] border border-[#252525]/10">
-                            Team Strength: 9 + 1 or 12 + 1 (includes 1 Squad Commander)
+                            Entry Cap: Maximum 25 Teams Only
                           </div>
                           <div className="p-3 rounded-xl bg-[#ffffff] border border-[#252525]/10">
-                            Attire: Proper Complete NCC Uniform
+                            Team Strength: 9 + 1 or 12 + 1 (includes 1 Squad Commander)
                           </div>
                         </div>
                       </div>
@@ -246,7 +246,10 @@ export const EventDetailPage: React.FC<EventDetailPageProps> = ({
 
                     {spec.id === 'warfare-ot' && (
                       <div className="space-y-4">
-                        <div className="grid sm:grid-cols-2 gap-3 text-sm font-bold text-[#252525]">
+                        <div className="grid sm:grid-cols-3 gap-3 text-sm font-bold text-[#252525]">
+                          <div className="p-3.5 rounded-xl bg-[#f4f5f7] border border-[#252525]/10">
+                            Entry Cap: <span className="text-[#cc332e]">Max 60 Cadets</span>
+                          </div>
                           <div className="p-3.5 rounded-xl bg-[#f4f5f7] border border-[#252525]/10">
                             Men Category: <span className="text-[#cc332e]">10 Obstacles</span>
                           </div>
@@ -320,13 +323,13 @@ export const EventDetailPage: React.FC<EventDetailPageProps> = ({
                         <div className="sm:col-span-7 p-5 sm:p-6 space-y-2.5">
                           <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#cc332e] text-[#ffffff] text-[10px] font-extrabold uppercase tracking-wider">
                             <Music className="w-3.5 h-3.5" />
-                            <span>Culturals · All 3 Expo Days</span>
+                            <span>Culturals · All 3 Expo Days · Subject to Availability</span>
                           </span>
                           <h3 className="text-xl font-black text-[#ffffff]">
-                            Cultural Performances
+                            Cultural Performances (Subject to Availability)
                           </h3>
                           <p className="text-xs sm:text-sm text-white/80 leading-relaxed">
-                            Live cultural showcases across all 3 days of Defence Career Expo 2027 (Feb 9, 10 &amp; 11).
+                            Live cultural showcases across all 3 days of Defence Career Expo 2027 (Feb 9, 10 &amp; 11), subject to availability.
                           </p>
                           <div className="inline-block px-3 py-1.5 rounded-xl bg-white/10 border border-white/20 text-xs font-bold text-[#ffffff]">
                             Performer Reveal Coming Soon — Performing Regiment / Military Unit Will Be Announced Soon
@@ -355,7 +358,7 @@ export const EventDetailPage: React.FC<EventDetailPageProps> = ({
                             Feb 11, 2027
                           </div>
                           <div className="text-sm font-bold">
-                            Only for School JD &amp; JW and School Students — Defence Conclave &amp; Culturals only (No registration fee for school students)
+                            For School JD &amp; JW Cadets and School Students — Defence Conclave &amp; Culturals (Subject to availability; No registration fee for school students)
                           </div>
                         </div>
                       </div>
@@ -366,8 +369,8 @@ export const EventDetailPage: React.FC<EventDetailPageProps> = ({
                         </div>
                         <div className="text-sm font-bold">
                           {spec.id === 'triquest'
-                            ? 'Open to College NCC SD & SW Cadets and College Defence Aspirants only (No competitions for school students).'
-                            : 'Open to College NCC SD & SW Cadets only (No competitions for school students).'}
+                            ? 'Open to NCC SD & SW Cadets and Defence Aspirants.'
+                            : 'Open to NCC SD & SW Cadets.'}
                         </div>
                       </div>
                     )}
@@ -382,7 +385,7 @@ export const EventDetailPage: React.FC<EventDetailPageProps> = ({
           </div>
 
           {/* Right 4 cols: Poster, Fee, Register & Rulebook Download */}
-          <aside className="lg:col-span-4 space-y-5 lg:sticky lg:top-24">
+          <aside className="lg:col-span-4 min-w-0 w-full space-y-5 lg:sticky lg:top-24">
             <div className="rounded-3xl bg-[#222222] border border-white/15 overflow-hidden shadow-2xl">
               <div className="relative h-52 bg-black">
                 <img

@@ -224,9 +224,9 @@ export const DceOverviewPage: React.FC<DceOverviewPageProps> = ({
         id="dce-summary"
         className="relative z-30 bg-[#f4f5f7] text-[#252525] py-12 sm:py-16 px-4 sm:px-6 lg:px-20 border-t-4 border-[#cc332e] shadow-[0_-20px_60px_rgba(0,0,0,0.4)]"
       >
-        <div className="max-w-6xl mx-auto grid lg:grid-cols-12 gap-6 items-start">
-          {/* Left 8 Cols: Crisp Event Overview Card + Overall Contact (Uthra M K) */}
-          <div className="lg:col-span-8 rounded-3xl bg-[#ffffff] border border-[#252525]/10 p-6 sm:p-8 shadow-lg space-y-6">
+        <div className="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+          {/* Left 8 Cols: Crisp Event Overview Card + Event Contact (Uthra M K) */}
+          <div className="lg:col-span-8 min-w-0 w-full rounded-3xl bg-[#ffffff] border border-[#252525]/10 p-5 sm:p-8 shadow-lg space-y-6">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
               <div className="space-y-2.5">
                 <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#cc332e]/10 text-[#cc332e] text-[11px] font-extrabold uppercase tracking-wider">
@@ -282,16 +282,16 @@ export const DceOverviewPage: React.FC<DceOverviewPageProps> = ({
               </div>
             </div>
 
-            {/* Front Page Overall Contact — Uthra M K (Overall Lead) */}
+            {/* Front Page Event Contact — Uthra M K (Event Lead) */}
             <ContactLeadCard
-              title="Overall Contact"
+              title="Event Contact"
               leads={[DCE_CONTACTS.overall]}
               compactSidebar
             />
           </div>
 
           {/* Right 4 Cols: Crimson Accent Header Navigation Card */}
-          <div className="lg:col-span-4 rounded-3xl bg-[#ffffff] border border-[#252525]/10 overflow-hidden shadow-lg">
+          <div className="lg:col-span-4 min-w-0 w-full rounded-3xl bg-[#ffffff] border border-[#252525]/10 overflow-hidden shadow-lg">
             <div className="bg-[#cc332e] text-[#ffffff] px-6 py-4 text-center">
               <div className="text-xs font-extrabold uppercase tracking-widest text-white/80">
                 Explore Sections

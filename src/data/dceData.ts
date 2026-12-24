@@ -1,4 +1,8 @@
-import { ParticipantType, RegistrationTrack } from '../types/registration';
+import {
+  ParticipantType,
+  RegistrationStatus,
+  RegistrationTrack,
+} from '../types/registration';
 
 export type DceRoute =
   | '/'
@@ -27,7 +31,7 @@ export interface DceContactPerson {
 export const DCE_CONTACTS = {
   overall: {
     name: 'Uthra M K',
-    role: 'Overall Lead',
+    role: 'Event Lead',
     phone: '9384410757',
   },
   competitions: [
@@ -264,7 +268,7 @@ export const EXECUTIVE_SUMMARY = {
     {
       days: 'Feb 11, 2027',
       audience:
-        'Exclusively for School JD & JW Cadets and School Students — Defence Conclave & Culturals only (No registration fee for school students)',
+        'For School JD & JW Cadets and School Students — Defence Conclave & Culturals (Subject to availability; No registration fee for school students)',
     },
   ],
 };
@@ -448,12 +452,14 @@ export const WARFARE_FITNESS_STANDARDS = [
 
 export const RULEBOOK_WARFARE = {
   drill: [
+    'Entry cap: Maximum 25 teams (contingents) only on a first-come registration basis.',
     'Team composition options: 9 + 1 (9 cadets + 1 Squad Commander) OR 12 + 1 (12 cadets + 1 Squad Commander).',
     'One registration per contingent is sufficient — submitted by the Squad / Contingent Commander.',
     'All participants must wear proper NCC uniform.',
     'Follow the commands given by the Drill Commander and maintain strict discipline.',
   ],
   ot: [
+    'Entry cap: Maximum 60 cadets only on a first-come registration basis.',
     'Men Category: Complete all 10 obstacles in the prescribed sequence without skipping.',
     'Women Category: Complete 6 prescribed obstacles as briefed on ground.',
     'Follow all safety instructions given by event officials.',
@@ -516,13 +522,13 @@ export const EVENT_PAGES: EventPageSpec[] = [
     feeSummary: 'Working Prof. ₹500 · Civilians ₹250 · School & NCC Free',
     image: '/assets/DSC01575.jpg',
     overviewDesc:
-      'Direct interaction with senior military officers from the Indian Army, Navy, Air Force, Coast Guard & Paramilitary Forces — plus Cultural Performances across all 3 days.',
+      'Direct interaction with senior military officers from the Indian Army, Navy, Air Force, Coast Guard & Paramilitary Forces — plus Cultural Performances across all 3 days (Subject to availability).',
     registerTrack: 'visitor',
     highlights: [
       'Direct interaction with senior military officers from Army, Navy, Air Force, Coast Guard & Paramilitary Forces',
-      'Cultural Performances across all 3 Expo Days (Feb 9, 10 & 11) — performing Regiment / Military Unit will be revealed soon',
+      'Cultural Performances across all 3 Expo Days (Feb 9, 10 & 11 — Subject to availability; performing Regiment / Military Unit will be revealed soon)',
       'Feb 9 & 10, 2027: For Working Professionals (₹500), Civilians (₹250), and NCC SD & SW Cadets (Free)',
-      'Feb 11, 2027: Exclusively for School JD & JW Cadets and School Students (Defence Conclave & Culturals only — Free)',
+      'Feb 11, 2027: For School JD & JW Cadets and School Students — Defence Conclave & Culturals (Subject to availability; Free)',
       'Full speaker lineup & conclave timings: Will update soon',
     ],
     details: [
@@ -530,9 +536,9 @@ export const EVENT_PAGES: EventPageSpec[] = [
         heading: 'Defence Conclave & Culturals Schedule',
         points: [
           'Registration is open now — full speaker lineup and session timings for Feb 9, 10 & 11, 2027 will be updated shortly.',
-          'Culturals across all 3 Days: Live cultural showcases (regimental/military unit performer reveal coming soon!).',
+          'Culturals across all 3 Days (Subject to availability): Live cultural showcases (regimental/military unit performer reveal coming soon!).',
           'Feb 9 & 10, 2027: Open to Working Professionals (₹500), Civilians / General Audience (₹250), and NCC SD & SW Cadets (Free).',
-          'Feb 11, 2027: Exclusively for School JD & JW Cadets and School Students — Defence Conclave & Culturals only (No registration fee; no competitions for school students).',
+          'Feb 11, 2027: For School JD & JW Cadets and School Students — Defence Conclave & Culturals (Subject to availability; No registration fee).',
         ],
       },
     ],
@@ -550,7 +556,7 @@ export const EVENT_PAGES: EventPageSpec[] = [
       {
         label: 'School Students (Feb 11 · Conclave & Culturals)',
         fee: 'NO FEE (₹0)',
-        note: 'No registration fee for school students and School JD & JW (Conclave & Culturals only).',
+        note: 'No registration fee for school students and School JD & JW (Subject to availability).',
       },
       {
         label: 'NCC Cadets (SD & SW)',
@@ -564,19 +570,19 @@ export const EVENT_PAGES: EventPageSpec[] = [
     route: '/competitions/warfare-drill',
     category: 'Competition',
     title: 'Warfare — Drill Competition',
-    subtitle: 'College NCC Cadet Competition · 9 + 1 or 12 + 1 Contingent',
-    audience: 'College NCC Cadets (1 Registration Per Contingent)',
+    subtitle: 'NCC Cadet Competition · Max 25 Teams · 9 + 1 or 12 + 1 Contingent',
+    audience: 'NCC Cadets (Max 25 Teams · 1 Registration Per Contingent)',
     feeSummary: '₹450',
     image: '/assets/comp-drill.jpg',
     overviewDesc:
-      'Squad drill, coordination and discipline competition. Contingents may participate with either 9 cadets + 1 Squad Commander (9 + 1) or 12 cadets + 1 Squad Commander (12 + 1); only 1 registration per contingent is required.',
+      'Squad drill, coordination and discipline competition (limited to 25 teams total). Contingents may participate with either 9 cadets + 1 Squad Commander (9 + 1) or 12 cadets + 1 Squad Commander (12 + 1); only 1 registration per contingent is required.',
     registerTrack: 'warfare-drill',
     rulebookPdfUrl: '/rulebooks/DCE-2027-Warfare-Drill-Rulebook.pdf',
     highlights: [
+      'Entry cap: Maximum 25 teams (contingents) only on a first-come registration basis',
       'Flexible contingent strength: 9 + 1 (9 cadets + 1 Squad Commander) OR 12 + 1 (12 cadets + 1 Squad Commander)',
       'One registration per contingent submitted by the Squad Commander',
-      'Proper NCC uniform mandatory; follow Drill Commander commands',
-      'Registration fee: ₹450 per contingent',
+      'Proper NCC uniform mandatory · Registration fee: ₹450 per contingent',
     ],
     details: [
       {
@@ -586,9 +592,9 @@ export const EVENT_PAGES: EventPageSpec[] = [
     ],
     feeBreakdown: [
       {
-        label: 'Warfare — Drill Competition',
+        label: 'Warfare — Drill Competition (Max 25 Teams)',
         fee: '₹450',
-        note: 'Per contingent (9 + 1 or 12 + 1). Payment button unlocks after submitting registration.',
+        note: 'Per contingent (9 + 1 or 12 + 1). Entry QR Pass generates after payment confirmation.',
       },
     ],
   },
@@ -597,18 +603,18 @@ export const EVENT_PAGES: EventPageSpec[] = [
     route: '/competitions/warfare-ot',
     category: 'Competition',
     title: 'Warfare — Obstacle Training (OT)',
-    subtitle: 'NCC Cadet Competition · Men (10 Obstacles) & Women (6 Obstacles)',
-    audience: 'NCC Cadets (Regiment Number Required)',
+    subtitle: 'NCC Cadet Competition · Max 60 Cadets · Men (10) & Women (6)',
+    audience: 'NCC Cadets (Max 60 Cadets · Regiment Number Required)',
     feeSummary: '₹200',
     image: '/assets/comp-ot.jpg',
     overviewDesc:
-      'Standard NCC obstacle course testing agility, courage, balance, and endurance — 10 obstacles in sequence for Men and 6 prescribed obstacles for Women.',
+      'Standard NCC obstacle course (limited to 60 cadets total) testing agility, courage, balance, and endurance — 10 obstacles in sequence for Men and 6 prescribed obstacles for Women.',
     registerTrack: 'warfare-ot',
     rulebookPdfUrl: '/rulebooks/DCE-2027-Warfare-OT-Rulebook.pdf',
     highlights: [
+      'Entry cap: Maximum 60 cadets only on a first-come registration basis',
       'Men Category: Complete all 10 obstacles in prescribed sequence',
       'Women Category: Complete 6 prescribed obstacles',
-      'Follow safety instructions given by event officials at all times',
       'Registration fee: ₹200 (NCC Regiment Number required)',
     ],
     details: [
@@ -623,9 +629,9 @@ export const EVENT_PAGES: EventPageSpec[] = [
     ],
     feeBreakdown: [
       {
-        label: 'Warfare — OT Competition',
+        label: 'Warfare — OT Competition (Max 60 Cadets)',
         fee: '₹200',
-        note: 'Men: 10 obstacles · Women: 6 obstacles. Payment unlocks after submitting registration.',
+        note: 'Men: 10 obstacles · Women: 6 obstacles. Entry QR Pass generates after payment confirmation.',
       },
     ],
   },
@@ -718,6 +724,20 @@ export function normalizeParticipantType(raw: unknown): ParticipantType {
     return 'common';
   }
   return 'ncc-cadet';
+}
+
+export function isPaymentQrUnlocked(params: {
+  feeAmount: number;
+  track: RegistrationTrack;
+  paymentStatus: string;
+  status?: RegistrationStatus;
+  qrPayload?: string;
+}): boolean {
+  if (params.status === 'Rejected') return false;
+  if (params.track === 'sponsor' || params.feeAmount === 0) return true;
+  if (params.qrPayload === 'PAYMENT_PENDING') return false;
+  const lower = (params.paymentStatus || '').toLowerCase();
+  return lower.startsWith('paid') || lower.includes('free pass');
 }
 
 export function formatParticipantTypeLabel(type: ParticipantType): string {
