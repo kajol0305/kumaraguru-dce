@@ -116,7 +116,7 @@ export const RegistrationModal: React.FC<RegistrationModalProps> = ({
   const [nccRank, setNccRank] = useState('Cadet');
   const [contingentSize, setContingentSize] = useState('');
   const [sponsorCategory, setSponsorCategory] = useState(
-    initialSponsorCategory || 'Title Sponsor (minimum ₹2,00,000)'
+    initialSponsorCategory || 'Diamond Sponsor (₹1,00,000)'
   );
   const [notes, setNotes] = useState('');
   const [teammates, setTeammates] = useState(['', '']);
@@ -162,7 +162,7 @@ export const RegistrationModal: React.FC<RegistrationModalProps> = ({
     if (initialSponsorCategory) {
       setSponsorCategory(initialSponsorCategory);
     } else {
-      setSponsorCategory('Title Sponsor (minimum ₹2,00,000)');
+      setSponsorCategory('Diamond Sponsor (₹1,00,000)');
     }
     setSavedRef(null);
     setErrorMsg(null);
@@ -708,7 +708,6 @@ export const RegistrationModal: React.FC<RegistrationModalProps> = ({
                       <span className="label">Package</span>
                       <select className="field" value={sponsorCategory} onChange={(e) => setSponsorCategory(e.target.value)}>
                         {[
-                          'Title Sponsor (minimum ₹2,00,000)',
                           'Diamond Sponsor (₹1,00,000)',
                           'Gold Sponsor (₹70,000)',
                           'Silver Sponsor (₹35,000)',
@@ -809,7 +808,6 @@ export const RegistrationModal: React.FC<RegistrationModalProps> = ({
                   <span>{isSponsor ? 'Registration type' : 'Fee to pay'}</span>
                   <span className="font-display text-3xl font-extrabold">{fee}</span>
                 </div>
-                <DeadlineNote track={track} className="text-white/80" />
                 {isCompetition && (
                   <label className="flex cursor-pointer items-start gap-2.5">
                     <input type="checkbox" required checked={declarationAccepted} onChange={(e) => setDeclarationAccepted(e.target.checked)} className="mt-1 h-4 w-4 accent-red" />

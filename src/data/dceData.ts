@@ -254,15 +254,6 @@ export const SPONSOR_NETWORKING = [
   'Potential lead generation',
 ];
 
-/** Slide 10 */
-export const TITLE_SPONSOR = {
-  tier: 'Title Sponsor',
-  price: '₹2,00,000',
-  headline: 'Prominent Brand Visibility',
-  description:
-    'Exclusive title sponsor recognition with prominent logo placement on all official event posters, promotional creatives, banners, and other publicity materials, ensuring maximum brand visibility and recognition.',
-};
-
 export interface SponsorPackage {
   tier: string;
   slots: string;
@@ -526,8 +517,11 @@ export const TRIQUEST_ENTRY_RULES = [
   'Stage Order: Psychology Test → PPDT → GPE → Mock SSB Personal Interview.',
   'All 50 participants enter Psychology Test (Stage 1) and PPDT (Stage 2).',
   'Based on Psychology Test & PPDT performance, selected candidates advance to GPE (Stage 3).',
-  'Candidates selected in GPE advance to the final Mock SSB Personal Interview (Stage 4).',
+  'One candidate selected from GPE takes the Mock SSB Personal Interview (Stage 4).',
 ];
+
+export const TRIQUEST_LECTURE_NOTE =
+  'Before the mock interview, the interviewing officer will hold a short lecture and discussion for all 50 registered participants on mock interview techniques and how the interview happens.';
 
 // Official Competition Rule Book (lives inside each clicked Competition!)
 export const RULEBOOK_TRIQUEST = [
@@ -558,17 +552,16 @@ export const RULEBOOK_TRIQUEST = [
     rules: [
       'Open only to candidates selected from Psychology Test and PPDT.',
       'Individual stage: Analyse the situation given and prepare a written solution.',
-      'Group stage: Discuss collaboratively and present one unified common plan; selected candidates advance to Mock Interview.',
+      'Group stage: Discuss collaboratively and present one unified common plan; one candidate is selected for the Mock Interview.',
     ],
   },
   {
-    stage: 'Stage 04 · Finalists Only',
+    stage: 'Stage 04 · One Selected Candidate',
     title: 'Mock SSB Personal Interview',
     flow: ['Proper Dress', '20-Min Interview', 'Honest Responses'],
     rules: [
-      'Open only to candidates selected from GPE.',
-      'Each selected finalist attends an individual mock SSB interview (~20 minutes per candidate).',
-      'Maintain proper dress and discipline and provide clear, honest responses to the interviewer.',
+      'Only one candidate, selected from GPE, takes the mock SSB interview (~20 minutes).',
+      'The selected candidate maintains proper dress and discipline and gives clear, honest responses to the interviewer.',
     ],
   },
 ];
@@ -826,14 +819,14 @@ export const EVENT_PAGES: EventPageSpec[] = [
     feeSummary: '₹500',
     image: '/assets/comp-triquest.jpg',
     overviewDesc:
-      'Limited to 50 entries total. All 50 participants enter Psychology Test and PPDT; selected candidates advance to GPE, and those selected in GPE advance to the Mock SSB Personal Interview.',
+      'Limited to 50 entries total. All 50 participants enter Psychology Test and PPDT; selected candidates advance to GPE, and one candidate selected from GPE takes the Mock SSB Personal Interview.',
     registerTrack: 'triquest',
     rulebookPdfUrl: '/rulebooks/DCE-2027-TriQuest-Rulebook.pdf',
     highlights: [
       'Total 50 entries only — first-come registration',
       'Stage 1 & 2 (All 50 enter): Psychology Test (TAT/WAT/SRT/SDT) → PPDT',
       'Stage 3 (Selected from Stage 1 & 2): GPE — Group Planning Exercise',
-      'Stage 4 (Selected from GPE): Mock SSB Personal Interview (~20 mins)',
+      'Stage 4 (One candidate selected from GPE): Mock SSB Personal Interview (~20 mins)',
     ],
     details: [
       {

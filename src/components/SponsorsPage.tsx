@@ -21,7 +21,6 @@ import {
   SPONSOR_VISIBILITY,
   SPONSOR_WHY_BRAND,
   TAKEAWAY_SPONSORSHIP,
-  TITLE_SPONSOR,
 } from '../data/dceData';
 import { RegistrationTrack } from '../types/registration';
 
@@ -274,21 +273,6 @@ export const SponsorsPage: React.FC<SponsorsPageProps> = ({ onNavigate, onOpenMo
           <p className="font-semibold">{SPONSOR_VISIBILITY.note}</p>
           <p className="mt-1 text-white/70">{SPONSOR_VISIBILITY.caveat}</p>
         </div>
-      </section>
-
-      {/* Slide 12 */}
-      <section className="grid gap-6 rounded-2xl bg-red p-6 sm:p-10 lg:grid-cols-[1fr_auto] lg:items-center">
-        <div>
-          <h2 className="h-section">{TITLE_SPONSOR.tier}</h2>
-          <p className="mt-2 font-display text-5xl font-extrabold">
-            {TITLE_SPONSOR.price} <span className="font-sans text-lg font-semibold">minimum</span>
-          </p>
-          <p className="mt-3 text-xl font-semibold">{TITLE_SPONSOR.headline}</p>
-          <p className="mt-2 max-w-3xl text-white/90">{TITLE_SPONSOR.description}</p>
-        </div>
-        <button type="button" onClick={() => onOpenModal('sponsor', 'Title Sponsor (minimum ₹2,00,000)')} className="btn-light">
-          Enquire about title sponsorship
-        </button>
       </section>
 
       {/* Slide 14 */}

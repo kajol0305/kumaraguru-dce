@@ -51,7 +51,6 @@ export const CompetitionsHubPage: React.FC<CompetitionsHubPageProps> = ({ onNavi
                 <span className="text-sm text-white/60">slots</span>
               </p>
             </div>
-            <DeadlineNote track={c.registerTrack} className="mt-4 text-white/75" />
             <div className="mt-6 flex flex-wrap gap-3">
               <button
                 type="button"

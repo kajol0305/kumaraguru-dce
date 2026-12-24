@@ -12,6 +12,7 @@ import {
   registrationState,
   RULEBOOK_TRIQUEST,
   TRIQUEST_ENTRY_RULES,
+  TRIQUEST_LECTURE_NOTE,
   WARFARE_OBSTACLES,
 } from '../data/dceData';
 import { RegistrationTrack } from '../types/registration';
@@ -88,6 +89,9 @@ export const EventDetailPage: React.FC<EventDetailPageProps> = ({ spec, onNaviga
                     </li>
                   ))}
                 </ol>
+                <p className="notice mt-6 text-base">
+                  <strong>Note:</strong> {TRIQUEST_LECTURE_NOTE}
+                </p>
               </Section>
               <Section title="Entry and selection">
                 <Bullets items={TRIQUEST_ENTRY_RULES} />
@@ -149,7 +153,6 @@ export const EventDetailPage: React.FC<EventDetailPageProps> = ({ spec, onNaviga
               {isConclave ? '9, 10 and 11 February 2027' : '9 and 10 February 2027'}
             </p>
             <p>Ramanandha Adigalar Auditorium, Kumaraguru Institutions</p>
-            <DeadlineNote track={spec.registerTrack} className="notice mt-4" />
             {!isConclave && spec.id !== 'triquest' && (
               <p className="mt-2 text-white/70">Bring your college or institution ID. NCC cadets also bring their regiment number.</p>
             )}
@@ -170,7 +173,6 @@ export const EventDetailPage: React.FC<EventDetailPageProps> = ({ spec, onNaviga
             <button type="button" disabled={notOpen} onClick={() => onOpenModal(spec.registerTrack)} className="btn-red mt-3 w-full disabled:pointer-events-none disabled:opacity-100">
               {registerLabel(spec.registerTrack)}
             </button>
-            <DeadlineNote track={spec.registerTrack} className="mt-3 text-white/75" />
             {spec.rulebookPdfUrl && (
               <>
                 <a href={spec.rulebookPdfUrl} download className="btn-line mt-2 w-full">

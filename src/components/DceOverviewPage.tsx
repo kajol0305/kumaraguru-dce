@@ -2,7 +2,6 @@ import React, { useEffect, useRef, useState } from 'react';
 import { ArrowRight, CalendarDays, MapPin } from 'lucide-react';
 import { ContactLeadCard } from './ContactLeadCard';
 import { CountdownTimer } from './CountdownTimer';
-import { DeadlineNote } from './DeadlineNote';
 import {
   DCE_CONTACTS,
   DceRoute,
@@ -173,7 +172,6 @@ export const DceOverviewPage: React.FC<DceOverviewPageProps> = ({ onNavigate, on
             <div>
               <p className="kicker">For NCC cadets and defence aspirants</p>
               <h2 className="h-section">Competitions</h2>
-              <DeadlineNote track="triquest" className="mt-3 text-white/80" />
             </div>
             <button type="button" onClick={() => onNavigate('/competitions')} className="btn-line btn-sm">
               Compare all five
@@ -229,7 +227,6 @@ export const DceOverviewPage: React.FC<DceOverviewPageProps> = ({ onNavigate, on
               </div>
             ))}
           </dl>
-          <DeadlineNote track="visitor" className="mt-5 text-white/80" />
           <div className="mt-5 flex flex-col gap-3 sm:flex-row">
             <button
               type="button"
