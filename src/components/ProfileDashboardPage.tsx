@@ -29,6 +29,7 @@ import {
   normalizeNccWing,
   normalizeParticipantType,
   normalizeRankForWing,
+  TRACK_LABELS,
 } from '../data/dceData';
 import { auth, db, googleProvider } from '../lib/firebase';
 import {
@@ -45,16 +46,6 @@ interface ProfileDashboardPageProps {
   onNavigate: (route: DceRoute) => void;
   onOpenModal: (track?: RegistrationTrack) => void;
 }
-
-const TRACK_LABELS: Record<RegistrationTrack, string> = {
-  'warfare-drill': 'Warfare: Drill',
-  'warfare-ot': 'Warfare: Obstacle Training',
-  'warfare-fitness': 'Warfare: Fitness Challenge',
-  triquest: 'TriQuest',
-  quiz: 'Warfare: Quiz',
-  visitor: 'Defence Conclave',
-  sponsor: 'Sponsor or stall',
-};
 
 export const ProfileDashboardPage: React.FC<ProfileDashboardPageProps> = ({
   onOpenModal,
@@ -169,7 +160,8 @@ export const ProfileDashboardPage: React.FC<ProfileDashboardPageProps> = ({
       }
       const msg = err instanceof Error ? err.message : 'Unable to sync profile from cloud.';
       if (!msg.toLowerCase().includes('index')) {
-        setErrorMsg(msg);
+        console.error(err);
+        setErrorMsg('Your passes could not be loaded. Check your internet connection and press Refresh.');
       }
     } finally {
       setLoadingData(false);
@@ -190,7 +182,8 @@ export const ProfileDashboardPage: React.FC<ProfileDashboardPageProps> = ({
     try {
       await signInWithPopup(auth, googleProvider);
     } catch (err) {
-      setErrorMsg(err instanceof Error ? err.message : 'Google Sign-In failed.');
+      console.error(err);
+      setErrorMsg('Google sign-in did not finish. Please try again.');
     } finally {
       setAuthLoading(false);
     }
@@ -221,11 +214,10 @@ export const ProfileDashboardPage: React.FC<ProfileDashboardPageProps> = ({
     try {
       localStorage.setItem(`dce_profile_${user.uid}`, JSON.stringify(payload));
       await setDoc(doc(db, 'profiles', user.uid), payload, { merge: true });
-      setProfileSavedMsg('Profile information saved to your account.');
+      setProfileSavedMsg('Your details have been saved.');
     } catch (err) {
-      setErrorMsg(
-        err instanceof Error ? err.message : 'Could not save profile to Cloud Firestore.'
-      );
+      console.error(err);
+      setErrorMsg('Your details could not be saved. Check your internet connection and try again.');
     } finally {
       setSavingProfile(false);
     }
@@ -371,7 +363,7 @@ export const ProfileDashboardPage: React.FC<ProfileDashboardPageProps> = ({
                 <input className="field" type="tel" maxLength={30} value={phone} onChange={(e) => setPhone(e.target.value)} />
               </label>
               <label className="block">
-                <span className="label">{participantType === 'ncc-cadet' ? 'NCC unit and college' : 'College, school or organisation'}</span>
+                <span className="label">{participantType === 'ncc-cadet' ? 'NCC unit and college' : 'College or organisation'}</span>
                 <input className="field" maxLength={160} value={organization} onChange={(e) => setOrganization(e.target.value)} />
               </label>
               <label className="block">

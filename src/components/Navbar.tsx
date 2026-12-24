@@ -21,11 +21,11 @@ const LINKS: { label: string; route: DceRoute }[] = [
 ];
 
 const COMPETITIONS: { label: string; sub: string; route: DceRoute }[] = [
-  { label: 'Drill', sub: '₹450 per contingent', route: '/competitions/warfare-drill' },
-  { label: 'Obstacle Training', sub: '₹200 per cadet', route: '/competitions/warfare-ot' },
-  { label: 'Physical Fitness', sub: '₹250 per cadet', route: '/competitions/warfare-fitness' },
-  { label: 'Quiz', sub: '₹300 per team of 3', route: '/competitions/quiz' },
-  { label: 'TriQuest', sub: '₹500 per entry', route: '/competitions/triquest' },
+  { label: 'Drill Competition', sub: '₹450 per contingent', route: '/competitions/warfare-drill' },
+  { label: 'Obstacle Training (OT)', sub: '₹200 per cadet', route: '/competitions/warfare-ot' },
+  { label: 'Military Physical Fitness Challenge', sub: '₹250 per cadet', route: '/competitions/warfare-fitness' },
+  { label: 'Quiz Competition', sub: '₹300 per team of 3', route: '/competitions/quiz' },
+  { label: 'TriQuest', sub: '₹500 per participant', route: '/competitions/triquest' },
 ];
 
 const pill = 'border border-white/15 bg-ink/90 backdrop-blur-md shadow-lg';
@@ -86,8 +86,8 @@ export const Navbar: React.FC<NavbarProps> = ({ currentRoute, onNavigate, onOpen
               </button>
               {item.route === '/competitions' && (
                 <div className="invisible absolute left-0 top-full pt-2 opacity-0 transition-opacity group-focus-within:visible group-focus-within:opacity-100 group-hover:visible group-hover:opacity-100">
-                  <div className="w-64 rounded-2xl border border-white/15 bg-ink p-2 shadow-2xl">
-                    <p className="px-3 pb-1 pt-2 font-display text-xl font-bold text-red">Warfare</p>
+                  <div className="w-80 rounded-2xl border border-white/15 bg-ink p-2 shadow-2xl">
+                    <p className="px-3 pb-1 pt-2 font-display text-xl font-bold">Warfare</p>
                     {COMPETITIONS.map((c) => (
                       <button
                         key={c.route}
@@ -142,7 +142,7 @@ export const Navbar: React.FC<NavbarProps> = ({ currentRoute, onNavigate, onOpen
               type="button"
               onClick={() => go(item.route)}
               className={`block w-full border-b border-white/10 py-3 text-left font-display text-2xl font-bold ${
-                isActive(item.route) ? 'text-red' : ''
+                isActive(item.route) ? 'underline decoration-red decoration-4 underline-offset-8' : ''
               }`}
             >
               {item.label}

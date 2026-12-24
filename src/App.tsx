@@ -69,6 +69,21 @@ export function App() {
   };
 
   const activeEventSpec = EVENT_PAGES.find((p) => p.route === route);
+  useEffect(() => {
+    const name =
+      activeEventSpec?.title ??
+      {
+        '/competitions': 'Competitions',
+        '/competitions/warfare': 'Competitions',
+        '/sponsors': 'Sponsors',
+        '/exhibitors': 'Stalls',
+        '/gallery': 'Gallery',
+        '/profile': 'My passes',
+        '/registrations-excel': 'Registrations sheet',
+      }[route as string];
+    document.title = name ? `${name} | Defence Career Expo 2027` : 'Defence Career Expo 2027 | Kumaraguru Institutions';
+  }, [route, activeEventSpec]);
+
   const showFooter = route !== '/registrations-excel';
 
   return (

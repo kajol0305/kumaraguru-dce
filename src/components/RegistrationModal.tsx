@@ -19,6 +19,10 @@ import {
 import {
   COMPETITION_GROUPS,
   FOOD_STALL,
+  SPONSOR_OPTIONS,
+  TRACK_LABELS,
+  formatParticipantTypeLabel,
+  titleInGroup,
   calculateRegistrationFee,
   formatFee,
   getRanksForWing,
@@ -49,24 +53,14 @@ interface RegistrationModalProps {
   onOpenProfile?: () => void;
 }
 
-const TRACK_LABELS: Record<RegistrationTrack, string> = {
-  'warfare-drill': 'Warfare: Drill',
-  'warfare-ot': 'Warfare: Obstacle Training',
-  'warfare-fitness': 'Warfare: Fitness Challenge',
-  triquest: 'TriQuest',
-  quiz: 'Warfare: Quiz',
-  visitor: 'Defence Conclave',
-  sponsor: 'Sponsor or stall',
-};
-
 const TRACK_INFO: Record<RegistrationTrack, { fee: string; note: string }> = {
-  triquest: { fee: '₹500', note: 'SSB simulation, 50 entries' },
-  'warfare-drill': { fee: '₹450', note: 'Per contingent, max 25 contingents' },
-  'warfare-ot': { fee: '₹200', note: 'Obstacle course, 60 cadets' },
-  'warfare-fitness': { fee: '₹250', note: 'Challenges given on the spot' },
-  quiz: { fee: '₹300', note: 'Per team of 3, 30 teams' },
-  visitor: { fee: '', note: 'Officer sessions and culturals' },
-  sponsor: { fee: 'Enquiry', note: 'Partner or exhibit' },
+  triquest: { fee: '₹500', note: 'Per participant, 50 slots' },
+  'warfare-drill': { fee: '₹450', note: 'Per contingent, 25 slots' },
+  'warfare-ot': { fee: '₹200', note: 'Per cadet, 60 slots' },
+  'warfare-fitness': { fee: '₹250', note: 'Per cadet, challenges shared on the spot' },
+  quiz: { fee: '₹300', note: 'Per team of 3, 30 slots' },
+  visitor: { fee: '', note: 'Officer sessions and cultural performances' },
+  sponsor: { fee: 'Enquiry', note: 'Sponsor the expo or book a stall' },
 };
 
 const TRACK_GROUPS: { title: string; tracks: RegistrationTrack[] }[] = [
@@ -75,10 +69,10 @@ const TRACK_GROUPS: { title: string; tracks: RegistrationTrack[] }[] = [
 ];
 
 const CATEGORY_OPTIONS: { id: ParticipantType; label: string }[] = [
-  { id: 'ncc-cadet', label: 'NCC cadet (SD or SW)' },
-  { id: 'common', label: 'Student (non-NCC cadet)' },
-  { id: 'working-professional', label: 'Civilian' },
-  { id: 'school-student', label: 'NCC cadet (JD or JW), Day 3 only' },
+  { id: 'ncc-cadet', label: formatParticipantTypeLabel('ncc-cadet') },
+  { id: 'common', label: formatParticipantTypeLabel('common') },
+  { id: 'working-professional', label: formatParticipantTypeLabel('working-professional') },
+  { id: 'school-student', label: `${formatParticipantTypeLabel('school-student')}, Day 3 only` },
 ];
 
 const PHONE_PATTERN = '[0-9+ \\-]{10,20}';
@@ -123,7 +117,7 @@ export const RegistrationModal: React.FC<RegistrationModalProps> = ({
   const [nccRank, setNccRank] = useState('Cadet');
   const [contingentSize, setContingentSize] = useState('');
   const [sponsorCategory, setSponsorCategory] = useState(
-    initialSponsorCategory || 'Diamond Sponsor (₹1,00,000)'
+    initialSponsorCategory || SPONSOR_OPTIONS[0]
   );
   const [notes, setNotes] = useState('');
   const [teammates, setTeammates] = useState(['', '']);
@@ -169,7 +163,7 @@ export const RegistrationModal: React.FC<RegistrationModalProps> = ({
     if (initialSponsorCategory) {
       setSponsorCategory(initialSponsorCategory);
     } else {
-      setSponsorCategory('Diamond Sponsor (₹1,00,000)');
+      setSponsorCategory(SPONSOR_OPTIONS[0]);
     }
     setSavedRef(null);
     setErrorMsg(null);
@@ -262,7 +256,8 @@ export const RegistrationModal: React.FC<RegistrationModalProps> = ({
     try {
       await signInWithPopup(auth, googleProvider);
     } catch (err) {
-      setErrorMsg(err instanceof Error ? err.message : 'Google Sign-In failed.');
+      console.error(err);
+      setErrorMsg('Google sign-in did not finish. Please try again.');
     } finally {
       setSigningIn(false);
     }
@@ -395,10 +390,9 @@ export const RegistrationModal: React.FC<RegistrationModalProps> = ({
       setTeammates(['', '']);
       setDeclarationAccepted(false);
     } catch (err) {
+      console.error(err);
       setErrorMsg(
-        err instanceof Error
-          ? `Could not save registration: ${err.message}`
-          : 'Could not save registration to Cloud Firestore.'
+        'Your registration could not be saved. Check your internet connection and try again. If it keeps happening, call the event lead.'
       );
     } finally {
       setSubmitting(false);
@@ -531,7 +525,7 @@ export const RegistrationModal: React.FC<RegistrationModalProps> = ({
         </aside>
 
         <div className="flex min-w-0 flex-1 flex-col">
-          <header className="flex items-center justify-between gap-3 border-b border-white/10 px-5 py-3 sm:px-8">
+          <div className="flex items-center justify-between gap-3 border-b border-white/10 px-5 py-3 sm:px-8">
             <div className="min-w-0">
               <h2 id="dce-modal-title" className="text-2xl sm:text-3xl">
                 {!authUser ? 'Register' : savedRef && unlocked ? (savedRef.track === 'sponsor' ? 'Enquiry received' : 'Your entry pass') : stepNames[current]}
@@ -545,7 +539,7 @@ export const RegistrationModal: React.FC<RegistrationModalProps> = ({
             <button type="button" onClick={onClose} aria-label="Close" className="rounded-full p-2 hover:bg-white/10">
               <X className="h-6 w-6" />
             </button>
-          </header>
+          </div>
           {authUser && (
             <div className="h-1 bg-white/10 md:hidden">
               <div className="h-full bg-red transition-all" style={{ width: `${((current + 1) / stepNames.length) * 100}%` }} />
@@ -616,7 +610,7 @@ export const RegistrationModal: React.FC<RegistrationModalProps> = ({
                   <div className="space-y-5">
                   {TRACK_GROUPS.map((group) => (
                   <div key={group.title} role="group" aria-label={group.title}>
-                  <p className="mb-2 font-display text-xl font-bold text-red">{group.title}</p>
+                  <p className="mb-2 font-display text-xl font-bold">{group.title}</p>
                   <div className="grid gap-3 sm:grid-cols-2">
                     {group.tracks.map((key) => {
                       const closed = registrationState(key) !== 'open';
@@ -633,10 +627,10 @@ export const RegistrationModal: React.FC<RegistrationModalProps> = ({
                       >
                         <input type="radio" name="track" className="sr-only" disabled={closed} checked={track === key} onChange={() => handleTrackChange(key)} />
                         <span>
-                          <span className="block font-semibold leading-tight">{TRACK_LABELS[key].replace('Warfare: ', '')}</span>
+                          <span className="block font-semibold leading-tight">{titleInGroup(TRACK_LABELS[key])}</span>
                           <span className="block text-sm text-white/60">{TRACK_INFO[key].note}</span>
                         </span>
-                        <span className="shrink-0 font-display text-xl font-bold text-red">{registerLabel(key, TRACK_INFO[key].fee)}</span>
+                        <span className="shrink-0 font-display text-xl font-bold">{registerLabel(key, TRACK_INFO[key].fee)}</span>
                       </label>
                       );
                     })}
@@ -670,7 +664,7 @@ export const RegistrationModal: React.FC<RegistrationModalProps> = ({
                 {isNccOnly && (
                   <p className="notice">
                     For NCC cadets only. Keep your regiment number ready.
-                    {track === 'warfare-drill' && ' The contingent commander registers once for the whole team.'}
+                    {track === 'warfare-drill' && ' The Squad Commander registers once for the whole contingent.'}
                     {isQuiz && ' One member registers for the whole team of 3. SD and SW cadets can be in the same team, and each college unit can enter at most 2 teams.'}
                   </p>
                 )}
@@ -679,7 +673,7 @@ export const RegistrationModal: React.FC<RegistrationModalProps> = ({
               <form id="reg-step" onSubmit={goNext} className="space-y-8">
                 <fieldset className="grid gap-4 sm:grid-cols-2">
                   <legend className="mb-3 font-display text-2xl font-bold">
-                    {isSponsor ? 'Contact person' : track === 'warfare-drill' ? 'Contingent commander' : isQuiz ? 'Team member 1 (contact person)' : 'About you'}
+                    {isSponsor ? 'Contact person' : track === 'warfare-drill' ? 'Squad Commander' : isQuiz ? 'Team member 1 (contact person)' : 'About you'}
                   </legend>
                   <label>
                     <span className="label">Full name</span>
@@ -712,7 +706,7 @@ export const RegistrationModal: React.FC<RegistrationModalProps> = ({
                 </fieldset>
 
                 <fieldset className="grid gap-4 sm:grid-cols-2">
-                  <legend className="mb-3 font-display text-2xl font-bold">{isSponsor ? 'Organisation' : 'Where you are from'}</legend>
+                  <legend className="mb-3 font-display text-2xl font-bold">{isSponsor ? 'Organisation' : 'Your college or organisation'}</legend>
                   <label>
                     <span className="label">{orgLabel}</span>
                     <input className="field" required maxLength={160} value={organization} onChange={(e) => setOrganization(e.target.value)} placeholder={isNccCadet && !isSponsor ? '4 TN BN NCC, KCT' : ''} />
@@ -721,18 +715,7 @@ export const RegistrationModal: React.FC<RegistrationModalProps> = ({
                     <label>
                       <span className="label">Package</span>
                       <select className="field" value={sponsorCategory} onChange={(e) => setSponsorCategory(e.target.value)}>
-                        {[
-                          'Diamond Sponsor (₹1,00,000)',
-                          'Gold Sponsor (₹70,000)',
-                          'Silver Sponsor (₹35,000)',
-                          'Takeaway Sponsorship',
-                          'Stall Exhibitor — 1 Day Stall (₹8,000)',
-                          'Stall Exhibitor — 2 Days Stall (₹12,000)',
-                          'Stall Exhibitor — 3 Days Stall (₹15,000)',
-                          FOOD_STALL.option,
-                          'SSB Coaching Institution',
-                          'Defence Start-up',
-                        ].map((o) => (
+                        {SPONSOR_OPTIONS.map((o) => (
                           <option key={o}>{o}</option>
                         ))}
                       </select>
@@ -781,11 +764,11 @@ export const RegistrationModal: React.FC<RegistrationModalProps> = ({
 
                 {track === 'warfare-drill' && (
                   <label className="block">
-                    <span className="label">Team strength</span>
+                    <span className="label">Contingent strength</span>
                     <select className="field" required value={contingentSize} onChange={(e) => setContingentSize(e.target.value)}>
                       <option value="">Choose one</option>
-                      <option value="9 + 1">9 cadets + 1 squad commander</option>
-                      <option value="12 + 1">12 cadets + 1 squad commander</option>
+                      <option value="9 + 1">9 cadets + 1 Squad Commander</option>
+                      <option value="12 + 1">12 cadets + 1 Squad Commander</option>
                     </select>
                   </label>
                 )}
@@ -826,7 +809,7 @@ export const RegistrationModal: React.FC<RegistrationModalProps> = ({
                 {isCompetition && (
                   <label className="flex cursor-pointer items-start gap-2.5">
                     <input type="checkbox" required checked={declarationAccepted} onChange={(e) => setDeclarationAccepted(e.target.checked)} className="mt-1 h-4 w-4 accent-red" />
-                    <span>These details are correct and I will follow the competition rules and safety instructions.</span>
+                    <span>These details are correct, and I will follow the competition rules and safety instructions.</span>
                   </label>
                 )}
               </form>
@@ -834,7 +817,7 @@ export const RegistrationModal: React.FC<RegistrationModalProps> = ({
           </div>
 
           {authUser && (
-            <footer className="flex items-center justify-between gap-3 border-t border-white/10 px-5 py-3 sm:px-8">
+            <div className="flex items-center justify-between gap-3 border-t border-white/10 px-5 py-3 sm:px-8">
               {savedRef ? (
                 <>
                   {onOpenProfile ? (
@@ -853,7 +836,7 @@ export const RegistrationModal: React.FC<RegistrationModalProps> = ({
                       <ArrowLeft className="h-4 w-4" /> Back
                     </button>
                   )}
-                  <button type="submit" form="reg-step" disabled={submitting} className="btn-red">
+                  <button type="submit" form="reg-step" disabled={submitting} className="btn-red whitespace-nowrap px-5 sm:px-6">
                     {submitting && <Loader2 className="h-5 w-5 animate-spin" />}
                     {step !== 'review'
                       ? 'Continue'
@@ -867,7 +850,7 @@ export const RegistrationModal: React.FC<RegistrationModalProps> = ({
                   </button>
                 </>
               )}
-            </footer>
+            </div>
           )}
         </div>
       </div>

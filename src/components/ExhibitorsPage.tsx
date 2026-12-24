@@ -1,7 +1,7 @@
 import React from 'react';
 import { Check } from 'lucide-react';
 import { ContactLeadCard } from './ContactLeadCard';
-import { DCE_CONTACTS, DceRoute, FOOD_STALL, STALL_BENEFITS, STALL_NOTES, STALL_PACKAGES } from '../data/dceData';
+import { DCE_CONTACTS, DceRoute, FOOD_STALL, STALL_BENEFITS, STALL_NOTES, STALL_PACKAGES, stallOption } from '../data/dceData';
 import { RegistrationTrack } from '../types/registration';
 
 interface ExhibitorsPageProps {
@@ -31,10 +31,10 @@ export const ExhibitorsPage: React.FC<ExhibitorsPageProps> = ({ onNavigate, onOp
             <p className="mb-6 text-white/60">per stall</p>
             <button
               type="button"
-              onClick={() => onOpenModal('sponsor', `Stall Exhibitor — ${s.duration} Stall (${s.price})`)}
+              onClick={() => onOpenModal('sponsor', stallOption(s))}
               className="btn-ink mt-auto"
             >
-              Book {s.duration.toLowerCase()}
+              Book {s.duration}
             </button>
           </article>
         ))}

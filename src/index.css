@@ -14,7 +14,7 @@
     @apply bg-ink font-sans text-white;
     overflow-x: clip;
   }
-  h1, h2, h3 {
+  h1, h2, h3, h4 {
     @apply font-display font-bold;
     line-height: 1.02;
   }
@@ -32,7 +32,9 @@
   .wrap { @apply mx-auto w-full max-w-6xl px-5 sm:px-8; }
   .h-page { @apply font-display text-5xl font-extrabold uppercase sm:text-7xl; line-height: 0.95; }
   .h-section { @apply font-display text-4xl font-bold sm:text-5xl; }
-  .kicker { @apply mb-2 font-semibold text-red; }
+  /* Small red text on charcoal is too faint to read, so the red moves to a bar beside it */
+  .kicker { @apply mb-2 flex items-center gap-2 font-semibold text-white/85 before:h-4 before:w-1 before:shrink-0 before:bg-red before:content-['']; }
+  .link { @apply font-semibold text-white underline decoration-red decoration-2 underline-offset-4 hover:decoration-white; }
 
   .btn { @apply inline-flex items-center justify-center gap-2 rounded-full border-2 px-6 py-3 text-base font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-50; }
   .btn-sm { @apply px-4 py-2 text-sm; }
@@ -46,7 +48,7 @@
   .panel { @apply rounded-2xl border border-white/10 bg-white/[0.04]; }
 
   .label { @apply mb-1.5 block text-sm font-semibold text-white/85; }
-  .field { @apply w-full rounded-xl border border-white/15 bg-white/[0.06] px-3.5 py-3 text-base text-white placeholder:text-white/35 hover:border-white/30 focus:border-red focus:outline-none focus:ring-2 focus:ring-red/40; }
+  .field { @apply w-full rounded-xl border border-white/15 bg-white/[0.06] px-3.5 py-3 text-base text-white placeholder:text-white/60 hover:border-white/30 focus:border-red focus:outline-none focus:ring-2 focus:ring-red/40; }
   select.field option { background: #252525; color: #ffffff; }
   .notice { @apply rounded-xl border border-red/40 bg-red/10 px-4 py-3 text-sm text-white; }
 }

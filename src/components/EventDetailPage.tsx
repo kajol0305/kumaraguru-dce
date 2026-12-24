@@ -82,8 +82,8 @@ export const EventDetailPage: React.FC<EventDetailPageProps> = ({ spec, onNaviga
                         {i + 1}
                       </span>
                       <div className="min-w-0">
-                        <h3 className="text-2xl">{stage.title.replace(' — Individual Rules', '').replace(' — ', ': ')}</h3>
-                        <p className="mb-2 text-sm font-semibold text-red">{stage.stage.split(' · ')[1]}</p>
+                        <h3 className="text-2xl">{stage.title}</h3>
+                        <p className="mb-2 text-sm font-semibold text-white/70">{stage.who}</p>
                         <Bullets items={stage.rules} />
                       </div>
                     </li>
@@ -109,7 +109,7 @@ export const EventDetailPage: React.FC<EventDetailPageProps> = ({ spec, onNaviga
                   </li>
                 ))}
               </ol>
-              <p className="notice mt-4">Men complete all 10. Women complete 6, briefed on ground.</p>
+              <p className="notice mt-4">Men complete all 10 obstacles. Women complete 6, as briefed on the ground.</p>
             </Section>
           )}
 
@@ -129,7 +129,7 @@ export const EventDetailPage: React.FC<EventDetailPageProps> = ({ spec, onNaviga
           {isCompetition && spec.id !== 'triquest' && (
             <Section title="Rules">
               <Bullets items={spec.details[spec.details.length - 1].points} />
-              {spec.id === 'warfare-fitness' && <p className="notice mt-4">More details will update soon.</p>}
+              {spec.id === 'warfare-fitness' && <p className="notice mt-4">More details will be updated soon.</p>}
             </Section>
           )}
 
@@ -143,7 +143,7 @@ export const EventDetailPage: React.FC<EventDetailPageProps> = ({ spec, onNaviga
             <figure>
               <img src="/assets/conclave-culturals.jpg" alt="Cultural performance at a previous expo" loading="lazy" className="w-full rounded-2xl" />
               <figcaption className="mt-2 text-sm text-white/60">
-                Culturals on all three days, subject to availability. The performing unit will be announced.
+                A cultural performance at a previous expo.
               </figcaption>
             </figure>
           )}
@@ -184,12 +184,12 @@ export const EventDetailPage: React.FC<EventDetailPageProps> = ({ spec, onNaviga
               </>
             )}
             {spec.id === 'warfare-fitness' && (
-              <p className="mt-3 text-center text-sm text-white/60">Rulebook and limits: will update soon</p>
+              <p className="mt-3 text-center text-sm text-white/60">Rulebook and slots will be updated soon</p>
             )}
           </div>
 
           <ContactLeadCard
-            title={isConclave ? 'Conclave contact' : 'Competition contacts'}
+            title={isConclave ? 'Conclave queries' : 'Competition queries'}
             leads={isConclave ? [DCE_CONTACTS.conclave] : DCE_CONTACTS.competitions}
             compactSidebar
           />

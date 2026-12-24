@@ -94,11 +94,8 @@ export const PaymentConfirmationCard: React.FC<PaymentConfirmationCardProps> = (
 
       onConfirmed(nextPaymentStatus, nextQrPayload);
     } catch (error) {
-      setErr(
-        error instanceof Error
-          ? error.message
-          : 'Could not confirm payment. Please try again.'
-      );
+      console.error(error);
+      setErr('Your payment ID could not be saved. Check your internet connection and try again. If it keeps happening, call the event lead.');
     } finally {
       setSubmitting(false);
     }
@@ -131,7 +128,7 @@ export const PaymentConfirmationCard: React.FC<PaymentConfirmationCardProps> = (
             <span className="text-sm">
               Your reference <strong className="font-semibold">{referenceId}</strong>
             </span>
-            <button type="button" onClick={copyReference} className="inline-flex items-center gap-1 text-sm font-semibold text-red">
+            <button type="button" onClick={copyReference} className="inline-flex items-center gap-1 link text-sm">
               <Copy className="h-4 w-4" /> {copied ? 'Copied' : 'Copy'}
             </button>
           </div>

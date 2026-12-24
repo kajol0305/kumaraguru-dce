@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { X } from 'lucide-react';
 import { DceRoute, GALLERY_PHOTOS } from '../data/dceData';
 
@@ -9,21 +9,28 @@ interface GalleryPageProps {
 export const GalleryPage: React.FC<GalleryPageProps> = () => {
   const [lightboxSrc, setLightboxSrc] = useState<string | null>(null);
 
+  useEffect(() => {
+    if (!lightboxSrc) return;
+    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && setLightboxSrc(null);
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [lightboxSrc]);
+
   return (
     <>
       <header className="band grid-bg">
         <div className="wrap py-14">
           <h1 className="h-page">Gallery</h1>
           <p className="mt-3 max-w-2xl text-lg text-white/75">
-            Officer sessions, culturals, equipment displays and competitions from Kumaraguru DCE.
+            Officer sessions, cultural performances, equipment displays and competitions from previous Defence Career Expos.
           </p>
         </div>
         <div className="h-2 bg-red" />
       </header>
 
       <div className="wrap columns-2 gap-3 py-10 md:columns-3">
-        {GALLERY_PHOTOS.map((src) => (
-          <button key={src} type="button" onClick={() => setLightboxSrc(src)} className="mb-3 block w-full overflow-hidden rounded-xl" aria-label="Enlarge photo">
+        {GALLERY_PHOTOS.map((src, i) => (
+          <button key={src} type="button" onClick={() => setLightboxSrc(src)} className="mb-3 block w-full overflow-hidden rounded-xl" aria-label={`Enlarge photo ${i + 1} of ${GALLERY_PHOTOS.length}`}>
             <img src={src} alt="" loading="lazy" className="w-full transition-opacity hover:opacity-80" />
           </button>
         ))}
@@ -35,6 +42,7 @@ export const GalleryPage: React.FC<GalleryPageProps> = () => {
           onClick={() => setLightboxSrc(null)}
           role="dialog"
           aria-modal="true"
+          aria-label="Photo preview"
         >
           <div
             className="relative max-w-4xl w-full rounded-2xl bg-ink overflow-hidden border border-white/20 shadow-2xl"
@@ -50,7 +58,7 @@ export const GalleryPage: React.FC<GalleryPageProps> = () => {
             </button>
             <img
               src={lightboxSrc}
-              alt="Kumaraguru Defence Career Expo"
+              alt="Scene from a previous Defence Career Expo"
               className="w-full max-h-[82vh] object-contain"
             />
           </div>

@@ -52,8 +52,8 @@ export function registerLabel(track: RegistrationTrack, openLabel = 'Register'):
   return state === 'open' ? openLabel : state === 'closed' ? 'Registration closed' : 'Stay tuned';
 }
 
-export const EVENT_DATES = 'February 9, 10 & 11, 2027';
-export const EVENT_DATES_SHORT = 'Feb 9, 10 & 11, 2027';
+export const EVENT_DATES = '9, 10 and 11 February 2027';
+export const EVENT_DATES_SHORT = '9 to 11 Feb 2027';
 
 export interface DceContactPerson {
   name: string;
@@ -136,23 +136,23 @@ export const SPONSOR_LEGACY_STATS = [
   { value: '2,000+', label: 'Students and NCC cadets' },
   { value: '25+', label: 'Colleges from Kerala, Karnataka and Tamil Nadu' },
   { value: '4', label: 'Services: Army, Navy, Air Force and Coast Guard' },
-  { value: '2 Days', label: 'Held on February 27–28, 2026' },
+  { value: '2 days', label: 'Held on 27 and 28 February 2026' },
 ];
 export const SPONSOR_LEGACY_POINTS = [
   'Defence exhibitions',
   'Aeromodelling and drone demonstrations',
   'DEFTECH Forum launch',
   'Competitions and military demonstrations',
-  'Career guidance and Myth Buster sessions',
-  'Media recognition: The Hindu, Asianet News',
+  'Career guidance and myth-buster sessions',
+  'Media recognition: The Hindu and Asianet News',
 ];
 
 /** Media coverage of the last two expos */
 export const MEDIA_INTRO = [
   'The Defence Career Expo 2026 received significant media attention across newspapers and digital platforms, highlighting its impact in guiding students and NCC cadets towards careers in the Armed Forces. Conducted under the theme “Securing India’s Tomorrow,” the event focused on creating awareness about opportunities in the defence services and the importance of national security in shaping the nation’s future.',
-  'A major highlight reported by the media was the participation of over 1,000 NCC cadets from various colleges and institutions. The enthusiasm and active involvement of the cadets in sessions, competitions, and interactive discussions reflected the growing interest among young minds to serve the nation through the Armed Forces.',
-  'The expo also featured several defence stalls set up by different defence units and organizations, providing participants with valuable insights into military equipment, technologies, and career pathways in the defence sector. These stalls offered cadets and students an opportunity to interact directly with defence personnel and gain practical knowledge about life and service in the Armed Forces.',
-  'Overall, the extensive media coverage highlighted the expo’s role in inspiring and educating the youth, reinforcing the message of nation-building, service, and commitment to safeguarding India’s future.',
+  'A major highlight reported by the media was the participation of over 1,000 NCC cadets from various colleges and institutions. The enthusiasm and active involvement of the cadets in sessions, competitions and interactive discussions reflected the growing interest among young minds in serving the nation through the Armed Forces.',
+  'The expo also featured several defence stalls set up by different defence units and organisations, providing participants with valuable insights into military equipment, technologies and career pathways in the defence sector. These stalls offered cadets and students an opportunity to interact directly with defence personnel and gain practical knowledge about life and service in the Armed Forces.',
+  'Overall, the extensive media coverage highlighted the expo’s role in inspiring and educating the youth, reinforcing the message of nation-building, service and commitment to safeguarding India’s future.',
 ];
 
 export const MEDIA_ONLINE = [
@@ -168,21 +168,21 @@ export const MEDIA_ONLINE = [
     image: '/assets/media/asianet-news.jpg',
     url: 'https://newsable.asianetnews.com/india/defence-career-expo-2026-in-coimbatore-guides-students-to-triforces-articleshow-t7kxq17',
     linkLabel: 'Read on Asianet News',
-    text: 'Asianet News focused on career opportunities in the Army, Navy, and Air Force. Coverage included live artillery demonstrations by the 195 Field Regiment and expert talks on naval aviation, presenting the expo as a gateway for students to serve the nation.',
+    text: 'Asianet News focused on career opportunities in the Army, Navy and Air Force. Coverage included live artillery demonstrations by the 195 Field Regiment and expert talks on naval aviation, presenting the expo as a gateway for students to serve the nation.',
   },
   {
     outlet: 'The News Mill',
     image: '/assets/media/the-news-mill.jpg',
     url: 'https://thenewsmill.com/2026/02/kumaraguru-defence-career-expo-presents-pathways-for-ncc-cadets-and-engineers/',
     linkLabel: 'Read on The News Mill',
-    text: 'The News Mill’s coverage highlighted the event as a major platform for NCC cadets and engineering students to explore careers in the Armed Forces, Defence PSUs, and private defence industries. It emphasized hands-on learning, live demonstrations, and the launch of the Defence Technical Forum.',
+    text: 'The News Mill’s coverage highlighted the event as a major platform for NCC cadets and engineering students to explore careers in the Armed Forces, Defence PSUs and private defence industries. It emphasised hands-on learning, live demonstrations and the launch of the Defence Technical Forum.',
   },
   {
     outlet: 'Afternoon News',
     image: '/assets/media/afternoon-news.jpg',
     url: 'https://afternoonnews.in/article/kumaraguru-institutions-host-defence-expo-to-guide-engineers/',
     linkLabel: 'Read on Afternoon News',
-    text: 'Afternoon News reported that the expo brought together senior officers from the Army, Navy, Air Force, and Coast Guard to guide engineering students and NCC cadets on career opportunities, featuring live demonstrations, expert sessions, and technology displays.',
+    text: 'Afternoon News reported that the expo brought together senior officers from the Army, Navy, Air Force and Coast Guard to guide engineering students and NCC cadets on career opportunities, featuring live demonstrations, expert sessions and technology displays.',
   },
 ];
 
@@ -237,11 +237,11 @@ export const SPONSOR_AUDIENCE = {
 
 /** Slide 7: why partner with DCE 2027 */
 export const SPONSOR_BENEFITS = [
-  { title: 'Brand Visibility', desc: 'Reach students and NCC cadets' },
-  { title: 'Direct Engagement', desc: 'Interact with an ambitious student audience' },
+  { title: 'Brand visibility', desc: 'Reach students and NCC cadets' },
+  { title: 'Direct engagement', desc: 'Interact with an ambitious student audience' },
   { title: 'Networking', desc: 'Connect with institutions and participating organisations' },
-  { title: 'Product Promotion', desc: 'Showcase products and services' },
-  { title: 'Brand Association', desc: 'Support defence awareness, innovation and national development' },
+  { title: 'Product promotion', desc: 'Showcase products and services' },
+  { title: 'Brand association', desc: 'Support defence awareness, innovation and national development' },
 ];
 
 /** Slide 8: networking and industry engagement */
@@ -269,16 +269,16 @@ export const SPONSOR_PACKAGES: SponsorPackage[] = [
 
 /** Each row: benefit, then Diamond / Gold / Silver. true = ✔, a string = the value shown. */
 export const SPONSOR_BENEFIT_TABLE: [string, string | boolean, string | boolean, string | boolean][] = [
-  ['Delegate Passes', '8', '5', '3'],
-  ['Sponsor mention in event communication (Mail & WhatsApp)', true, true, true],
-  ['Sponsor Announcement on Main stage and highlight Events', true, true, true],
-  ['Dedicated Social Media Post with logos', true, true, true],
-  ['Priority in future Events', true, true, true],
-  ['Logos on website, Posters & brochures', true, true, false],
-  ['Stall At The Event', true, true, false],
-  ['Logos in banners, Certificates and agenda', true, false, false],
-  ['Press Meet Presence and Event Recap Video', true, false, false],
-  ['Social media Promotion', true, false, false],
+  ['Delegate passes', '8', '5', '3'],
+  ['Sponsor mention in event communication (mail and WhatsApp)', true, true, true],
+  ['Sponsor announcement on the main stage and at highlight events', true, true, true],
+  ['Dedicated social media post with logos', true, true, true],
+  ['Priority in future events', true, true, true],
+  ['Logos on website, posters and brochures', true, true, false],
+  ['Stall at the event', true, true, false],
+  ['Logos on banners, certificates and agenda', true, false, false],
+  ['Press meet presence and event recap video', true, false, false],
+  ['Social media promotion', true, false, false],
 ];
 
 /** Slides 10–11 */
@@ -286,21 +286,21 @@ export const SPONSOR_VISIBILITY = {
   title: 'Brand visibility & sponsor recognition',
   subtitle: 'Potential branding opportunities across event spaces.',
   spots: [
-    { label: 'Event Banner Visibility', image: '/assets/sponsor-event-banner.jpg' },
-    { label: 'Event Space Branding', image: '/assets/sponsor-event-space-clean.jpg' },
-    { label: 'Promotional Display visibility', image: '/assets/sponsor-promo-display-clean.jpg' },
-    { label: 'Stage Backdrop Visibility', image: '/assets/sponsor-stage-backdrop.jpg' },
+    { label: 'Event banner visibility', image: '/assets/sponsor-event-banner.jpg' },
+    { label: 'Event space branding', image: '/assets/sponsor-event-space-clean.jpg' },
+    { label: 'Promotional display visibility', image: '/assets/sponsor-promo-display-clean.jpg' },
+    { label: 'Stage backdrop visibility', image: '/assets/sponsor-stage-backdrop.jpg' },
   ],
   note: 'An illustrative representation of potential brand placements and visibility opportunities available to sponsors at Defence Career Expo 2027.',
   caveat:
-    'Conceptual visualisations – actual branding placements will depend on the selected sponsorship package and event arrangements.',
+    'These are conceptual visualisations. Actual branding placements will depend on the selected sponsorship package and event arrangements.',
 };
 export const SPONSOR_PACKAGES_NOTE =
   'Stall bookings are separate. Food stalls are ₹10,000 per day, with electricity and water included.';
 
 /** Slide 12 */
 export const TAKEAWAY_SPONSORSHIP = {
-  title: 'Takeaway Sponsorship',
+  title: 'Takeaway sponsorship',
   subtitle: 'Take your brand beyond the event',
   items: [
     'Branded merchandise',
@@ -339,9 +339,9 @@ export interface StallPackage {
 
 /** Slide 11 */
 export const STALL_PACKAGES: StallPackage[] = [
-  { duration: '1 Day', price: '₹8,000' },
-  { duration: '2 Days', price: '₹12,000' },
-  { duration: '3 Days', price: '₹15,000' },
+  { duration: '1 day', price: '₹8,000' },
+  { duration: '2 days', price: '₹12,000' },
+  { duration: '3 days', price: '₹15,000' },
 ];
 
 export const FOOD_STALL = {
@@ -351,6 +351,19 @@ export const FOOD_STALL = {
   text: 'Everything is included in the price, such as electricity and water.',
   option: 'Food Stall (₹10,000 per day, all included)',
 };
+
+/** "2 days" becomes "Stall Exhibitor — 2-Day Stall (₹12,000)" in the enquiry form and the organisers' list. */
+export const stallOption = (s: StallPackage) =>
+  `Stall Exhibitor — ${s.duration.charAt(0)}-Day Stall (${s.price})`;
+
+export const SPONSOR_OPTIONS: string[] = [
+  ...SPONSOR_PACKAGES.map((p) => `${p.tier} (${p.price})`),
+  'Takeaway Sponsorship',
+  ...STALL_PACKAGES.map(stallOption),
+  FOOD_STALL.option,
+  'SSB Coaching Institution',
+  'Defence Start-up',
+];
 
 export const STALL_BENEFITS = [
   'Dedicated stall space',
@@ -401,16 +414,16 @@ export const GALLERY_PHOTOS: string[] = [
 
 export const EXECUTIVE_SUMMARY = {
   intro:
-    'Defence Career Expo at Kumaraguru ignites the spirit of service by bringing India’s armed forces closer to young aspirants through powerful demonstrations, expert interactions, and real pathways to a future in uniform.',
+    'Defence Career Expo at Kumaraguru ignites the spirit of service by bringing India’s armed forces closer to young aspirants through powerful demonstrations, expert interactions and real pathways to a future in uniform.',
   schedule: [
     {
-      days: 'Feb 9 & 10, 2027',
-      audience: 'For NCC SD & SW Cadets, Students and Civilians',
+      days: '9 and 10 February 2027',
+      audience: 'For NCC SD and SW cadets, students and civilians',
     },
     {
-      days: 'Feb 11, 2027',
+      days: '11 February 2027',
       audience:
-        'Only for NCC JD & JW Cadets — Defence Conclave and Expo (Culturals subject to availability). No registration fee.',
+        'Only for NCC JD and JW cadets. Defence Conclave and expo, free entry. Cultural performances are subject to availability.',
     },
   ],
 };
@@ -522,11 +535,11 @@ export const THEME_CONTENT = {
 };
 
 export const TRIQUEST_ENTRY_RULES = [
-  'Maximum 50 entries only for TriQuest — registration closes once 50 entries are filled.',
-  'Stage Order: Psychology Test → PPDT → GPE → Mock SSB Personal Interview.',
-  'All 50 participants enter Psychology Test (Stage 1) and PPDT (Stage 2).',
-  'Based on Psychology Test & PPDT performance, selected candidates advance to GPE (Stage 3).',
-  'One candidate selected from GPE takes the Mock SSB Personal Interview (Stage 4).',
+  'TriQuest is limited to 50 entries. Registration closes once 50 entries are filled.',
+  'Stage order: Psychology Test → PPDT → GPE → Mock SSB Personal Interview.',
+  'All 50 participants take the Psychology Test (Stage 1) and the PPDT (Stage 2).',
+  'Candidates selected on their Psychology Test and PPDT performance advance to the GPE (Stage 3).',
+  'One candidate selected from the GPE takes the Mock SSB Personal Interview (Stage 4).',
 ];
 
 export const TRIQUEST_LECTURE_NOTE =
@@ -535,42 +548,38 @@ export const TRIQUEST_LECTURE_NOTE =
 // Official Competition Rule Book (lives inside each clicked Competition!)
 export const RULEBOOK_TRIQUEST = [
   {
-    stage: 'Stage 01 · All 50 Enter',
-    title: 'Psychology Test — Individual Rules',
-    flow: ['TAT', 'WAT', 'SRT', 'SDT'],
+    title: 'Psychology Test',
+    who: 'All 50 participants',
     rules: [
-      'All registered participants (up to 50 total entries) enter Psychology Test.',
-      'Includes four tests: TAT (Thematic Apperception Test), WAT (Word Association Test), SRT (Situation Reaction Test), and SDT (Self Description Test).',
-      'Complete all four tests independently within the allotted time — no discussion or external help.',
+      'All registered participants (up to 50) take the Psychology Test.',
+      'It has four tests: Thematic Apperception Test (TAT), Word Association Test (WAT), Situation Reaction Test (SRT) and Self Description Test (SDT).',
+      'Complete all four tests on your own within the allotted time, without discussion or outside help.',
     ],
   },
   {
-    stage: 'Stage 02 · All 50 Enter',
-    title: 'PPDT — Picture Perception & Discussion Test',
-    flow: ['Observe Picture', 'Write Story', 'Narrate Story', 'Group Discussion'],
+    title: 'Picture Perception and Discussion Test (PPDT)',
+    who: 'All 50 participants',
     rules: [
-      'All participants enter PPDT following the Psychology Test.',
-      'Observe the shown picture carefully, write a story, present individual narration, and take part in group discussion.',
-      'Based on combined Psychology & PPDT evaluation, shortlisted candidates are selected to advance to GPE.',
+      'All participants take the PPDT after the Psychology Test.',
+      'Observe the picture carefully, write a story, narrate it individually and take part in the group discussion.',
+      'Candidates are shortlisted for the GPE on their combined Psychology Test and PPDT evaluation.',
     ],
   },
   {
-    stage: 'Stage 03 · Selected Only',
-    title: 'GPE — Group Planning Exercise',
-    flow: ['Analyse Situation', 'Individual Solution', 'Group Discussion', 'Common Plan'],
+    title: 'Group Planning Exercise (GPE)',
+    who: 'Selected candidates only',
     rules: [
-      'Open only to candidates selected from Psychology Test and PPDT.',
-      'Individual stage: Analyse the situation given and prepare a written solution.',
-      'Group stage: Discuss collaboratively and present one unified common plan; one candidate is selected for the Mock Interview.',
+      'Open only to candidates selected from the Psychology Test and PPDT.',
+      'Individual stage: analyse the given situation and prepare a written solution.',
+      'Group stage: discuss together and present one common plan. One candidate is then selected for the mock interview.',
     ],
   },
   {
-    stage: 'Stage 04 · One Selected Candidate',
     title: 'Mock SSB Personal Interview',
-    flow: ['Proper Dress', '20-Min Interview', 'Honest Responses'],
+    who: 'One selected candidate',
     rules: [
-      'Only one candidate, selected from GPE, takes the mock SSB interview (~20 minutes).',
-      'The selected candidate maintains proper dress and discipline and gives clear, honest responses to the interviewer.',
+      'Only one candidate, selected from the GPE, takes the mock SSB interview (about 20 minutes).',
+      'The selected candidate must dress properly, maintain discipline and give the interviewer clear, honest answers.',
     ],
   },
 ];
@@ -590,22 +599,22 @@ export const WARFARE_OBSTACLES = [
 
 export const RULEBOOK_WARFARE = {
   drill: [
-    'Entry cap: Maximum 25 contingents only on a first-come registration basis.',
-    'Team composition options: 9 + 1 (9 cadets + 1 Squad Commander) OR 12 + 1 (12 cadets + 1 Squad Commander).',
-    'One registration per contingent is sufficient — submitted by the Squad / Contingent Commander.',
+    'Entry limit: 25 contingents, on a first-come, first-served basis.',
+    'Contingent strength: 9 + 1 (9 cadets + 1 Squad Commander) or 12 + 1 (12 cadets + 1 Squad Commander).',
+    'One registration per contingent is enough. The Squad Commander submits it.',
     'All participants must wear proper NCC uniform.',
-    'Follow the commands given by the Drill Commander and maintain strict discipline.',
+    'Follow the commands given by the Squad Commander and maintain strict discipline.',
   ],
   ot: [
-    'Entry cap: Maximum 60 cadets only on a first-come registration basis.',
-    'Men Category: Complete all 10 obstacles in the prescribed sequence without skipping.',
-    'Women Category: Complete 6 prescribed obstacles as briefed on ground.',
+    'Entry limit: 60 cadets, on a first-come, first-served basis.',
+    'Men’s category: complete all 10 obstacles in the prescribed sequence without skipping any.',
+    'Women’s category: complete the 6 prescribed obstacles as briefed on the ground.',
     'Follow all safety instructions given by event officials.',
     'Skipping an obstacle or unsafe conduct may result in a penalty or disqualification.',
   ],
   fitness: [
     'All challenges and rules will be shared on the spot at the event.',
-    'Participants must report at the venue on time and follow all instructions of event officials.',
+    'Participants must report to the venue on time and follow all instructions from event officials.',
   ],
 };
 
@@ -678,12 +687,12 @@ export const EVENT_PAGES: EventPageSpec[] = [
       `${CONCLAVE_DESCRIPTION} Cultural performances on all 3 days are subject to availability.`,
     registerTrack: 'visitor',
     highlights: [
-      'Conclave talks and interactive sessions with senior military officers from Army, Navy, Air Force, Coast Guard & Paramilitary Forces',
-      'Cultural Performances across all 3 Expo Days (Feb 9, 10 & 11 — Subject to availability; performing Regiment / Military Unit will be revealed soon)',
-      'Feb 9 & 10, 2027: For NCC SD & SW Cadets (Free), Students who are not NCC cadets (₹250) and Civilians (₹500)',
-      'Feb 11, 2027 (Day 3): Only for NCC JD & JW Cadets — Defence Conclave and Expo (Free; Culturals subject to availability)',
-      'JD & JW Cadets can attend only on Day 3, not on Days 1 and 2',
-      'Full speaker lineup & conclave timings: Will update soon',
+      'Conclave talks and interactive sessions with senior military officers',
+      'Cultural performances on all 3 days, subject to availability. The performing regiment or military unit will be announced soon.',
+      '9 and 10 February: for NCC SD and SW cadets (free), students who are not NCC cadets (₹250) and civilians (₹500)',
+      '11 February (Day 3): only for NCC JD and JW cadets. Defence Conclave and expo, free entry.',
+      'JD and JW cadets can attend only on Day 3, not on Days 1 and 2',
+      'The full speaker line-up and session timings will be updated soon',
     ],
     details: [
       {
@@ -713,7 +722,7 @@ export const EVENT_PAGES: EventPageSpec[] = [
     feeSummary: '₹450',
     image: '/assets/comp-drill.jpg',
     overviewDesc:
-      'Squad drill, coordination and discipline competition (limited to 25 contingents total). Contingents may participate with either 9 cadets + 1 Squad Commander (9 + 1) or 12 cadets + 1 Squad Commander (12 + 1); only 1 registration per contingent is required.',
+      'A squad drill, coordination and discipline competition, limited to 25 contingents. A contingent can have 9 cadets + 1 Squad Commander (9 + 1) or 12 cadets + 1 Squad Commander (12 + 1). Only one registration per contingent is required.',
     registerTrack: 'warfare-drill',
     rulebookPdfUrl: '/rulebooks/DCE-2027-Warfare-Drill-Rulebook.pdf',
     highlights: [
@@ -730,7 +739,7 @@ export const EVENT_PAGES: EventPageSpec[] = [
     ],
     feeBreakdown: [
       {
-        label: 'Warfare — Drill Competition (Max 25 Contingents)',
+        label: 'Per contingent (9 + 1 or 12 + 1)',
         fee: '₹450',
         note: 'Per contingent (9 + 1 or 12 + 1). Entry QR Pass generates after payment confirmation.',
       },
@@ -746,7 +755,7 @@ export const EVENT_PAGES: EventPageSpec[] = [
     feeSummary: '₹200',
     image: '/assets/comp-ot.jpg',
     overviewDesc:
-      'Standard NCC obstacle course (limited to 60 cadets total) testing agility, courage, balance, and endurance — 10 obstacles in sequence for Men and 6 prescribed obstacles for Women.',
+      'A standard NCC obstacle course, limited to 60 cadets, that tests agility, courage, balance and endurance. Men complete 10 obstacles in sequence and women complete 6 prescribed obstacles.',
     registerTrack: 'warfare-ot',
     rulebookPdfUrl: '/rulebooks/DCE-2027-Warfare-OT-Rulebook.pdf',
     highlights: [
@@ -767,7 +776,7 @@ export const EVENT_PAGES: EventPageSpec[] = [
     ],
     feeBreakdown: [
       {
-        label: 'Warfare — OT Competition (Max 60 Cadets)',
+        label: 'Per cadet',
         fee: '₹200',
         note: 'Men: 10 obstacles · Women: 6 obstacles. Entry QR Pass generates after payment confirmation.',
       },
@@ -783,7 +792,7 @@ export const EVENT_PAGES: EventPageSpec[] = [
     feeSummary: '₹250',
     image: '/assets/DSC03520.jpg',
     overviewDesc:
-      'All challenges, tasks, and competition rules will be shared on the spot at the event.',
+      'All challenges, tasks and competition rules will be shared on the spot at the event.',
     registerTrack: 'warfare-fitness',
     highlights: [
       'All fitness challenges will be shared on the spot at the event',
@@ -799,7 +808,7 @@ export const EVENT_PAGES: EventPageSpec[] = [
     ],
     feeBreakdown: [
       {
-        label: 'Military Physical Fitness Challenge',
+        label: 'Per cadet',
         fee: '₹250',
         note: 'All challenges and rules will be shared on the spot at the event. Entry QR Pass generates after payment confirmation.',
       },
@@ -837,7 +846,7 @@ export const EVENT_PAGES: EventPageSpec[] = [
     feeSummary: '₹500',
     image: '/assets/comp-triquest.jpg',
     overviewDesc:
-      'Limited to 50 entries total. All 50 participants enter Psychology Test and PPDT; selected candidates advance to GPE, and one candidate selected from GPE takes the Mock SSB Personal Interview.',
+      'Limited to 50 entries. All 50 participants take the Psychology Test and PPDT, selected candidates advance to the GPE, and one candidate selected from the GPE takes the Mock SSB Personal Interview.',
     registerTrack: 'triquest',
     rulebookPdfUrl: '/rulebooks/DCE-2027-TriQuest-Rulebook.pdf',
     highlights: [
@@ -852,13 +861,13 @@ export const EVENT_PAGES: EventPageSpec[] = [
         points: TRIQUEST_ENTRY_RULES,
       },
       ...RULEBOOK_TRIQUEST.map((st) => ({
-        heading: `${st.stage}: ${st.title}`,
+        heading: st.title,
         points: st.rules,
       })),
     ],
     feeBreakdown: [
       {
-        label: 'TriQuest Competition (Max 50 Entries)',
+        label: 'Per participant',
         fee: '₹500',
         note: 'Applies to all participants. Payment button unlocks after submitting registration.',
       },
@@ -887,6 +896,17 @@ export const pagesInGroup = (tracks: RegistrationTrack[]) =>
 
 /** "Warfare — Drill Competition" becomes "Drill Competition" where the category is already shown. */
 export const titleInGroup = (title: string) => title.replace(/^[^—]+ — /, '');
+
+/** One name per event everywhere: forms, passes and the organisers' list. */
+export const TRACK_LABELS: Record<RegistrationTrack, string> = {
+  'warfare-drill': 'Warfare — Drill Competition',
+  'warfare-ot': 'Warfare — Obstacle Training (OT)',
+  'warfare-fitness': 'Warfare — Military Physical Fitness Challenge',
+  quiz: 'Warfare — Quiz Competition',
+  triquest: 'TriQuest',
+  visitor: 'Defence Conclave',
+  sponsor: 'Sponsor or stall',
+};
 
 export function normalizeParticipantType(raw: unknown): ParticipantType {
   const val = String(raw || '').toLowerCase().trim();
@@ -925,12 +945,12 @@ export function formatParticipantTypeLabel(type: ParticipantType): string {
     case 'working-professional':
       return 'Civilian';
     case 'school-student':
-      return 'NCC Cadet (JD / JW)';
+      return 'NCC cadet (JD or JW)';
     case 'common':
-      return 'Student (non-NCC)';
+      return 'Student (non-NCC cadet)';
     case 'ncc-cadet':
     default:
-      return 'NCC Cadet (SD / SW)';
+      return 'NCC cadet (SD or SW)';
   }
 }
 
@@ -960,6 +980,6 @@ export function calculateRegistrationFee(
 }
 
 export function formatFee(amount: number, track: RegistrationTrack): string {
-  if (track === 'sponsor') return 'Sponsor / Stall Inquiry';
-  return amount === 0 ? 'FREE (₹0)' : `₹${amount}`;
+  if (track === 'sponsor') return 'Enquiry';
+  return amount === 0 ? 'Free' : `₹${amount}`;
 }

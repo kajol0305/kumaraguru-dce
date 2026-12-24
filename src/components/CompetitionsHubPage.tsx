@@ -21,7 +21,7 @@ interface CompetitionsHubPageProps {
 const CAPS: Record<string, string> = {
   'warfare-drill': '25 contingents',
   'warfare-ot': '60 cadets',
-  'warfare-fitness': 'Will update soon',
+  'warfare-fitness': 'Will be updated soon',
   triquest: '50 entries',
   quiz: '30 teams',
 };
@@ -33,7 +33,7 @@ export const CompetitionsHubPage: React.FC<CompetitionsHubPageProps> = ({ onNavi
         <h1 className="h-page">Competitions</h1>
         <p className="mt-3 max-w-2xl text-lg text-white/75">
           Two categories: Warfare, with four competitions for NCC cadets, and TriQuest, for cadets and defence
-          aspirants. Places are first come, first served.
+          aspirants. Places are first-come, first-served.
         </p>
         <DeadlineNote track="triquest" className="notice mt-6 w-fit" />
         <div className="mt-6 flex flex-wrap gap-3">
@@ -94,7 +94,7 @@ export const CompetitionsHubPage: React.FC<CompetitionsHubPageProps> = ({ onNavi
                     </a>
                   )}
                   {c.id === 'warfare-fitness' && (
-                    <span className="px-2 text-sm text-white/60">Rulebook: will update soon</span>
+                    <span className="px-2 text-sm text-white/60">Rulebook will be updated soon</span>
                   )}
                 </div>
               </div>

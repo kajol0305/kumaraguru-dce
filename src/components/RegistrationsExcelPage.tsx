@@ -22,6 +22,7 @@ import {
   formatFee,
   formatParticipantTypeLabel,
   normalizeParticipantType,
+  TRACK_LABELS,
 } from '../data/dceData';
 import { auth, db, googleProvider } from '../lib/firebase';
 import {
@@ -34,16 +35,6 @@ import {
 interface RegistrationsExcelPageProps {
   onNavigate: (route: DceRoute) => void;
 }
-
-const TRACK_NAMES: Record<RegistrationTrack, string> = {
-  visitor: 'Officer Conclave',
-  'warfare-drill': 'Warfare · Drill',
-  'warfare-ot': 'Warfare · OT',
-  'warfare-fitness': 'Warfare · Fitness',
-  quiz: 'Warfare · Quiz',
-  triquest: 'TriQuest',
-  sponsor: 'Sponsor / Stall',
-};
 
 function parseRecordData(
   rawData: Record<string, unknown>,
@@ -129,7 +120,7 @@ function parseRecordData(
 function toExcelRow(item: RegistrationRecord) {
   return {
     'Reference ID': item.referenceId,
-    Track: TRACK_NAMES[item.track] || item.track,
+    Track: TRACK_LABELS[item.track] || item.track,
     'Participant Category':
       item.track === 'sponsor'
         ? 'Sponsor / Exhibitor'
@@ -211,10 +202,11 @@ export const RegistrationsExcelPage: React.FC<RegistrationsExcelPageProps> = ({
       const msg = err instanceof Error ? err.message : 'Could not load registrations.';
       if (msg.toLowerCase().includes('permission')) {
         setAuthError(
-          'Access denied: Sign in with the authorized Cloud Firestore organizer Google account (kct8087815@gmail.com).'
+          'Access denied. Sign in with the authorised organiser Google account (kct8087815@gmail.com).'
         );
       } else {
-        setAuthError(msg);
+        console.error(err);
+        setAuthError('The registrations could not be loaded. Check your internet connection and press Refresh.');
       }
     } finally {
       setLoading(false);
@@ -233,7 +225,8 @@ export const RegistrationsExcelPage: React.FC<RegistrationsExcelPageProps> = ({
     try {
       await signInWithPopup(auth, googleProvider);
     } catch (err) {
-      setAuthError(err instanceof Error ? err.message : 'Google sign-in failed.');
+      console.error(err);
+      setAuthError('Google sign-in did not finish. Please try again.');
     } finally {
       setLoading(false);
     }
@@ -329,10 +322,10 @@ export const RegistrationsExcelPage: React.FC<RegistrationsExcelPageProps> = ({
               <FileSpreadsheet className="w-6 h-6 text-[#ffffff]" />
             </div>
             <div>
-              <div className="text-[11px] font-extrabold uppercase tracking-[0.2em] text-[#cc332e]">
-                Kumaraguru DCE 2027 · Live Registration Workbook
+              <div className="text-sm font-semibold text-white/70">
+                DCE 2027, live registrations
               </div>
-              <h1 className="text-2xl font-black">Registrations Excel Sheet</h1>
+              <h1 className="text-3xl">Registrations sheet</h1>
             </div>
           </div>
 
@@ -343,36 +336,36 @@ export const RegistrationsExcelPage: React.FC<RegistrationsExcelPageProps> = ({
                   type="button"
                   onClick={fetchRecords}
                   disabled={loading}
-                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-white/10 hover:bg-white/20 text-xs font-bold transition-colors"
+                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-white/10 hover:bg-white/20 text-sm font-bold transition-colors"
                 >
                   <RefreshCw className={`w-3.5 h-3.5 ${loading ? 'animate-spin' : ''}`} />
-                  <span>Sync Live Data</span>
+                  <span>Refresh</span>
                 </button>
                 <button
                   type="button"
                   onClick={handleDownloadXlsx}
                   disabled={!records.length}
-                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#cc332e] hover:bg-[#252525] disabled:opacity-50 text-[#ffffff] text-xs font-extrabold transition-colors shadow-lg"
+                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#cc332e] hover:bg-white hover:text-[#252525] disabled:opacity-50 text-[#ffffff] text-sm font-bold transition-colors shadow-lg"
                 >
                   <Download className="w-4 h-4" />
-                  <span>Download Excel (.xlsx)</span>
+                  <span>Download Excel</span>
                 </button>
                 <button
                   type="button"
                   onClick={() => signOut(auth)}
-                  className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full border border-white/20 hover:border-[#cc332e] text-xs font-bold transition-colors"
+                  className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full border border-white/20 hover:border-[#cc332e] text-sm font-bold transition-colors"
                 >
                   <LogOut className="w-3.5 h-3.5" />
-                  <span>Sign Out</span>
+                  <span>Sign out</span>
                 </button>
               </>
             )}
             <button
               type="button"
               onClick={() => onNavigate('/')}
-              className="px-4 py-2 rounded-full bg-[#ffffff] text-[#252525] text-xs font-extrabold hover:bg-white/90"
+              className="px-4 py-2 rounded-full bg-[#ffffff] text-[#252525] text-sm font-bold hover:bg-white/90"
             >
-              Front Page
+              Home
             </button>
           </div>
         </div>
@@ -380,17 +373,17 @@ export const RegistrationsExcelPage: React.FC<RegistrationsExcelPageProps> = ({
         {!user ? (
           <div className="rounded-3xl bg-[#ffffff] text-[#252525] p-10 text-center max-w-lg mx-auto space-y-4 shadow-2xl">
             <Lock className="w-10 h-10 text-[#cc332e] mx-auto" />
-            <h2 className="text-2xl font-black">Organizer Access Required</h2>
+            <h2 className="text-3xl">Organiser access required</h2>
             <p className="text-sm text-[#252525]/75 leading-relaxed">
-              Sign in with the authorized organizer Google account to view the live spreadsheet table and download the multi-sheet <strong>.xlsx Excel workbook</strong> of all DCE 2027 registrations.
+              Sign in with the authorised organiser Google account to view the live table and download the Excel workbook of all DCE 2027 registrations.
             </p>
             <button
               type="button"
               onClick={handleGoogleSignIn}
-              className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#cc332e] hover:bg-[#252525] text-[#ffffff] text-sm font-extrabold transition-colors"
+              className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#cc332e] hover:bg-[#252525] text-[#ffffff] text-sm font-bold transition-colors"
             >
               <FileSpreadsheet className="w-4 h-4" />
-              <span>Sign In With Google</span>
+              <span>Continue with Google</span>
             </button>
           </div>
         ) : (
@@ -407,19 +400,19 @@ export const RegistrationsExcelPage: React.FC<RegistrationsExcelPageProps> = ({
                 {(
                   [
                     ['all', `All (${records.length})`],
-                    ['warfare-drill', 'Warfare Drill'],
-                    ['warfare-ot', 'Warfare OT'],
-                    ['warfare-fitness', 'Warfare Fitness'],
-                    ['quiz', 'Warfare Quiz'],
+                    ['warfare-drill', 'Drill'],
+                    ['warfare-ot', 'Obstacle Training'],
+                    ['warfare-fitness', 'Physical Fitness'],
+                    ['quiz', 'Quiz'],
                     ['triquest', 'TriQuest'],
-                    ['sponsor', 'Sponsors & Stalls'],
+                    ['sponsor', 'Sponsors and stalls'],
                   ] as const
                 ).map(([key, label]) => (
                   <button
                     key={key}
                     type="button"
                     onClick={() => setTrackFilter(key)}
-                    className={`px-3.5 py-1.5 rounded-full text-xs font-extrabold transition-colors ${
+                    className={`px-3.5 py-1.5 rounded-full text-sm font-bold transition-colors ${
                       trackFilter === key
                         ? 'bg-[#cc332e] text-[#ffffff]'
                         : 'bg-white/10 text-white/75 hover:text-white'
@@ -434,58 +427,59 @@ export const RegistrationsExcelPage: React.FC<RegistrationsExcelPageProps> = ({
                 <Search className="w-4 h-4 text-white/50 absolute left-3 top-1/2 -translate-y-1/2" />
                 <input
                   type="text"
+                  aria-label="Search registrations"
                   value={searchText}
                   onChange={(e) => setSearchText(e.target.value)}
-                  placeholder="Search name, Regiment No, ref..."
-                  className="w-full pl-9 pr-3.5 py-2 rounded-full bg-black/40 border border-white/20 text-xs text-[#ffffff] focus:outline-none focus:border-[#cc332e]"
+                  placeholder="Search name or reference"
+                  className="w-full pl-9 pr-3.5 py-2 rounded-full bg-black/40 border border-white/20 text-sm text-[#ffffff] focus:outline-none focus:border-[#cc332e]"
                 />
               </div>
             </div>
 
             <div className="rounded-2xl bg-[#ffffff] text-[#252525] border border-white/20 overflow-hidden shadow-2xl">
-              <div className="overflow-x-auto max-h-[65vh]">
-                <table className="w-full text-left text-xs border-collapse">
+              <div className="overflow-x-auto max-h-[65vh]" tabIndex={0} role="region" aria-label="Registrations table">
+                <table className="w-full text-left text-sm border-collapse">
                   <thead className="bg-[#252525] text-[#ffffff] sticky top-0 z-10">
                     <tr>
-                      <th className="py-3 px-3 border-r border-white/10 whitespace-nowrap">Ref ID</th>
-                      <th className="py-3 px-3 border-r border-white/10 whitespace-nowrap">Track</th>
-                      <th className="py-3 px-3 border-r border-white/10 whitespace-nowrap">Full Name</th>
+                      <th className="py-3 px-3 border-r border-white/10 whitespace-nowrap">Reference</th>
+                      <th className="py-3 px-3 border-r border-white/10 whitespace-nowrap">Event</th>
+                      <th className="py-3 px-3 border-r border-white/10 whitespace-nowrap">Full name</th>
                       <th className="py-3 px-3 border-r border-white/10 whitespace-nowrap">Category</th>
-                      <th className="py-3 px-3 border-r border-white/10 whitespace-nowrap">Regiment No</th>
-                      <th className="py-3 px-3 border-r border-white/10 whitespace-nowrap">Wing / Rank</th>
+                      <th className="py-3 px-3 border-r border-white/10 whitespace-nowrap">Regiment number</th>
+                      <th className="py-3 px-3 border-r border-white/10 whitespace-nowrap">Wing and rank</th>
                       <th className="py-3 px-3 border-r border-white/10 whitespace-nowrap">Fee</th>
-                      <th className="py-3 px-3 border-r border-white/10 whitespace-nowrap">Phone / Alt</th>
+                      <th className="py-3 px-3 border-r border-white/10 whitespace-nowrap">Phone and emergency contact</th>
                       <th className="py-3 px-3 border-r border-white/10 whitespace-nowrap">Email</th>
-                      <th className="py-3 px-3 border-r border-white/10 whitespace-nowrap">Institution / Co.</th>
-                      <th className="py-3 px-3 border-r border-white/10 whitespace-nowrap">Dept / Year</th>
-                      <th className="py-3 px-3 border-r border-white/10 whitespace-nowrap">Sponsor / Stall</th>
+                      <th className="py-3 px-3 border-r border-white/10 whitespace-nowrap">College or organisation</th>
+                      <th className="py-3 px-3 border-r border-white/10 whitespace-nowrap">Department and year</th>
+                      <th className="py-3 px-3 border-r border-white/10 whitespace-nowrap">Sponsor or stall</th>
                       <th className="py-3 px-3 whitespace-nowrap">Submitted</th>
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-[#252525]/10">
                     {filteredRecords.map((item) => (
                       <tr key={item.id} className="hover:bg-[#cc332e]/[0.05]">
-                        <td className="py-2.5 px-3 font-mono font-bold text-[#cc332e] whitespace-nowrap">
+                        <td className="py-2.5 px-3 font-bold text-[#cc332e] whitespace-nowrap">
                           {item.referenceId}
                         </td>
                         <td className="py-2.5 px-3 font-bold whitespace-nowrap">
-                          {TRACK_NAMES[item.track] || item.track}
+                          {TRACK_LABELS[item.track] || item.track}
                         </td>
                         <td className="py-2.5 px-3 font-semibold whitespace-nowrap">
                           {item.fullName}
                         </td>
                         <td className="py-2.5 px-3 whitespace-nowrap">
                           {item.track === 'sponsor'
-                            ? 'Partner/Stall'
+                            ? 'Sponsor or stall'
                             : formatParticipantTypeLabel(item.participantType)}
                         </td>
-                        <td className="py-2.5 px-3 font-mono whitespace-nowrap">
+                        <td className="py-2.5 px-3 whitespace-nowrap">
                           {item.regimentNumber}
                         </td>
                         <td className="py-2.5 px-3 whitespace-nowrap">
-                          {[item.nccWing, item.nccRank].filter(Boolean).join(' · ') || '-'}
+                          {[item.nccWing, item.nccRank].filter(Boolean).join(', ') || '-'}
                         </td>
-                        <td className="py-2.5 px-3 font-black whitespace-nowrap">
+                        <td className="py-2.5 px-3 font-bold whitespace-nowrap">
                           {formatFee(item.feeAmount, item.track)}
                         </td>
                         <td className="py-2.5 px-3 whitespace-nowrap">
@@ -500,7 +494,7 @@ export const RegistrationsExcelPage: React.FC<RegistrationsExcelPageProps> = ({
                         <td className="py-2.5 px-3 whitespace-nowrap">
                           {item.sponsorCategory || '-'}
                         </td>
-                        <td className="py-2.5 px-3 font-mono whitespace-nowrap">
+                        <td className="py-2.5 px-3 whitespace-nowrap">
                           {item.createdAt ? item.createdAt.slice(0, 16).replace('T', ' ') : '-'}
                         </td>
                       </tr>
@@ -508,7 +502,7 @@ export const RegistrationsExcelPage: React.FC<RegistrationsExcelPageProps> = ({
                     {!filteredRecords.length && (
                       <tr>
                         <td colSpan={13} className="py-10 text-center text-[#252525]/60 font-medium">
-                          {loading ? 'Loading registrations from Cloud Firestore...' : 'No registrations found.'}
+                          {loading ? 'Loading registrations…' : 'No registrations found.'}
                         </td>
                       </tr>
                     )}

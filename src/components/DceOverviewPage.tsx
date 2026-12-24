@@ -27,13 +27,13 @@ const DAYS = [
     date: '9',
     weekday: 'Tuesday',
     who: 'NCC SD and SW cadets, students and civilians',
-    what: 'Defence Conclave, culturals and competitions',
+    what: 'Defence Conclave, cultural performances and competitions',
   },
   {
     date: '10',
     weekday: 'Wednesday',
     who: 'NCC SD and SW cadets, students and civilians',
-    what: 'Defence Conclave, culturals and competitions',
+    what: 'Defence Conclave, cultural performances and competitions',
   },
   {
     date: '11',
@@ -111,7 +111,7 @@ export const DceOverviewPage: React.FC<DceOverviewPageProps> = ({ onNavigate, on
             }}
           >
             <p className="mx-auto inline-block rounded-full border border-white/15 bg-ink/70 px-3 py-1 text-xs font-semibold backdrop-blur-md sm:px-4 sm:py-1.5 sm:text-sm">
-              7th edition · Vanguard: towards a stronger strategic horizon
+              7th edition · Vanguard: Towards a Stronger Strategic Horizon
             </p>
             <h1 className="mt-4 font-display text-[clamp(2.6rem,13.6vw,3.4rem)] sm:text-[clamp(3.4rem,10vw,7.5rem)] font-extrabold uppercase leading-[0.88]">
               Defence Career
@@ -140,7 +140,7 @@ export const DceOverviewPage: React.FC<DceOverviewPageProps> = ({ onNavigate, on
               </button>
             </div>
             <p className="mt-3 text-sm font-semibold sm:mt-4 sm:text-base">
-              Last date: competitions {REGISTRATION_DEADLINES.triquest?.label}, conclave{' '}
+              Last date to register: competitions {REGISTRATION_DEADLINES.triquest?.label}, conclave{' '}
               {REGISTRATION_DEADLINES.visitor?.label}. {NO_ON_SPOT}
             </p>
           </div>
@@ -164,7 +164,7 @@ export const DceOverviewPage: React.FC<DceOverviewPageProps> = ({ onNavigate, on
             </div>
           ))}
         </div>
-        <p className="mt-3 text-sm text-white/55">Culturals are subject to availability.</p>
+        <p className="mt-3 text-sm text-white/55">Cultural performances are subject to availability.</p>
       </section>
 
       <section className="band border-y border-white/10 py-16">
@@ -175,11 +175,11 @@ export const DceOverviewPage: React.FC<DceOverviewPageProps> = ({ onNavigate, on
               <p className="mt-2 text-lg text-white/75">Two categories: Warfare and TriQuest.</p>
             </div>
             <button type="button" onClick={() => onNavigate('/competitions')} className="btn-line btn-sm">
-              Compare all
+              Compare all competitions
             </button>
           </div>
           <div className="mt-10">
-            <h3 className="text-4xl text-red">{warfare.title}</h3>
+            <h3 className="text-4xl">{warfare.title}</h3>
             <p className="mt-1 text-white/75">{warfare.text}</p>
           </div>
           <div className="mt-5 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
@@ -214,7 +214,7 @@ export const DceOverviewPage: React.FC<DceOverviewPageProps> = ({ onNavigate, on
               <img src={triquestPage.image} alt="" loading="lazy" className="h-56 w-full object-cover transition-transform duration-500 hover:scale-105 sm:h-72 lg:h-full" />
             </button>
             <div className="p-5 sm:p-8">
-              <h3 className="text-4xl text-red">{triquest.title}</h3>
+              <h3 className="text-4xl">{triquest.title}</h3>
               <p className="mt-1 text-white/75">{triquest.text}</p>
               <p className="mt-4 text-white/75">{triquestPage.overviewDesc}</p>
               <p className="mt-4 font-display text-3xl font-extrabold text-red">{triquestPage.feeSummary}</p>
@@ -258,14 +258,6 @@ export const DceOverviewPage: React.FC<DceOverviewPageProps> = ({ onNavigate, on
             ))}
           </dl>
           <div className="mt-5 flex flex-col gap-3 sm:flex-row">
-            <button
-              type="button"
-              disabled={registrationState('visitor') !== 'open'}
-              onClick={() => onOpenModal('visitor')}
-              className="btn-red disabled:pointer-events-none disabled:opacity-100"
-            >
-              {registerLabel('visitor', 'Book your seat')}
-            </button>
             <button type="button" onClick={() => onNavigate('/events/sessions')} className="btn-line">
               Conclave details
             </button>
@@ -301,7 +293,7 @@ export const DceOverviewPage: React.FC<DceOverviewPageProps> = ({ onNavigate, on
       <section className="wrap grid gap-6 py-16 lg:grid-cols-2">
         <div className="rounded-2xl bg-red p-6 sm:p-8">
           <h2 className="text-3xl">Partner with the expo</h2>
-          <p className="mt-2 max-w-md text-white/90">
+          <p className="mt-2 max-w-md text-white">
             Put your brand in front of students, cadets and aspirants with a sponsorship or an exhibition stall.
           </p>
           <div className="mt-6 flex flex-col gap-3 sm:flex-row">

@@ -84,7 +84,7 @@ export const SponsorsPage: React.FC<SponsorsPageProps> = ({ onNavigate, onOpenMo
               <div className="flex flex-1 flex-col p-5">
                 <h3 className="font-display text-2xl font-bold">{m.outlet}</h3>
                 <p className="mt-2 text-sm text-white/75">{m.text}</p>
-                <a href={m.url} target="_blank" rel="noreferrer" className="mt-auto inline-flex items-center gap-1.5 pt-4 font-semibold text-red hover:underline">
+                <a href={m.url} target="_blank" rel="noreferrer" className="mt-auto inline-flex items-center gap-1.5 link pt-4">
                   {m.linkLabel} <ExternalLink className="h-4 w-4 shrink-0" />
                 </a>
               </div>
@@ -136,7 +136,7 @@ export const SponsorsPage: React.FC<SponsorsPageProps> = ({ onNavigate, onOpenMo
           <div>
             <h4 className="font-display text-2xl font-bold">{MEDIA_SOCIAL.outlet}</h4>
             <p className="mt-2 text-white/80">{MEDIA_SOCIAL.text}</p>
-            <a href={MEDIA_SOCIAL.url} target="_blank" rel="noreferrer" className="mt-4 inline-flex items-center gap-1.5 font-semibold text-red hover:underline">
+            <a href={MEDIA_SOCIAL.url} target="_blank" rel="noreferrer" className="mt-4 inline-flex items-center link gap-1.5">
               {MEDIA_SOCIAL.linkLabel} <ExternalLink className="h-4 w-4" />
             </a>
           </div>
@@ -183,8 +183,7 @@ export const SponsorsPage: React.FC<SponsorsPageProps> = ({ onNavigate, onOpenMo
 
       {/* Slide 7 */}
       <section>
-        <p className="kicker">Why partner with DCE 2027</p>
-        <h2 className="h-section">More than sponsorship. An opportunity to connect</h2>
+        <h2 className="h-section">Why partner with DCE 2027</h2>
         <div className="mt-6">
           <TitledGrid items={SPONSOR_BENEFITS} />
         </div>
@@ -195,7 +194,7 @@ export const SponsorsPage: React.FC<SponsorsPageProps> = ({ onNavigate, onOpenMo
         <img src="/assets/DSC01634.jpg" alt="Hands-on stall interaction at DCE 2026" loading="lazy" className="w-full rounded-2xl" />
         <div>
           <p className="kicker">Networking and industry engagement</p>
-          <h2 className="h-section">Meet. Connect. Collaborate</h2>
+          <h2 className="h-section">Meet. Connect. Collaborate.</h2>
           <div className="mt-5">
             <Ticks items={SPONSOR_NETWORKING} />
           </div>
@@ -253,7 +252,7 @@ export const SponsorsPage: React.FC<SponsorsPageProps> = ({ onNavigate, onOpenMo
         </div>
         <p className="mt-4 text-white/70">
           {SPONSOR_PACKAGES_NOTE}{' '}
-          <button type="button" onClick={() => onNavigate('/exhibitors')} className="font-semibold text-red hover:underline">
+          <button type="button" onClick={() => onNavigate('/exhibitors')} className="link">
             See stall booking
           </button>
         </p>
@@ -302,7 +301,7 @@ export const SponsorsPage: React.FC<SponsorsPageProps> = ({ onNavigate, onOpenMo
       {/* Slide 15 */}
       <section>
         <p className="kicker">Why your brand should be part of DCE 2027</p>
-        <h2 className="h-section">Be visible. Build connections. Support the next generation</h2>
+        <h2 className="h-section">Be visible. Build connections. Support the next generation.</h2>
         <div className="mt-6">
           <TitledGrid items={SPONSOR_WHY_BRAND} />
         </div>
@@ -318,7 +317,7 @@ export const SponsorsPage: React.FC<SponsorsPageProps> = ({ onNavigate, onOpenMo
             your partnership.
           </p>
         </div>
-        <ContactLeadCard title="Sponsorship enquiries" leads={[DCE_CONTACTS.sponsorAndStall]} />
+        <ContactLeadCard title="Sponsorship contact" leads={[DCE_CONTACTS.sponsorAndStall]} />
       </section>
     </div>
   </>

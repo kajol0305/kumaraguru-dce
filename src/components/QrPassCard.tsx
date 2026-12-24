@@ -97,7 +97,7 @@ async function downloadPass(lines: {
   text(lines.payment, 1060, "500 26px Barlow, sans-serif");
   ctx.fillStyle = '#cc332e';
   ctx.fillRect(0, 1100, 800, 100);
-  text('Show this pass with your college / NCC ID', 1160, "600 30px Barlow, sans-serif", '#ffffff');
+  text('Show this pass with your college or NCC ID', 1160, "600 30px Barlow, sans-serif", '#ffffff');
 
   const a = document.createElement('a');
   a.href = canvas.toDataURL('image/png');
@@ -153,7 +153,7 @@ export const QrPassCard: React.FC<QrPassCardProps> = ({
           {qr ? (
             <img src={qr} alt={`QR code for ${referenceId}`} className="h-44 w-44" />
           ) : (
-            <div className="flex h-44 w-44 items-center justify-center text-sm text-ink/60">Making QR code…</div>
+            <div className="flex h-44 w-44 items-center justify-center text-sm text-ink/75">Making QR code…</div>
           )}
         </div>
         <div className="min-w-0 flex-1">
@@ -171,7 +171,7 @@ export const QrPassCard: React.FC<QrPassCardProps> = ({
       <footer className="flex flex-wrap items-center justify-between gap-3 p-5">
         <div className="min-w-0">
           <p className="font-display text-2xl font-bold tracking-wide">{referenceId}</p>
-          <p className="break-all text-sm text-ink/60">{payment}</p>
+          <p className="break-all text-sm text-ink/75">{payment}</p>
         </div>
         <button
           type="button"

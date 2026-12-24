@@ -12,7 +12,7 @@ const LINKS: [string, DceRoute][] = [
   ['Competitions', '/competitions'],
   ['Defence Conclave', '/events/sessions'],
   ['Sponsors', '/sponsors'],
-  ['Stall exhibitors', '/exhibitors'],
+  ['Stalls', '/exhibitors'],
   ['Gallery', '/gallery'],
   ['My passes', '/profile'],
 ];
