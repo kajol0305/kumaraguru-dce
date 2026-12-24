@@ -56,7 +56,7 @@ const TRACK_LABELS: Record<RegistrationTrack, string> = {
 const TRACK_INFO: Record<RegistrationTrack, { fee: string; note: string }> = {
   visitor: { fee: '', note: 'Officer sessions and culturals' },
   triquest: { fee: '₹500', note: 'SSB simulation, 50 entries' },
-  'warfare-drill': { fee: '₹450', note: 'Per contingent, 25 teams' },
+  'warfare-drill': { fee: '₹450', note: 'Per contingent, max 25 contingents' },
   'warfare-ot': { fee: '₹200', note: 'Obstacle course, 60 cadets' },
   'warfare-fitness': { fee: '₹250', note: 'Challenges given on the spot' },
   sponsor: { fee: 'Enquiry', note: 'Partner or exhibit' },

@@ -10,7 +10,7 @@ interface CompetitionsHubPageProps {
 }
 
 const CAPS: Record<string, string> = {
-  'warfare-drill': '25 teams',
+  'warfare-drill': '25 contingents',
   'warfare-ot': '60 cadets',
   'warfare-fitness': 'Will update soon',
   triquest: '50 entries',

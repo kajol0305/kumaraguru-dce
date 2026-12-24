@@ -260,7 +260,7 @@ export const DceOverviewPage: React.FC<DceOverviewPageProps> = ({ onNavigate, on
             </button>
           </div>
         </div>
-        <ContactLeadCard title="Questions?" subtitle="Call the event lead." leads={[DCE_CONTACTS.overall]} />
+        <ContactLeadCard title="Any queries?" subtitle="Call the event lead." leads={[DCE_CONTACTS.overall]} />
       </section>
     </>
   );

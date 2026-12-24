@@ -5,6 +5,7 @@ import {
   DCE_CONTACTS,
   DceRoute,
   SPONSOR_AUDIENCE,
+  SPONSOR_BENEFIT_TABLE,
   SPONSOR_BENEFITS,
   SPONSOR_CLOSING,
   SPONSOR_LEGACY_POINTS,
@@ -12,6 +13,7 @@ import {
   SPONSOR_NETWORKING,
   SPONSOR_PACKAGES,
   SPONSOR_PACKAGES_NOTE,
+  SPONSOR_VISIBILITY,
   SPONSOR_WHY_BRAND,
   TAKEAWAY_SPONSORSHIP,
   TITLE_SPONSOR,
@@ -116,7 +118,95 @@ export const SponsorsPage: React.FC<SponsorsPageProps> = ({ onNavigate, onOpenMo
         </div>
       </section>
 
-      {/* Slide 10 */}
+      {/* Slide 8 */}
+      <section className="grid items-center gap-8 lg:grid-cols-2">
+        <img src="/assets/DSC01634.jpg" alt="Hands-on stall interaction at DCE 2026" loading="lazy" className="w-full rounded-2xl" />
+        <div>
+          <p className="kicker">Networking and industry engagement</p>
+          <h2 className="h-section">Meet. Connect. Collaborate</h2>
+          <div className="mt-5">
+            <Ticks items={SPONSOR_NETWORKING} />
+          </div>
+        </div>
+      </section>
+
+      {/* Slide 9 */}
+      <section id="packages" className="scroll-mt-24">
+        <p className="kicker">Sponsorship</p>
+        <h2 className="h-section">Sponsorship packages</h2>
+        <p className="mt-4 text-sm text-white/60 md:hidden">Swipe the table sideways to see Gold and Silver.</p>
+        <div className="panel relative mt-2 md:mt-6 overflow-x-auto">
+          <table className="w-full min-w-[600px] border-collapse text-left">
+            <thead>
+              <tr className="border-b border-white/15 align-bottom">
+                <th scope="col" className="w-[40%] p-4 font-display text-2xl font-bold">Benefits</th>
+                {SPONSOR_PACKAGES.map((pkg) => (
+                  <th key={pkg.tier} scope="col" className="p-4 text-center">
+                    <span className="block font-display text-2xl font-bold">{pkg.tier}</span>
+                    <span className="block font-display text-3xl font-extrabold text-red">{pkg.price}</span>
+                    <span className="block text-sm font-normal text-white/60">({pkg.slots})</span>
+                  </th>
+                ))}
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-white/10">
+              {SPONSOR_BENEFIT_TABLE.map(([benefit, ...tiers]) => (
+                <tr key={benefit}>
+                  <th scope="row" className="p-4 font-semibold">{benefit}</th>
+                  {tiers.map((v, i) => (
+                    <td key={i} className="p-4 text-center">
+                      {v === true ? (
+                        <Check className="mx-auto h-5 w-5 text-red" aria-label="Included" />
+                      ) : v ? (
+                        <span className="font-display text-2xl font-bold">{v}</span>
+                      ) : (
+                        <span className="sr-only">Not included</span>
+                      )}
+                    </td>
+                  ))}
+                </tr>
+              ))}
+              <tr>
+                <td className="p-4" />
+                {SPONSOR_PACKAGES.map((pkg) => (
+                  <td key={pkg.tier} className="p-4 text-center">
+                    <button type="button" onClick={() => onOpenModal('sponsor', `${pkg.tier} (${pkg.price})`)} className="btn-red btn-sm w-full">
+                      Book {pkg.tier.replace(' Sponsor', '')}
+                    </button>
+                  </td>
+                ))}
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p className="mt-4 text-white/70">
+          {SPONSOR_PACKAGES_NOTE}{' '}
+          <button type="button" onClick={() => onNavigate('/exhibitors')} className="font-semibold text-red hover:underline">
+            See stall booking
+          </button>
+        </p>
+      </section>
+
+      {/* Slides 10–11 */}
+      <section>
+        <p className="kicker">DCE 2027 sponsor visibility</p>
+        <h2 className="h-section">Brand visibility &amp; sponsor recognition</h2>
+        <p className="mt-2 text-white/70">{SPONSOR_VISIBILITY.subtitle}</p>
+        <div className="mt-6 grid gap-4 sm:grid-cols-2">
+          {SPONSOR_VISIBILITY.spots.map((spot) => (
+            <figure key={spot.label} className="panel overflow-hidden">
+              <img src={spot.image} alt={spot.label} loading="lazy" className="aspect-[3/2] w-full object-cover" />
+              <figcaption className="p-4 font-display text-2xl font-bold">{spot.label}</figcaption>
+            </figure>
+          ))}
+        </div>
+        <div className="notice mt-4">
+          <p className="font-semibold">{SPONSOR_VISIBILITY.note}</p>
+          <p className="mt-1 text-white/70">{SPONSOR_VISIBILITY.caveat}</p>
+        </div>
+      </section>
+
+      {/* Slide 12 */}
       <section className="grid gap-6 rounded-2xl bg-red p-6 sm:p-10 lg:grid-cols-[1fr_auto] lg:items-center">
         <div>
           <h2 className="h-section">{TITLE_SPONSOR.tier}</h2>
@@ -128,34 +218,7 @@ export const SponsorsPage: React.FC<SponsorsPageProps> = ({ onNavigate, onOpenMo
         </button>
       </section>
 
-      {/* Slide 9 */}
-      <section id="packages" className="scroll-mt-24">
-        <p className="kicker">Sponsorship</p>
-        <h2 className="h-section">Sponsorship packages</h2>
-        <div className="mt-6 grid gap-5 md:grid-cols-3">
-          {SPONSOR_PACKAGES.map((pkg) => (
-            <article key={pkg.tier} className="panel flex flex-col border-t-4 border-t-red p-6">
-              <h3 className="text-3xl">{pkg.tier}</h3>
-              <p className="text-white/60">{pkg.slots}</p>
-              <p className="mb-5 mt-2 font-display text-5xl font-extrabold text-red">{pkg.price}</p>
-              <Ticks items={pkg.perks} />
-              <div className="mt-auto pt-6">
-                <button type="button" onClick={() => onOpenModal('sponsor', `${pkg.tier} (${pkg.price})`)} className="btn-ink w-full">
-                  Book {pkg.tier.replace(' Sponsor', '')}
-                </button>
-              </div>
-            </article>
-          ))}
-        </div>
-        <p className="mt-4 text-white/70">
-          {SPONSOR_PACKAGES_NOTE}{' '}
-          <button type="button" onClick={() => onNavigate('/exhibitors')} className="font-semibold text-red hover:underline">
-            See stall booking
-          </button>
-        </p>
-      </section>
-
-      {/* Slide 12 */}
+      {/* Slide 14 */}
       <section className="grid gap-10 lg:grid-cols-2">
         <div>
           <p className="kicker">{TAKEAWAY_SPONSORSHIP.title}</p>
@@ -176,19 +239,7 @@ export const SponsorsPage: React.FC<SponsorsPageProps> = ({ onNavigate, onOpenMo
         </div>
       </section>
 
-      {/* Slide 8 */}
-      <section className="grid items-center gap-8 lg:grid-cols-2">
-        <img src="/assets/DSC01634.jpg" alt="Hands-on stall interaction at DCE 2026" loading="lazy" className="w-full rounded-2xl" />
-        <div>
-          <p className="kicker">Networking and industry engagement</p>
-          <h2 className="h-section">Meet. Connect. Collaborate</h2>
-          <div className="mt-5">
-            <Ticks items={SPONSOR_NETWORKING} />
-          </div>
-        </div>
-      </section>
-
-      {/* Slide 13 */}
+      {/* Slide 15 */}
       <section>
         <p className="kicker">Why your brand should be part of DCE 2027</p>
         <h2 className="h-section">Be visible. Build connections. Support the next generation</h2>
@@ -197,7 +248,7 @@ export const SponsorsPage: React.FC<SponsorsPageProps> = ({ onNavigate, onOpenMo
         </div>
       </section>
 
-      {/* Slide 14 */}
+      {/* Slide 16 */}
       <section className="grid gap-6 lg:grid-cols-2">
         <div className="panel p-6 sm:p-8">
           <h2 className="text-3xl">Sponsorship enquiries invited</h2>

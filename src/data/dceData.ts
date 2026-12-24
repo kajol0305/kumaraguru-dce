@@ -164,55 +164,43 @@ export interface SponsorPackage {
   tier: string;
   slots: string;
   price: string;
-  perks: string[];
 }
 
-/** Slide 9: each benefit listed separately, as on the slide */
+/** Slide 9: sponsorship packages table, as on the slide */
 export const SPONSOR_PACKAGES: SponsorPackage[] = [
-  {
-    tier: 'Diamond Sponsor',
-    slots: '2 slots',
-    price: '₹1,00,000',
-    perks: [
-      '8 Delegate Passes',
-      'Mail & WhatsApp mention',
-      'Main stage announcement',
-      'Social media post with logos',
-      'Priority in future events',
-      'Logos on website, posters & brochures',
-      'Stall at the event',
-      'Logos on banners, certificates & agenda',
-      'Press meet & recap video',
-      'Social media promotion',
-    ],
-  },
-  {
-    tier: 'Gold Sponsor',
-    slots: '4 slots',
-    price: '₹70,000',
-    perks: [
-      '5 Delegate Passes',
-      'Mail & WhatsApp mention',
-      'Main stage announcement',
-      'Social media post with logos',
-      'Priority in future events',
-      'Logos on website, posters & brochures',
-      'Stall at the event',
-    ],
-  },
-  {
-    tier: 'Silver Sponsor',
-    slots: '8 slots',
-    price: '₹35,000',
-    perks: [
-      '3 Delegate Passes',
-      'Mail & WhatsApp mention',
-      'Main stage announcement',
-      'Social media post with logos',
-      'Priority in future events',
-    ],
-  },
+  { tier: 'Diamond Sponsor', slots: '2 slots', price: '₹1,00,000' },
+  { tier: 'Gold Sponsor', slots: '4 slots', price: '₹70,000' },
+  { tier: 'Silver Sponsor', slots: '8 slots', price: '₹35,000' },
 ];
+
+/** Each row: benefit, then Diamond / Gold / Silver. true = ✔, a string = the value shown. */
+export const SPONSOR_BENEFIT_TABLE: [string, string | boolean, string | boolean, string | boolean][] = [
+  ['Delegate Passes', '8', '5', '3'],
+  ['Sponsor mention in event communication (Mail & WhatsApp)', true, true, true],
+  ['Sponsor Announcement on Main stage and highlight Events', true, true, true],
+  ['Dedicated Social Media Post with logos', true, true, true],
+  ['Priority in future Events', true, true, true],
+  ['Logos on website, Posters & brochures', true, true, false],
+  ['Stall At The Event', true, true, false],
+  ['Logos in banners, Certificates and agenda', true, false, false],
+  ['Press Meet Presence and Event Recap Video', true, false, false],
+  ['Social media Promotion', true, false, false],
+];
+
+/** Slides 10–11 */
+export const SPONSOR_VISIBILITY = {
+  title: 'Brand visibility & sponsor recognition',
+  subtitle: 'Potential branding opportunities across event spaces.',
+  spots: [
+    { label: 'Event Banner Visibility', image: '/assets/sponsor-event-banner.jpg' },
+    { label: 'Event Space Branding', image: '/assets/sponsor-event-space.jpg' },
+    { label: 'Promotional Display visibility', image: '/assets/sponsor-promo-display.jpg' },
+    { label: 'Stage Backdrop Visibility', image: '/assets/sponsor-stage-backdrop.jpg' },
+  ],
+  note: 'An illustrative representation of potential brand placements and visibility opportunities available to sponsors at Defence Career Expo 2027.',
+  caveat:
+    'Conceptual visualisations – actual branding placements will depend on the selected sponsorship package and event arrangements.',
+};
 export const SPONSOR_PACKAGES_NOTE = 'Stall bookings are separate.';
 
 /** Slide 12 */
@@ -497,7 +485,7 @@ export const WARFARE_OBSTACLES = [
 
 export const RULEBOOK_WARFARE = {
   drill: [
-    'Entry cap: Maximum 25 teams (contingents) only on a first-come registration basis.',
+    'Entry cap: Maximum 25 contingents only on a first-come registration basis.',
     'Team composition options: 9 + 1 (9 cadets + 1 Squad Commander) OR 12 + 1 (12 cadets + 1 Squad Commander).',
     'One registration per contingent is sufficient — submitted by the Squad / Contingent Commander.',
     'All participants must wear proper NCC uniform.',
@@ -614,16 +602,16 @@ export const EVENT_PAGES: EventPageSpec[] = [
     route: '/competitions/warfare-drill',
     category: 'Competition',
     title: 'Warfare — Drill Competition',
-    subtitle: 'NCC Cadet Competition · Max 25 Teams · 9 + 1 or 12 + 1 Contingent',
-    audience: 'NCC Cadets (Max 25 Teams · 1 Registration Per Contingent)',
+    subtitle: 'NCC Cadet Competition · Max 25 Contingents · 9 + 1 or 12 + 1 Contingent',
+    audience: 'NCC Cadets (Max 25 Contingents · 1 Registration Per Contingent)',
     feeSummary: '₹450',
     image: '/assets/comp-drill.jpg',
     overviewDesc:
-      'Squad drill, coordination and discipline competition (limited to 25 teams total). Contingents may participate with either 9 cadets + 1 Squad Commander (9 + 1) or 12 cadets + 1 Squad Commander (12 + 1); only 1 registration per contingent is required.',
+      'Squad drill, coordination and discipline competition (limited to 25 contingents total). Contingents may participate with either 9 cadets + 1 Squad Commander (9 + 1) or 12 cadets + 1 Squad Commander (12 + 1); only 1 registration per contingent is required.',
     registerTrack: 'warfare-drill',
     rulebookPdfUrl: '/rulebooks/DCE-2027-Warfare-Drill-Rulebook.pdf',
     highlights: [
-      'Entry cap: Maximum 25 teams (contingents) only on a first-come registration basis',
+      'Entry cap: Maximum 25 contingents only on a first-come registration basis',
       'Flexible contingent strength: 9 + 1 (9 cadets + 1 Squad Commander) OR 12 + 1 (12 cadets + 1 Squad Commander)',
       'One registration per contingent submitted by the Squad Commander',
       'Proper NCC uniform mandatory · Registration fee: ₹450 per contingent',
@@ -636,7 +624,7 @@ export const EVENT_PAGES: EventPageSpec[] = [
     ],
     feeBreakdown: [
       {
-        label: 'Warfare — Drill Competition (Max 25 Teams)',
+        label: 'Warfare — Drill Competition (Max 25 Contingents)',
         fee: '₹450',
         note: 'Per contingent (9 + 1 or 12 + 1). Entry QR Pass generates after payment confirmation.',
       },
