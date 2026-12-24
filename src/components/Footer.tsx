@@ -1,6 +1,6 @@
 import React from 'react';
 import { Instagram, Linkedin, Mail } from 'lucide-react';
-import { DceRoute, EVENT_DATES } from '../data/dceData';
+import { DceRoute, EVENT_DATES, EVENT_LOCATION, EVENT_MAP_URL } from '../data/dceData';
 import { DceAccentStripe, DceLogoMark } from './BrandMarks';
 
 interface FooterProps {
@@ -36,7 +36,10 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => (
           </p>
         </div>
         <p className="max-w-sm text-white/70">
-          {EVENT_DATES}. Ramanandha Adigalar Auditorium, Kumaraguru Institutions.
+          {EVENT_DATES}.{' '}
+          <a href={EVENT_MAP_URL} target="_blank" rel="noreferrer" aria-label={`${EVENT_LOCATION}, open in Google Maps`} className="link font-normal">
+            {EVENT_LOCATION}
+          </a>
         </p>
         <div className="flex w-fit items-center gap-4 rounded-xl bg-white px-4 py-2">
           <img src="/assets/ncc-ki-logo.png" alt="NCC of Kumaraguru Institutions" className="h-9 w-auto" />

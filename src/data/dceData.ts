@@ -53,6 +53,8 @@ export function registerLabel(track: RegistrationTrack, openLabel = 'Register'):
 }
 
 export const EVENT_DATES = '9, 10 and 11 February 2027';
+export const EVENT_LOCATION = 'Kumaraguru Institutions, Coimbatore';
+export const EVENT_MAP_URL = 'https://maps.app.goo.gl/R7baPsa9qcxH4YwT7';
 export const EVENT_DATES_SHORT = '9 to 11 Feb 2027';
 
 export interface DceContactPerson {
@@ -125,7 +127,7 @@ export const EXPO_IMPACT_STATS = [
   {
     value: '3 Days',
     label: 'Feb 9, 10 & 11, 2027',
-    detail: 'Ramanandha Adigalar Auditorium, Kumaraguru Institutions',
+    detail: EVENT_LOCATION,
   },
 ];
 
@@ -414,7 +416,7 @@ export const GALLERY_PHOTOS: string[] = [
 
 export const EXECUTIVE_SUMMARY = {
   intro:
-    'Defence Career Expo at Kumaraguru ignites the spirit of service by bringing India’s armed forces closer to young aspirants through powerful demonstrations, expert interactions and real pathways to a future in uniform.',
+    'Defence Career Expo at Kumaraguru Institutions, Coimbatore, ignites the spirit of service by bringing India’s armed forces closer to young aspirants through powerful demonstrations, expert interactions and real pathways to a future in uniform.',
   schedule: [
     {
       days: '9 and 10 February 2027',

@@ -1,10 +1,12 @@
 import React from 'react';
-import { ArrowLeft, Check, Download, ExternalLink } from 'lucide-react';
+import { ArrowLeft, Check, Download, ExternalLink, MapPin } from 'lucide-react';
 import { ContactLeadCard } from './ContactLeadCard';
 import { DeadlineNote } from './DeadlineNote';
 import {
   DCE_CONTACTS,
   DceRoute,
+  EVENT_LOCATION,
+  EVENT_MAP_URL,
   EVENT_PAGES,
   EventPageSpec,
   QUIZ_ROUNDS,
@@ -152,7 +154,10 @@ export const EventDetailPage: React.FC<EventDetailPageProps> = ({ spec, onNaviga
             <p className="text-lg font-semibold">
               {isConclave ? '9, 10 and 11 February 2027' : '9 and 10 February 2027'}
             </p>
-            <p>Ramanandha Adigalar Auditorium, Kumaraguru Institutions</p>
+            <p>{EVENT_LOCATION}</p>
+            <a href={EVENT_MAP_URL} target="_blank" rel="noreferrer" className="link mt-2 inline-flex items-center gap-1.5">
+              <MapPin className="h-4 w-4" /> Open in Google Maps
+            </a>
             {!isConclave && spec.id !== 'triquest' && (
               <p className="mt-2 text-white/70">Bring your college or institution ID. NCC cadets also bring their regiment number.</p>
             )}

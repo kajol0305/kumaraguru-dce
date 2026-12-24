@@ -7,6 +7,8 @@ import {
   CONCLAVE_DESCRIPTION,
   DCE_CONTACTS,
   DceRoute,
+  EVENT_LOCATION,
+  EVENT_MAP_URL,
   EXECUTIVE_SUMMARY,
   NO_ON_SPOT,
   REGISTRATION_DEADLINES,
@@ -123,10 +125,16 @@ export const DceOverviewPage: React.FC<DceOverviewPageProps> = ({ onNavigate, on
                 <CalendarDays className="h-5 w-5 text-red" />
                 <span className="font-semibold">9, 10 and 11 February 2027</span>
               </p>
-              <p className="flex items-center gap-2 rounded-2xl border border-white/15 bg-ink/70 px-3 py-2 sm:px-4 sm:py-2.5 backdrop-blur-md">
+              <a
+                href={EVENT_MAP_URL}
+                target="_blank"
+                rel="noreferrer"
+                aria-label={`${EVENT_LOCATION}, open in Google Maps`}
+                className="flex items-center gap-2 rounded-2xl border border-white/15 bg-ink/70 px-3 py-2 sm:px-4 sm:py-2.5 backdrop-blur-md hover:border-white"
+              >
                 <MapPin className="h-5 w-5 text-red" />
-                <span className="font-semibold">Ramanandha Adigalar Auditorium, Kumaraguru</span>
-              </p>
+                <span className="font-semibold underline decoration-red decoration-2 underline-offset-4">{EVENT_LOCATION}</span>
+              </a>
             </div>
             <div className="mt-4 sm:mt-5">
               <CountdownTimer />

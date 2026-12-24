@@ -66,7 +66,7 @@ export const Navbar: React.FC<NavbarProps> = ({ currentRoute, onNavigate, onOpen
           <DceLogoMark className="h-9 w-9 rounded-full" />
           <span className="font-display text-xl font-extrabold leading-none">
             DCE <span className="text-red">2027</span>
-            <span className="hidden font-sans text-xs font-medium text-white/60 sm:block">9 to 11 Feb, Kumaraguru</span>
+            <span className="hidden font-sans text-xs font-medium text-white/60 sm:block">9 to 11 Feb, Coimbatore</span>
           </span>
         </button>
 
