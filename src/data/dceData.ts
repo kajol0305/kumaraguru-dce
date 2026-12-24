@@ -53,6 +53,8 @@ export function registerLabel(track: RegistrationTrack, openLabel = 'Register'):
 }
 
 export const EVENT_DATES = '9, 10 and 11 February 2027';
+export const EVENT_VENUE = 'Ramanandha Adigalar Auditorium';
+export const EVENT_VENUE_MAP_URL = 'https://maps.app.goo.gl/YZxGqnsYXb74Y4hu8?g_st=aw';
 export const EVENT_LOCATION = 'Kumaraguru Institutions, Coimbatore';
 export const EVENT_MAP_URL = 'https://maps.app.goo.gl/R7baPsa9qcxH4YwT7';
 export const EVENT_DATES_SHORT = '9 to 11 Feb 2027';

@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import QRCode from 'qrcode';
 import { Download } from 'lucide-react';
-import { EVENT_LOCATION } from '../data/dceData';
+import { EVENT_LOCATION, EVENT_VENUE } from '../data/dceData';
 import { RegistrationStatus, RegistrationTrack } from '../types/registration';
 
 interface QrPassCardProps {
@@ -80,9 +80,10 @@ async function downloadPass(lines: {
   ctx.textAlign = 'center';
   ctx.fillStyle = '#ffffff';
   ctx.font = "800 58px 'Barlow Condensed', sans-serif";
-  ctx.fillText('Defence Career Expo 2027', 400, 105);
+  ctx.fillText('Defence Career Expo 2027', 400, 88);
   ctx.font = "500 28px Barlow, sans-serif";
-  ctx.fillText(`9 to 11 February 2027, ${EVENT_LOCATION}`, 400, 160);
+  ctx.fillText('9 to 11 February 2027', 400, 138);
+  ctx.fillText(`${EVENT_VENUE}, ${EVENT_LOCATION}`, 400, 180, 740);
 
   const text = (value: string, y: number, font: string, color = '#252525') => {
     ctx.font = font;

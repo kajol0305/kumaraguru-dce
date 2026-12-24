@@ -1,6 +1,6 @@
 import React from 'react';
 import { Instagram, Linkedin, Mail } from 'lucide-react';
-import { DceRoute, EVENT_DATES, EVENT_LOCATION, EVENT_MAP_URL } from '../data/dceData';
+import { DceRoute, EVENT_DATES, EVENT_LOCATION, EVENT_MAP_URL, EVENT_VENUE, EVENT_VENUE_MAP_URL } from '../data/dceData';
 import { DceAccentStripe, DceLogoMark } from './BrandMarks';
 
 interface FooterProps {
@@ -36,8 +36,11 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => (
           </p>
         </div>
         <p className="max-w-sm text-white/70">
-          {EVENT_DATES}.{' '}
-          <a href={EVENT_MAP_URL} target="_blank" rel="noreferrer" aria-label={`${EVENT_LOCATION}, open in Google Maps`} className="link font-normal">
+          {EVENT_DATES}
+          <a href={EVENT_VENUE_MAP_URL} target="_blank" rel="noreferrer" aria-label={`${EVENT_VENUE}, open in Google Maps`} className="link mt-1 block w-fit font-normal">
+            {EVENT_VENUE}
+          </a>
+          <a href={EVENT_MAP_URL} target="_blank" rel="noreferrer" aria-label={`${EVENT_LOCATION}, open in Google Maps`} className="link mt-1 block w-fit font-normal">
             {EVENT_LOCATION}
           </a>
         </p>

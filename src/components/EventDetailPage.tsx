@@ -7,6 +7,8 @@ import {
   DceRoute,
   EVENT_LOCATION,
   EVENT_MAP_URL,
+  EVENT_VENUE,
+  EVENT_VENUE_MAP_URL,
   EVENT_PAGES,
   EventPageSpec,
   QUIZ_ROUNDS,
@@ -154,10 +156,16 @@ export const EventDetailPage: React.FC<EventDetailPageProps> = ({ spec, onNaviga
             <p className="text-lg font-semibold">
               {isConclave ? '9, 10 and 11 February 2027' : '9 and 10 February 2027'}
             </p>
+            <p>{EVENT_VENUE}</p>
             <p>{EVENT_LOCATION}</p>
-            <a href={EVENT_MAP_URL} target="_blank" rel="noreferrer" className="link mt-2 inline-flex items-center gap-1.5">
-              <MapPin className="h-4 w-4" /> Open in Google Maps
-            </a>
+            <p className="mt-2 flex flex-wrap items-center gap-x-5 gap-y-2">
+              <a href={EVENT_VENUE_MAP_URL} target="_blank" rel="noreferrer" className="link inline-flex items-center gap-1.5">
+                <MapPin className="h-4 w-4" /> Auditorium on Google Maps
+              </a>
+              <a href={EVENT_MAP_URL} target="_blank" rel="noreferrer" className="link inline-flex items-center gap-1.5">
+                <MapPin className="h-4 w-4" /> Campus on Google Maps
+              </a>
+            </p>
             {!isConclave && spec.id !== 'triquest' && (
               <p className="mt-2 text-white/70">Bring your college or institution ID. NCC cadets also bring their regiment number.</p>
             )}
