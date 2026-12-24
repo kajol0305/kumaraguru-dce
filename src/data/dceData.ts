@@ -287,8 +287,8 @@ export const SPONSOR_VISIBILITY = {
   subtitle: 'Potential branding opportunities across event spaces.',
   spots: [
     { label: 'Event Banner Visibility', image: '/assets/sponsor-event-banner.jpg' },
-    { label: 'Event Space Branding', image: '/assets/sponsor-event-space.jpg' },
-    { label: 'Promotional Display visibility', image: '/assets/sponsor-promo-display.jpg' },
+    { label: 'Event Space Branding', image: '/assets/sponsor-event-space-clean.jpg' },
+    { label: 'Promotional Display visibility', image: '/assets/sponsor-promo-display-clean.jpg' },
     { label: 'Stage Backdrop Visibility', image: '/assets/sponsor-stage-backdrop.jpg' },
   ],
   note: 'An illustrative representation of potential brand placements and visibility opportunities available to sponsors at Defence Career Expo 2027.',
