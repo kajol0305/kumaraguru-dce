@@ -222,8 +222,7 @@ export const DceOverviewPage: React.FC<DceOverviewPageProps> = ({ onNavigate, on
               <img src={triquestPage.image} alt="" loading="lazy" className="h-56 w-full object-cover transition-transform duration-500 hover:scale-105 sm:h-72 lg:h-full" />
             </button>
             <div className="p-5 sm:p-8">
-              <h4 className="font-display text-2xl font-bold leading-tight sm:text-3xl">{titleInGroup(triquestPage.title)}</h4>
-              <p className="mt-3 text-white/75">{triquestPage.overviewDesc}</p>
+              <p className="text-white/75">{triquestPage.overviewDesc}</p>
               <p className="mt-4 font-display text-3xl font-extrabold text-red">{triquestPage.feeSummary}</p>
               <div className="mt-5 flex flex-wrap gap-2">
                 <button type="button" onClick={() => onNavigate(triquestPage.route)} className="btn-line btn-sm">

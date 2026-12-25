@@ -64,7 +64,8 @@ export const CompetitionsHubPage: React.FC<CompetitionsHubPageProps> = ({ onNavi
                 <img src={c.image} alt="" loading="lazy" className="aspect-[3/2] h-full w-full object-cover" />
               </button>
               <div className="flex flex-col md:col-span-7">
-                <h3 className="text-3xl sm:text-4xl">{titleInGroup(c.title)}</h3>
+                {/* TriQuest stands alone, so its category heading is already its title */}
+                  {c.title !== g.title && <h3 className="text-3xl sm:text-4xl">{titleInGroup(c.title)}</h3>}
                 <p className="mt-3 text-white/75">{c.overviewDesc}</p>
                 <div className="mt-4 flex items-end gap-8">
                   <p>

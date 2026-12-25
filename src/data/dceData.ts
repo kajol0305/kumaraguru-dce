@@ -843,7 +843,7 @@ export const EVENT_PAGES: EventPageSpec[] = [
     id: 'triquest',
     route: '/competitions/triquest',
     category: 'Competition',
-    title: 'TriQuest — Defence Career Competition',
+    title: 'TriQuest',
     subtitle: 'Max 50 Entries Only · Psychology → PPDT → GPE → Mock Interview · ₹500',
     audience: 'Defence Aspirants & NCC Cadets (Limited to 50 Entries)',
     feeSummary: '₹500',

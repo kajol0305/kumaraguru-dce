@@ -1,0 +1,18 @@
+# For Apache and LiteSpeed hosting (dce.kumaraguru.in). Firebase ignores this file.
+
+# The site is one page that shows every address, so send page addresses to index.html
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteBase /
+  RewriteCond %{REQUEST_URI} !^/(assets|rulebooks)/
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteRule ^ index.html [L]
+</IfModule>
+
+# Always check for a new version of the site after an update
+<IfModule mod_headers.c>
+  <FilesMatch "\.html$">
+    Header set Cache-Control "no-cache"
+  </FilesMatch>
+</IfModule>
