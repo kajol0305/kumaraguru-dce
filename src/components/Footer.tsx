@@ -1,6 +1,6 @@
 import React from 'react';
 import { Instagram, Linkedin, Mail } from 'lucide-react';
-import { DceRoute, EVENT_DATES, EVENT_LOCATION, EVENT_MAP_URL, EVENT_VENUE, EVENT_VENUE_MAP_URL } from '../data/dceData';
+import { DceRoute, EVENT_DATES, EVENT_LOCATION, EVENT_MAP_URL } from '../data/dceData';
 import { DceAccentStripe, DceLogoMark } from './BrandMarks';
 
 interface FooterProps {
@@ -37,9 +37,6 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => (
         </div>
         <p className="max-w-sm text-white/70">
           {EVENT_DATES}
-          <a href={EVENT_VENUE_MAP_URL} target="_blank" rel="noreferrer" aria-label={`${EVENT_VENUE}, open in Google Maps`} className="link mt-1 block w-fit font-normal">
-            {EVENT_VENUE}
-          </a>
           <a href={EVENT_MAP_URL} target="_blank" rel="noreferrer" aria-label={`${EVENT_LOCATION}, open in Google Maps`} className="link mt-1 block w-fit font-normal">
             {EVENT_LOCATION}
           </a>
@@ -52,9 +49,18 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => (
 
       <nav className="grid grid-cols-2 content-start gap-x-6 gap-y-3 md:col-span-5" aria-label="Footer">
         {LINKS.map(([label, route]) => (
-          <button key={route} type="button" onClick={() => onNavigate(route)} className="text-left text-white/80 hover:text-white hover:underline">
+          <a
+            key={route}
+            href={route}
+            onClick={(e) => {
+              if (e.metaKey || e.ctrlKey || e.shiftKey) return;
+              e.preventDefault();
+              onNavigate(route);
+            }}
+            className="text-left text-white/80 hover:text-white hover:underline"
+          >
             {label}
-          </button>
+          </a>
         ))}
       </nav>
 

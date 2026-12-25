@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useState } from 'react';
 import { DceRoute, EVENT_PAGES } from './data/dceData';
+import { setPageMeta } from './lib/seo';
 import { Navbar } from './components/Navbar';
 import { DceOverviewPage } from './components/DceOverviewPage';
 import { CompetitionsHubPage } from './components/CompetitionsHubPage';
@@ -69,20 +70,7 @@ export function App() {
   };
 
   const activeEventSpec = EVENT_PAGES.find((p) => p.route === route);
-  useEffect(() => {
-    const name =
-      activeEventSpec?.title ??
-      {
-        '/competitions': 'Competitions',
-        '/competitions/warfare': 'Competitions',
-        '/sponsors': 'Sponsors',
-        '/exhibitors': 'Stalls',
-        '/gallery': 'Gallery',
-        '/profile': 'My passes',
-        '/registrations-excel': 'Registrations sheet',
-      }[route as string];
-    document.title = name ? `${name} | Defence Career Expo 2027` : 'Defence Career Expo 2027 | Kumaraguru Institutions';
-  }, [route, activeEventSpec]);
+  useEffect(() => setPageMeta(route), [route]);
 
   const showFooter = route !== '/registrations-excel';
 

@@ -8,7 +8,7 @@ import {
   DCE_CONTACTS,
   DceRoute,
   EVENT_LOCATION,
-  EVENT_VENUE_MAP_URL,
+  EVENT_MAP_URL,
   EXECUTIVE_SUMMARY,
   NO_ON_SPOT,
   REGISTRATION_DEADLINES,
@@ -28,20 +28,20 @@ const DAYS = [
   {
     date: '9',
     weekday: 'Tuesday',
-    who: 'NCC SD and SW cadets, students and civilians',
-    what: 'Defence Conclave, cultural performances and competitions',
+    who: 'NCC SD and SW Cadets, Students and Civilians',
+    what: 'Defence Conclave, Cultural Performances and Competitions',
   },
   {
     date: '10',
     weekday: 'Wednesday',
-    who: 'NCC SD and SW cadets, students and civilians',
-    what: 'Defence Conclave, cultural performances and competitions',
+    who: 'NCC SD and SW Cadets, Students and Civilians',
+    what: 'Defence Conclave, Cultural Performances and Competitions',
   },
   {
     date: '11',
     weekday: 'Thursday',
-    who: 'Only NCC JD and JW cadets',
-    what: 'Defence Conclave and expo, free entry. JD and JW cadets can attend only on this day.',
+    who: 'Only NCC JD and JW Cadets',
+    what: 'Defence Conclave and Expo, Free Entry. JD and JW Cadets can attend only on this day.',
   },
 ];
 
@@ -127,7 +127,7 @@ export const DceOverviewPage: React.FC<DceOverviewPageProps> = ({ onNavigate, on
               </p>
               <div className="flex items-center gap-2 rounded-2xl border border-white/15 bg-ink/70 px-3 py-2 sm:px-4 sm:py-2.5 backdrop-blur-md">
                 <MapPin className="h-5 w-5 shrink-0 text-red" />
-                <a href={EVENT_VENUE_MAP_URL} target="_blank" rel="noreferrer" aria-label={`${EVENT_LOCATION}, open in Google Maps`} className="link">
+                <a href={EVENT_MAP_URL} target="_blank" rel="noreferrer" aria-label={`${EVENT_LOCATION}, open in Google Maps`} className="link">
                   {EVENT_LOCATION}
                 </a>
               </div>
@@ -213,14 +213,17 @@ export const DceOverviewPage: React.FC<DceOverviewPageProps> = ({ onNavigate, on
             ))}
           </div>
 
-          <article className="panel mt-12 grid overflow-hidden lg:grid-cols-2">
+          <div className="mt-14">
+            <h3 className="text-4xl">{triquest.title}</h3>
+            <p className="mt-1 text-white/75">{triquest.text}</p>
+          </div>
+          <article className="panel mt-5 grid overflow-hidden lg:grid-cols-2">
             <button type="button" onClick={() => onNavigate(triquestPage.route)} className="overflow-hidden" aria-label={`Open ${triquestPage.title}`}>
               <img src={triquestPage.image} alt="" loading="lazy" className="h-56 w-full object-cover transition-transform duration-500 hover:scale-105 sm:h-72 lg:h-full" />
             </button>
             <div className="p-5 sm:p-8">
-              <h3 className="text-4xl">{triquest.title}</h3>
-              <p className="mt-1 text-white/75">{triquest.text}</p>
-              <p className="mt-4 text-white/75">{triquestPage.overviewDesc}</p>
+              <h4 className="font-display text-2xl font-bold leading-tight sm:text-3xl">{titleInGroup(triquestPage.title)}</h4>
+              <p className="mt-3 text-white/75">{triquestPage.overviewDesc}</p>
               <p className="mt-4 font-display text-3xl font-extrabold text-red">{triquestPage.feeSummary}</p>
               <div className="mt-5 flex flex-wrap gap-2">
                 <button type="button" onClick={() => onNavigate(triquestPage.route)} className="btn-line btn-sm">

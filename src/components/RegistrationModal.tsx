@@ -176,10 +176,11 @@ export const RegistrationModal: React.FC<RegistrationModalProps> = ({
     if (!isOpen) return;
     const onKey = (e: KeyboardEvent) => e.key === 'Escape' && onClose();
     window.addEventListener('keydown', onKey);
-    document.body.style.overflow = 'hidden';
+    // The root element is the page's scroller, so lock that one and not the body
+    document.documentElement.style.overflow = 'hidden';
     return () => {
       window.removeEventListener('keydown', onKey);
-      document.body.style.overflow = '';
+      document.documentElement.style.overflow = '';
     };
   }, [isOpen, onClose]);
 
@@ -479,12 +480,12 @@ export const RegistrationModal: React.FC<RegistrationModalProps> = ({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 backdrop-blur-sm sm:p-4"
+      className="fixed inset-0 z-50 flex justify-center bg-ink sm:items-center sm:bg-black/70 sm:p-4 sm:backdrop-blur-sm"
       role="dialog"
       aria-modal="true"
       aria-labelledby="dce-modal-title"
     >
-      <div className="relative flex h-[100dvh] w-full max-w-5xl overflow-hidden border border-white/10 bg-ink text-white shadow-2xl sm:h-[min(92dvh,760px)] sm:rounded-2xl">
+      <div className="relative flex h-full w-full max-w-5xl overflow-clip bg-ink text-white sm:h-[min(92dvh,760px)] sm:rounded-2xl sm:border sm:border-white/10 sm:shadow-2xl">
         {/* Side panel: progress and what you are paying for */}
         <aside className="hidden w-72 shrink-0 flex-col border-r border-white/10 bg-black/25 text-white md:flex">
           <div className="flex items-center gap-3 p-6">
@@ -524,7 +525,7 @@ export const RegistrationModal: React.FC<RegistrationModalProps> = ({
           <DceAccentStripe heightClass="h-2" />
         </aside>
 
-        <div className="flex min-w-0 flex-1 flex-col">
+        <div className="flex min-h-0 min-w-0 flex-1 flex-col">
           <div className="flex items-center justify-between gap-3 border-b border-white/10 px-5 py-3 sm:px-8">
             <div className="min-w-0">
               <h2 id="dce-modal-title" className="text-2xl sm:text-3xl">
@@ -546,7 +547,8 @@ export const RegistrationModal: React.FC<RegistrationModalProps> = ({
             </div>
           )}
 
-          <div ref={scrollRef} className="flex-1 overflow-y-auto px-5 py-6 sm:px-8">
+          {/* relative keeps the visually hidden radio inputs inside this scroller, so focusing one cannot shift the whole form */}
+          <div ref={scrollRef} className="relative min-h-0 flex-1 overflow-y-auto overscroll-contain px-5 py-6 sm:px-8">
             {errorMsg && (
               <p role="alert" className="notice mb-5 flex gap-2">
                 <AlertCircle className="h-5 w-5 shrink-0 text-red" /> {errorMsg}
